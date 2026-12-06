@@ -507,7 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false"></button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
-<div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><div class="veil"></div></div>
+<div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="歌單" aria-hidden="true">
@@ -982,6 +982,12 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 @keyframes kwPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.8);filter:blur(6px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.kw{animation:none;opacity:1}}
 </style>
+<style>
+/* Golden: full-strength gold rays + twinkling glitter behind the text */
+#glit{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease;pointer-events:none}
+body.saved[data-song="0"] #glit{opacity:1}
+body.saved[data-song="0"] .songbg .sbm>*{opacity:.9}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=4">
 <script src="js/songbg.js?v=4" defer></script>
 <script src="js/sound.js?v=4"></script>
@@ -1321,7 +1327,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 
 /* ---- one React Bits background per song ---- */
 {const FX=[
- ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffc24a',raysSpeed:1.1,lightSpread:1,rayLength:1.8,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1}],
+ ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffd35c',raysSpeed:1.1,lightSpread:1,rayLength:1.8,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1}],
  ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.3,glow:.3,thickness:.6,flicker:.2,speed:.6,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
@@ -1353,6 +1359,15 @@ addEventListener('hashchange',route);route();
 {const KW=['文化混雜','文化帝國主義','媒體景觀','族群景觀','科技景觀','資本景觀','意識形態景觀','跨媒介傳播','參與式文化','文化商品化','巫堂儀式','韓流','翻唱','粉絲','Netflix','Sony','Golden','HUNTR/X','Saja Boys','偶像'];
 let order=[],k=0;const next=()=>{if(k>=order.length){order=KW.slice().sort(()=>Math.random()-.5);k=0}return order[k++]};
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,90),r.width-90),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';t.textContent=next();t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),3200);},{passive:true});}
+
+/* Golden glitter: gold stars that twinkle in place (no drifting) */
+{const c=document.getElementById('glit');if(c){const x=c.getContext('2d');let W=0,H=0,P=[],raf=0;const dpr=Math.min(devicePixelRatio||1,2);
+const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/9000);P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,p:Math.random()*6.28,s:.8+Math.random()*2.2,h:Math.random()<.25}))};
+const star=(px,py,r,a,hot)=>{x.globalAlpha=a;x.fillStyle=hot?'#fff6d0':'#ffc83d';x.beginPath();x.moveTo(px,py-r*2.4);x.quadraticCurveTo(px,py,px+r*2.4,py);x.quadraticCurveTo(px,py,px,py+r*2.4);x.quadraticCurveTo(px,py,px-r*2.4,py);x.quadraticCurveTo(px,py,px,py-r*2.4);x.fill();x.globalAlpha=a*.35;x.beginPath();x.arc(px,py,r*1.6,0,6.28);x.fill()};
+const tick=t=>{x.clearRect(0,0,W,H);const k=t/1000;for(const q of P){const a=Math.max(0,Math.sin(k*q.s+q.p));if(a>.05)star(q.x,q.y,q.r*(.6+a*.4),a*a,q.h)}raf=requestAnimationFrame(tick)};
+const on=()=>document.body.classList.contains('saved')&&document.body.dataset.song==='0';
+const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(!raf){size();raf=requestAnimationFrame(tick)}}else if(raf){setTimeout(()=>{if(!on()&&raf){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,W,H)}},1100)}};
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
 </script>
 </body>
 </html>
