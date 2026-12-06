@@ -1353,7 +1353,7 @@ $('dclose').addEventListener('click',()=>{kick=false});addEventListener('kpdh-pa
 if(!PHONE)setTimeout(()=>go(0),400);
 const fallback=()=>{if(!kick||playing)return;if(!ready){setTimeout(fallback,500);return;}player.mute();player.playVideo();window.__kpdhMuted=true;dispatchEvent(new CustomEvent('kpdh-muted'))};
 if(!PHONE)setTimeout(fallback,2600);}
-[...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
+[...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){dock.hidden=false;document.body.classList.add('has-dock');if(dock.hidden===false&&!playing)player.playVideo();else player.pauseVideo();ui();return;}go(i)});
 $('playall').onclick=()=>go(0);
 const IC_MIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M10 14l-7 7"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/></svg>',IC_MAX='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6\"/><path d=\"M20 4l-7 7\"/><path d=\"M10 20H4v-6\"/><path d=\"M4 20l7-7\"/></svg>';
 const setMin=v=>{$('dmin').innerHTML=v?IC_MAX:IC_MIN;dock.classList.toggle('min',v);document.body.classList.toggle('dock-min',v);$('dmin').setAttribute('aria-pressed',v);$('dmin').setAttribute('aria-label',v?'展開播放器':'縮小播放器');try{localStorage.setItem('kpdh-dock-min',v?'1':'0')}catch(e){}};
