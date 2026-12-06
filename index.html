@@ -507,6 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false"></button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
+<div class="mhint" id="mhint" role="status" hidden><span>背景正在播放〈Golden〉。不想聽的話，可以在下方播放器暫停，或按 ✕ 關閉音樂。</span><button type="button" aria-label="知道了">知道了</button></div>
 <div id="intro" aria-hidden="true"><span>點一下略過</span></div>
 <div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
@@ -1008,6 +1009,15 @@ html.intro-on body{overflow:hidden}
 .chead h2,.cover h1{text-wrap:balance}
 @media(max-width:600px){#intro span{bottom:max(28px,env(safe-area-inset-bottom))}.kw{font-size:24px}}
 </style>
+<style>
+/* first-visit hint: music can be turned off */
+.mhint{position:fixed;z-index:80;right:16px;bottom:calc(var(--dockh,120px) + 14px);max-width:330px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--paper,#fff);color:var(--ink,#111);border:1px solid var(--rule,#ddd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:500 14px/1.6 'Noto Sans TC',sans-serif;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.mhint.on{opacity:1;transform:none}
+.mhint::after{content:"";position:absolute;right:42px;bottom:-7px;width:12px;height:12px;background:inherit;border-right:1px solid var(--rule,#ddd);border-bottom:1px solid var(--rule,#ddd);transform:rotate(45deg)}
+.mhint button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:var(--acc,#c2185b);color:#fff;font:600 13px/1 'Noto Sans TC',sans-serif;cursor:pointer}
+@media(max-width:600px){.mhint{left:12px;right:12px;max-width:none}}
+.mhint.mini::after{right:72px}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1399,6 +1409,13 @@ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilte
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
 const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};
 el.addEventListener('click',end);setTimeout(end,3000);}else if(el){el.remove()}}
+
+/* tell first-time visitors the music can be paused or closed */
+{const h=document.getElementById('mhint');let seen=false;try{seen=sessionStorage.getItem('kpdh-mhint')==='1'}catch(e){}
+if(h&&!seen){let t=0;const hide=()=>{h.classList.remove('on');clearTimeout(t);setTimeout(()=>h.hidden=true,450);try{sessionStorage.setItem('kpdh-mhint','1')}catch(e){}};
+const show=()=>{const d=document.getElementById('dock');if(!d||d.hidden)return;const r=d.getBoundingClientRect();h.style.setProperty('--dockh',(innerHeight-r.top)+'px');if(innerWidth>600)h.style.right=Math.max(12,innerWidth-r.right)+'px';if(d.classList.contains('min')){h.querySelector('span').textContent='背景正在播放〈Golden〉。不想聽的話，點右下角的播放鍵就能暫停；按 ⤢ 展開播放器，還可以按 ✕ 關閉音樂。';h.classList.add('mini')}h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'));t=setTimeout(hide,9000)};
+h.querySelector('button').onclick=hide;document.getElementById('dclose')?.addEventListener('click',hide);
+setTimeout(show,document.getElementById('intro')?4200:1200);}}
 </script>
 </body>
 </html>
