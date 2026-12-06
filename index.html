@@ -1344,7 +1344,7 @@ const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementBy
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();if(e.data===1||e.data===2)dispatchEvent(new CustomEvent('kpdh-music',{detail:e.data===1}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 /* open with Golden: try autoplay; browsers that block sound start it on the first click or key press */
-{const PHONE=matchMedia('(max-width:700px)').matches;let kick=!PHONE;window.__kpdhMuted=false;
+{const PHONE=matchMedia('(max-width:700px)').matches||!(!location.hash||location.hash==='#'||location.hash==='#home');let kick=!PHONE;window.__kpdhMuted=false;
 /* phones block sound autoplay: if Golden has not started, start it muted, then turn sound on at the first tap */
 const first=e=>{if(!kick)return;if(e.target&&e.target.closest&&e.target.closest('#dock,#drawer,#sfx,#mhint'))return;kick=false;
 if(ready){if(window.__kpdhMuted){player.unMute();player.setVolume(100);window.__kpdhMuted=false;dispatchEvent(new CustomEvent('kpdh-unmuted'))}if(!playing)player.playVideo();}else pending=0;};
