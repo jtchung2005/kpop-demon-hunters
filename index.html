@@ -1269,11 +1269,11 @@ const R=window.RBSound;let on=true;try{on=localStorage.getItem('kpdh-sfx')!=='of
 const btn=$('sfx');const setOn=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'音效 開':'音效 關';R&&R.setSoundMuted(!v);try{localStorage.setItem('kpdh-sfx',v?'on':'off')}catch(e){}};setOn(on);
 btn.addEventListener('click',e=>{e.stopPropagation();setOn(!on);if(on)play('glint')});
 let loop=0,until=0;const buf=new Uint8Array(256);
-const react=()=>{loop=0;const an=R&&R.getAnalyser&&R.getAnalyser();if(!an||!silk)return;an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d}const lvl=Math.min(1,Math.sqrt(sum/buf.length)*14);
+const react=()=>{loop=0;const an=R&&R.getAnalyser&&R.getAnalyser();if(!an||!silk)return;an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d}const lvl=Math.min(1,Math.sqrt(sum/buf.length)*40);
 silk.glow=SB.glow+lvl*1.4;silk.sheen=SB.sheen+lvl*1.2;silk.speed=SB.speed+lvl*10;silk.interactionStrength=1+lvl*2;
 if(lvl>.35&&Math.random()<.25&&silk.__pulse)silk.__pulse(.2+Math.random()*.6,.25+Math.random()*.5);silk.__wakeNow&&silk.__wakeNow();
 if(performance.now()<until)loop=requestAnimationFrame(react);else{Object.assign(silk,{glow:SB.glow,sheen:SB.sheen,speed:SB.speed,interactionStrength:1});silk.__wakeNow&&silk.__wakeNow();}};
-const play=n=>{if(!R||!on||!R.sounds[n])return;R.playSound(R.sounds[n],{volume:-4}).catch(()=>{});until=performance.now()+1600;if(!loop)loop=requestAnimationFrame(react);};
+const VOL={tink:-22,glint:-18,flick:-18,swish:-20,silk:-14,aurora:-12};const play=n=>{if(!R||!on||!R.sounds[n])return;R.playSound(R.sounds[n],{volume:VOL[n]??-18,tone:-.3}).catch(()=>{});until=performance.now()+1600;if(!loop)loop=requestAnimationFrame(react);};
 if(R)['tink','swish','flick','glint','silk','aurora'].forEach(n=>R.preloadSound(R.sounds[n]));
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target;if(t.closest('#sfx'))return;
 if(t.closest('.fig.bleed .ph.silkon'))return play('silk');
