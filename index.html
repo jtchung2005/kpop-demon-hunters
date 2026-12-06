@@ -1128,6 +1128,7 @@ html.kcur iframe{cursor:auto!important}
 #kcur.hov{width:56px;height:56px}
 #kcur.hov img{transform-origin:9px 14px}
 #kcur.wig img{animation:kwig .9s ease-in-out;filter:drop-shadow(0 0 6px rgba(90,180,255,.75)) drop-shadow(0 0 14px rgba(90,180,255,.45))}
+#kcur.mv img{filter:drop-shadow(0 0 5px rgba(90,180,255,.8)) drop-shadow(0 0 12px rgba(90,180,255,.45));transition:filter .12s}
 @keyframes kwig{0%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){#kcur.wig img{animation:none}}
 </style>
@@ -1554,7 +1555,7 @@ mount();}
 /* animated cat cursor (mouse/trackpad only) */
 {if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('div');c.id='kcur';c.setAttribute('aria-hidden','true');c.innerHTML='<img src="img/cursor.png" alt="">';document.body.append(c);const im=c.firstChild;document.documentElement.classList.add('kcur');let hov=false;
 const HOV='a,button,[role=tab],.ccard,label,summary,.fc';
-addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;const h=!!(e.target.closest&&e.target.closest(HOV));if(h!==hov){hov=h;c.classList.toggle('hov',h);im.src=h?'img/cursor-hover.png':'img/cursor.png'}const ox=h?9:8,oy=h?14:12;c.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;c.classList.add('on')},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;const h=!!(e.target.closest&&e.target.closest(HOV));if(h!==hov){hov=h;c.classList.toggle('hov',h);im.src=h?'img/cursor-hover.png':'img/cursor.png'}const ox=h?9:8,oy=h?14:12;c.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;c.classList.add('on');c.classList.add('mv');clearTimeout(window.__kmv);window.__kmv=setTimeout(()=>c.classList.remove('mv'),220)},{passive:true});
 document.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('blur',()=>c.classList.remove('on'));
 const wig=()=>{c.classList.remove('wig');void c.offsetWidth;c.classList.add('wig');setTimeout(()=>c.classList.remove('wig'),950);setTimeout(wig,4000+Math.random()*6000)};setTimeout(wig,3500);}}
 </script>
