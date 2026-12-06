@@ -505,9 +505,15 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="dock" id="dock" hidden aria-label="音樂播放器">
 <div class="dv"><div id="ytp"></div></div>
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
-<div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><a href="#music" class="dlist" aria-label="歌單">歌單</a><button id="dclose" aria-label="關閉播放器">✕</button></div>
+<div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
 <div class="glowframe" aria-hidden="true"></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="歌單" aria-hidden="true">
+<div class="dh"><div><span class="label">Playlist</span><h3>原聲帶歌單</h3></div><button id="dclose2" aria-label="關閉歌單">✕</button></div>
+<ol class="tracks dtracks" id="dtracks"></ol>
+<a class="dmore" href="#music">前往原聲帶頁 →</a>
+</aside>
 <footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、Silk、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
@@ -824,7 +830,7 @@ a,button,[role=tab],.ccard,label{cursor:url(img/cursor-hover.png) 9 14,pointer!i
 .dc #dplay:hover{background:var(--acc);color:#fff}
 .dc .dlist{width:auto;padding:0 12px;border-radius:999px;font-size:13px}
 body.has-dock{padding-bottom:120px}
-@media(max-width:600px){.dock{grid-template-columns:88px minmax(0,1fr);bottom:8px}.dv{width:88px}.dc{grid-column:1/-1;justify-content:space-between}.dc .dlist{display:none}}
+@media(max-width:600px){.dock{grid-template-columns:88px minmax(0,1fr);bottom:8px}.dv{width:88px}.dc{grid-column:1/-1;justify-content:space-between}}
 </style>
 <style>
 /* nav: never squeeze items */
@@ -863,6 +869,24 @@ body.saved .night .magic canvas.aurora{opacity:1;filter:saturate(1.4) brightness
 body.saved .night .sp{filter:brightness(1.6)}
 body.saved .dock{box-shadow:0 0 0 1px rgba(255,200,61,.6),0 12px 40px rgba(255,200,61,.35)}
 @media (prefers-reduced-motion:reduce){.honmoon-ring,canvas.motes{display:none}body.saved .glowframe{animation:none}body.saved .cover h1,body.saved .chead h2{animation:none}}
+</style>
+<style>
+/* playlist drawer */
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(10,6,18,.28);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .3s}
+.scrim.show{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:56;width:min(400px,92vw);background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:22px 22px 18px}
+.drawer.open{transform:none}
+.drawer .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.drawer .dh h3{font:700 22px "Noto Serif TC",serif;color:var(--ink);margin:6px 0 0}
+.drawer .dh button{width:40px;height:40px;border-radius:50%;font-size:16px;transition:background-color .25s,color .25s}
+.drawer .dh button:hover{background:var(--tint);color:var(--acc)}
+.dtracks{overflow-y:auto;flex:1;border-top:0!important;margin:0!important}
+.dtracks button{grid-template-columns:2.4em minmax(0,1fr) auto!important;padding:12px 8px!important;min-height:56px!important}
+.dtracks b{font-size:17px!important}
+.dtracks .pi{width:34px!important;height:34px!important}
+.dmore{margin-top:12px;font-size:14px;align-self:flex-start}
+body.saved .drawer{box-shadow:-20px 0 60px rgba(255,200,61,.3)}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
 <script src="js/silk.js"></script>
 <script src="js/sound.js"></script>
@@ -1136,15 +1160,21 @@ document.querySelectorAll('#stats b').forEach(cu);
 
 /* ---- soundtrack player (YouTube IFrame API) ---- */
 {const tracks=[["yebNIHKAC4A","Golden","HUNTR/X（EJAE、Audrey Nuna、REI AMI）"],["QGsevnbItdU","How It's Done","HUNTR/X"],["983bBbJx0Mk","Soda Pop","Saja Boys"],["l8Dr7vzMSVE","Takedown","feat. TWICE 定延、志效、彩瑛"],["fjOeJssZX_Q","Free","Rumi 與 Jinu"],["fGyTN5UjnL4","Your Idol","Saja Boys"],["Qz7-Pa3QFQI","What It Sounds Like","HUNTR/X"]];
-const ol=$('tracks');ol.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`).join('');
+const ol=$('tracks');const dl=$('dtracks');const row=(t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`;dl.innerHTML=tracks.map(row).join('');ol.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`).join('');
 let player=null,cur=-1,ready=false,pending=null,playing=false;
 const dock=$('dock');
-const ui=()=>{ol.querySelectorAll('li').forEach((l,j)=>{l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
+const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEach((l,k)=>{const j=k%tracks.length;l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();dispatchEvent(new CustomEvent('kpdh-music',{detail:playing}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
-ol.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
+[...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
+const dr=$('drawer'),sm=$('scrim'),db=$('dlist');let lastF=null;
+const openD=()=>{lastF=document.activeElement;sm.hidden=false;requestAnimationFrame(()=>{sm.classList.add('show');dr.classList.add('open')});dr.setAttribute('aria-hidden','false');db.setAttribute('aria-expanded','true');setTimeout(()=>(dl.querySelector('li.on button')||dl.querySelector('button')).focus(),350);};
+const closeD=()=>{sm.classList.remove('show');dr.classList.remove('open');dr.setAttribute('aria-hidden','true');db.setAttribute('aria-expanded','false');setTimeout(()=>{sm.hidden=true},300);lastF&&lastF.focus&&lastF.focus();};
+db.onclick=()=>dr.classList.contains('open')?closeD():openD();$('dclose2').onclick=closeD;sm.onclick=closeD;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))closeD()});
+dr.querySelector('.dmore').addEventListener('click',closeD);
 $('dprev').onclick=()=>go(cur-1);$('dnext').onclick=()=>go(cur+1);
 $('dplay').onclick=()=>{if(!ready)return;playing?player.pauseVideo():player.playVideo()};
 $('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dispatchEvent(new CustomEvent('kpdh-music',{detail:false}));dock.hidden=true;document.body.classList.remove('has-dock');ui()};
@@ -1166,7 +1196,7 @@ const play=n=>{if(!R||!on||!R.sounds[n])return;R.playSound(R.sounds[n],{volume:-
 if(R)['tink','swish','flick','glint','silk','aurora'].forEach(n=>R.preloadSound(R.sounds[n]));
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target;if(t.closest('#sfx'))return;
 if(t.closest('.fig.bleed .ph.silkon'))return play('silk');
-if(t.closest('#tracks button,#playall'))return play('aurora');
+if(t.closest('#tracks button,#dtracks button,#playall'))return play('aurora');
 if(t.closest('#cprev,#cnext,#dprev,#dnext'))return play('flick');
 if(t.closest('.rank button,#rall,.stabs button,.elist button,.seg button,.toc .more'))return play('glint');
 if(t.closest('a,button'))return play('tink');},{passive:true});
