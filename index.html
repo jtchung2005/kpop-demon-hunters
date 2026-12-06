@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
 @media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">封面</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#src">延伸閱讀</a></nav></div><div class="prog" id="prog"></div></header>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#src">延伸閱讀</a></nav></div><div class="prog" id="prog"></div></header>
 
 <style>
 .cover{padding:56px 0 0}
@@ -608,7 +608,7 @@ $('slotlist').innerHTML=all.map(s=>`<li><code>img/${esc(s[0])}.jpg</code><br>${e
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
-const order=[["home","封面"],["ch1","01｜文化製作"],["ch2","02｜跨媒介傳播"],["ch3","03｜商品化與粉絲參與"],["end","結語"],["src","延伸閱讀"]];
+const order=[["home","簡介"],["ch1","01｜文化製作"],["ch2","02｜跨媒介傳播"],["ch3","03｜商品化與粉絲參與"],["end","結語"],["src","延伸閱讀"]];
 const links=[...$('links').querySelectorAll('a')];
 order.forEach(([k],i)=>{const els=[...document.querySelectorAll(`[data-page="${k}"]`)];const pv=order[i-1],nx=order[i+1];const d=document.createElement('nav');d.className='pager';d.dataset.page=k;d.setAttribute('aria-label','換頁');d.innerHTML=`${pv?`<a href="#${pv[0]}"><small>← 上一頁</small><b>${pv[1]}</b></a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>下一頁 →</small><b>${nx[1]}</b></a>`:''}`;els[els.length-1].after(d);});
 const route=()=>{let k=(location.hash||'#home').slice(1);if(!order.some(o=>o[0]===k))k='home';document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==k);links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('prog').style.width=((order.findIndex(o=>o[0]===k)+1)/order.length*100)+'%';window.scrollTo(0,0);document.title=(k==='home'?'':order.find(o=>o[0]===k)[1]+'｜')+'全球流行文化';};
