@@ -974,7 +974,7 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 /* no edge glow, no haze */
 .glowframe{display:none!important}
 .songbg .veil,body.saved .songbg .veil{display:none!important}
-.songbg .sbm>div{opacity:.32}
+.songbg .sbm>*{opacity:.32}
 </style>
 <style>
 .ph.silkon{overflow:hidden}
@@ -1322,7 +1322,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 /* ---- one React Bits background per song ---- */
 {const FX=[
  ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffb52e',saturation:1.2,raysSpeed:1.1,lightSpread:1,rayLength:1.6,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1.2,haze:0,atmosphere:0,glow:.4}],
- ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.45,glow:.4,thickness:.7,flicker:.3,speed:.7,mouseInteraction:true,clickStrike:true}],
+ ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.3,glow:.3,thickness:.6,flicker:.2,speed:.6,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
  ['Threads','流動絲線',{color:'#3de0ff',accentColor:'#ff3d9a',amplitude:1.2,distance:.2,enableMouseInteraction:true,brightness:1.2}],
