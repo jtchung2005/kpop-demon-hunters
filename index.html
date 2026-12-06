@@ -507,6 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false">▾</button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
+<div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="歌單" aria-hidden="true">
@@ -514,7 +515,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <ol class="tracks dtracks" id="dtracks"></ol>
 <a class="dmore" href="#music">前往原聲帶頁 →</a>
 </aside>
-<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、Silk、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、Silk、LightRays、Lightning、DotGrid、PrismaticBurst、Threads、DarkVeil、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
 /* text-stream pieces from the group's script */
@@ -905,6 +906,22 @@ body.saved .drawer{box-shadow:-20px 0 60px rgba(255,200,61,.3)}
 body.has-dock.dock-min{padding-bottom:24px}
 @media(max-width:600px){.dock.min{right:10px;bottom:10px;grid-template-columns:60px auto}.dock.min .dv{width:60px}.dock.min .dc{grid-column:auto}}
 </style>
+<style>
+/* per-song background effects (React Bits) */
+html{background:var(--bg)}
+body{transition:background-color 1.2s}
+body.saved{background-color:transparent}
+.songbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#fff}
+body.saved .songbg{opacity:1}
+.songbg .sbm{position:absolute;inset:0;transition:opacity .6s ease}
+.songbg .sbm.swap{opacity:0}
+.songbg .sbm>div{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+.songbg .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.86) calc(50% - 420px),rgba(255,255,255,.86) calc(50% + 420px),rgba(255,255,255,.12) 100%)}
+@media(max-width:1000px){.songbg .veil{background:rgba(255,255,255,.78)}}
+body.saved .mast{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+</style>
+<link rel="stylesheet" href="js/songbg.css">
+<script src="js/songbg.js" defer></script>
 <script src="js/silk.js"></script>
 <script src="js/sound.js"></script>
 <script>
@@ -1183,7 +1200,7 @@ const dock=$('dock');
 const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEach((l,k)=>{const j=k%tracks.length;l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';dock.classList.toggle('on',playing);$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();dispatchEvent(new CustomEvent('kpdh-music',{detail:playing}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
-const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
+const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
 const setMin=v=>{dock.classList.toggle('min',v);document.body.classList.toggle('dock-min',v);$('dmin').setAttribute('aria-pressed',v);$('dmin').setAttribute('aria-label',v?'展開播放器':'縮小播放器');try{localStorage.setItem('kpdh-dock-min',v?'1':'0')}catch(e){}};
@@ -1239,6 +1256,21 @@ S.color=lerpHex(B.color,'#e8a400',k);S.sheenColor=lerpHex(B.sheenColor,'#ffffff'
 addEventListener('kpdh-music',e=>{const on=!!e.detail;clearTimeout(offT);
 if(on&&!saved){saved=true;document.body.classList.add('saved');ring();tween(1,1800);if(!reduce){for(let i=0;i<70;i++){const m=spawn();m.y=innerHeight*(.3+Math.random()*1.1);motes.push(m)}if(!mraf)mraf=requestAnimationFrame(mtick);}}
 else if(!on&&saved){offT=setTimeout(()=>{saved=false;document.body.classList.remove('saved');tween(0,1500);},600);}});
+}
+
+/* ---- one React Bits background per song ---- */
+{const FX=[
+ ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffc83d',raysSpeed:1.1,lightSpread:1,rayLength:1.6,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1.2}],
+ ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:1.1,speed:1,mouseInteraction:true,clickStrike:true}],
+ ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#f6c3da',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
+ ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
+ ['Threads','流動絲線',{color:'#3de0ff',accentColor:'#ff3d9a',amplitude:1.2,distance:.2,enableMouseInteraction:true,brightness:1.2}],
+ ['DarkVeil','迷幻暗紗',{color:'#c2185b',speed:.8,mouseInteraction:true,brightness:1}],
+ ['Aurora','結界極光',{colorStops:['#ffc83d','#ff3d9a','#3de0ff'],amplitude:1.1,blend:.55,height:.5,layers:2,mouseInteraction:true}]];
+const mount=$('sbm');let shown=-1,on=false,swapT=0;
+const render=i=>{if(!window.SongBG||i<0)return;const f=FX[i%FX.length];if(i===shown)return;shown=i;mount.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{try{SongBG.show(mount,f[0],f[2])}catch(e){}mount.classList.remove('swap')},on?450:0);const st=$('dst');if(st)st.textContent='正在播放・背景：'+f[1];};
+addEventListener('kpdh-track',e=>{if(on)render(e.detail)});
+addEventListener('kpdh-music',e=>{on=!!e.detail;if(on)render(window.__songIdx??0);else{setTimeout(()=>{if(!on&&window.SongBG){SongBG.clear();shown=-1;}},1800)}});
 }
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
