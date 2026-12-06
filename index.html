@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>獵魔女團互動導覽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning guide, warm and inviting, interactive
    IDEA a concert tour guidebook: three stops on a dotted route, each opening into a chapter
@@ -64,6 +64,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </style>
 <header class="band" id="home"><div class="wrap hero">
 <div>
+<p class="eyebrow">An Interactive Guide</p>
 <h1>《KPop 獵魔女團》<span>一部動畫電影的全球化</span></h1>
 <p>Sony 動畫製作、Netflix 發行、韓裔導演執筆的韓國故事，成了 Netflix 史上觀看次數最高的電影。本網頁分三部分整理：文化製作、跨媒介傳播、商品化與粉絲參與。</p>
 <p class="hint">點圓點看各部分內容，或用上方選單切換。</p>
@@ -107,7 +108,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .small{font-size:14px;color:var(--mute)}
 </style>
 <section class="band" id="ch1" style="--c:var(--teal)"><div class="wrap">
-<div class="ch-head"><span class="num">第一站</span><h2>文化製作</h2></div>
+<p class="eyebrow">Chapter I · Cultural Production</p><div class="ch-head"><span class="num">第一站</span><h2>文化製作</h2></div>
 <p class="intro">故事素材來自韓國，製作公司是日本 Sony 旗下的美國動畫公司，版權屬於 Netflix，主創是在北美長大的韓裔創作者。</p>
 
 <h3 class="sub">幕後團隊</h3>
@@ -175,7 +176,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .play{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mag);color:var(--bg);margin-bottom:8px}
 </style>
 <section class="band" id="ch2" style="--c:var(--mag)"><div class="wrap">
-<div class="ch-head"><span class="num">第二站</span><h2>跨媒介傳播</h2></div>
+<p class="eyebrow">Chapter II · Transmedia</p><div class="ch-head"><span class="num">第二站</span><h2>跨媒介傳播</h2></div>
 <p class="intro">片中的女團 HUNTR/X 並不存在，主題曲〈Golden〉卻和真人歌手一起競爭排行榜，拿下葛萊美與奧斯卡。編劇 Hannah McMechan 說，除了一支預告片幾乎沒有行銷，作品是靠 TikTok 粉絲剪輯紅起來的。</p>
 <div class="two" style="margin-top:28px">
 <div class="chart"><h3>K-pop 相關歌曲在 Billboard Hot 100 的冠軍週數</h3><div id="bars"></div><p class="small" style="margin:8px 0 0">〈Golden〉是首支登頂 Hot 100 的 K-pop 女團歌曲；BTS 其他單週冠軍未列出。來源：Billboard、Netflix 一週年數據。</p></div>
@@ -205,7 +206,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .fans .card a{font-size:14px}
 </style>
 <section class="band" id="ch3" style="--c:var(--gold)"><div class="wrap">
-<div class="ch-head"><span class="num">第三站</span><h2>商品化與粉絲參與</h2></div>
+<p class="eyebrow">Chapter III · Fans &amp; Merchandise</p><div class="ch-head"><span class="num">第三站</span><h2>商品化與粉絲參與</h2></div>
 <p class="intro">角色被做成萬聖節服裝、玩具，也出現在大量翻唱影片中。K-pop 原本以青少年為主要受眾，這部動畫讓兒童與家庭也成為消費者；韓國的博物館與觀光業同時受惠。</p>
 <div class="two" style="margin-top:28px">
 <div class="chart"><h3>2025 美國萬聖節熱門變裝前五名</h3><div class="rank" id="rank"></div><p class="small" style="margin:0">Google Frightgeist 搜尋資料，範圍為美國；兒童變裝榜第一名也是 Rumi。</p></div>
@@ -243,7 +244,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .qnav button:disabled{opacity:.4;cursor:default}
 </style>
 <section class="band" id="quiz"><div class="wrap">
-<h2 style="text-align:center">小測驗</h2>
+<p class="eyebrow" style="justify-content:center">Quiz</p><h2 style="text-align:center">小測驗</h2>
 <div class="qbox" id="qbox"></div>
 </div></section>
 
@@ -260,12 +261,12 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 .go{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:0;padding:10px 22px;font-weight:700}
 </style>
 <section class="band" id="imgs"><div class="wrap">
-<h2>圖片清單</h2>
+<p class="eyebrow">Image List</p><h2>圖片清單</h2>
 <p class="small">網頁目前預留以下圖片位置。請把圖片依檔名命名（JPG），並記下每張圖的來源，之後一起放進網頁。</p>
 <ul class="slots" id="slotlist"></ul>
 </div></section>
 <section class="band" id="src"><div class="wrap">
-<h2>資料來源</h2>
+<p class="eyebrow">References</p><h2>資料來源</h2>
 <ol id="srcs"></ol>
 </div></section>
 <footer>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日・圖示為自繪，未使用電影劇照與角色圖</footer>
@@ -320,6 +321,35 @@ h1,h2,.sub,.big,.stats b,.stop strong,.nav b{font-family:"Noto Sans TC",system-u
 .mbox{background:#000;border:1px solid var(--line);border-top:2px solid var(--gold)}
 .tag{background:none;padding:0;color:var(--mute)}
 .band{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
+</style>
+<style>
+/* refined type scale: small body, generous leading, italic serif eyebrows */
+body{font-size:15px;line-height:1.85;letter-spacing:.03em;color:#d2d2d2}
+h1,h2,h3,.stats b,.big,b,strong{color:#f5f5f5}
+.hero h1{font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.35}
+.hero h1 span{font-size:15px;font-weight:400;color:var(--mute);margin-top:12px;letter-spacing:.08em}
+.hero p,.intro{font-size:15px;line-height:1.95;color:#bdbdbd;max-width:36em}
+.hint,.small{font-size:13px;line-height:1.8}
+.ch-head{display:block}
+.ch-head h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:.04em}
+.ch-head .num{display:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font:italic 500 12.5px/1.4 "Playfair Display",Georgia,serif;letter-spacing:.14em;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
+.eyebrow::after{content:"";width:48px;height:1px;background:color-mix(in srgb,var(--gold) 60%,transparent)}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:.04em}
+.sub{font-size:17px;font-weight:600;letter-spacing:.05em;margin:56px 0 16px}
+h3{font-size:16px;font-weight:600;letter-spacing:.04em}
+.stats b{font-size:clamp(24px,2.6vw,30px);font-weight:300;letter-spacing:.02em}
+.stats span{font-size:13px}
+.big{font-size:clamp(30px,3.6vw,40px);font-weight:300}
+.card p,.media .small,.detail p{font-size:14.5px;color:#bdbdbd}
+.theory ul,.view ol,.tl,.flowbox,.brow,#src ol{font-size:14px}
+.nav .links a{font-size:13.5px;letter-spacing:.06em;font-weight:400}
+.nav b{font-size:15px;font-weight:500;letter-spacing:.06em}
+.stop strong{font-size:15px;font-weight:500;letter-spacing:.06em}
+.stop small{font:italic 500 11.5px "Playfair Display",Georgia,serif;letter-spacing:.12em}
+.qbox h3{font-size:18px}
+.opts button,.tabs button,.toggle button,.rank button{font-size:14.5px}
+footer{font-size:12.5px;letter-spacing:.08em}
 </style>
 <script>
 {
