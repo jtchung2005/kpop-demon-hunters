@@ -515,7 +515,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <ol class="tracks dtracks" id="dtracks"></ol>
 <a class="dmore" href="#music">前往原聲帶頁 →</a>
 </aside>
-<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、SplashCursor、LightRays、Lightning、DotGrid、PrismaticBurst、Threads、DarkVeil、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、SplashCursor、Hyperspeed、LaserFlow、LightRays、Lightning、DotGrid、PrismaticBurst、Threads、DarkVeil、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
 /* text-stream pieces from the group's script */
@@ -986,11 +986,11 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 /* Golden: full-strength gold rays + twinkling glitter behind the text */
 #glit{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease;pointer-events:none}
 body.saved[data-song="0"] #glit{opacity:1}
-body.saved[data-song="0"] .songbg .sbm>*{opacity:.9}
+body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 </style>
-<link rel="stylesheet" href="js/songbg.css?v=4">
-<script src="js/songbg.js?v=4" defer></script>
-<script src="js/sound.js?v=4"></script>
+<link rel="stylesheet" href="js/songbg.css?v=5">
+<script src="js/songbg.js?v=5" defer></script>
+<script src="js/sound.js?v=5"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1332,7 +1332,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 
 /* ---- one React Bits background per song ---- */
 {const FX=[
- ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffd35c',raysSpeed:1.1,lightSpread:1,rayLength:1.8,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1}],
+ ['GoldRush','金色光速・雷射光流',{hyper:{curve:'gentle',speed:1,lanes:3,density:1,glow:1.2,tailColors:['#ffc83d','#ff9d00','#ffe08a'],headColors:['#fff3c4','#ffd35c','#ff6fae'],poleColors:['#ffc83d'],roadColor:'#1d1406',lineColor:'#ffc83d',background:'#140d03',theme:'dark',interactive:false},laser:{color:'#ffc83d',intensity:1,intro:true,mouseInteraction:false,theme:'dark'}}],
  ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.3,glow:.3,thickness:.6,flicker:.2,speed:.6,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
