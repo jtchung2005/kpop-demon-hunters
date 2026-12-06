@@ -62,7 +62,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .stop strong{font-family:"Noto Serif TC",serif;font-size:clamp(15px,1.8vw,19px);line-height:1.35}
 .hint{font-size:14px;color:var(--mute);margin-top:6px}
 </style>
-<header class="band" id="home"><div class="wrap hero">
+<header class="band" id="home" data-page="home"><div class="wrap hero">
 <div>
 <p class="eyebrow">An Interactive Guide</p>
 <h1>《KPop 獵魔女團》<span>一部動畫電影的全球化</span></h1>
@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .stats b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(26px,3vw,34px);color:var(--gold);white-space:nowrap}
 .stats span{font-size:14px;color:var(--mute)}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap"><div class="stats" id="stats"></div><p class="hint">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料整理至 2026 年 12 月。</p></div></section>
+<section class="band" style="padding-top:0" data-page="home"><div class="wrap"><div class="stats" id="stats"></div><p class="hint">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料整理至 2026 年 12 月。</p></div></section>
 
 <style>
 .ch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:8px}
@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .card .more{font-size:13px;color:var(--mute);margin-top:8px;display:block}
 .small{font-size:14px;color:var(--mute)}
 </style>
-<section class="band" id="ch1" style="--c:var(--teal)"><div class="wrap">
+<section class="band" id="ch1" data-page="ch1" style="--c:var(--teal)"><div class="wrap">
 <p class="eyebrow">Chapter I · Cultural Production</p><div class="ch-head"><span class="num">第一站</span><h2>文化製作</h2></div>
 <p class="intro">故事素材來自韓國，製作公司是日本 Sony 旗下的美國動畫公司，版權屬於 Netflix，主創是在北美長大的韓裔創作者。</p>
 
@@ -175,7 +175,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .media .ty{font-size:13px;font-weight:700;color:var(--mag)}
 .play{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mag);color:var(--bg);margin-bottom:8px}
 </style>
-<section class="band" id="ch2" style="--c:var(--mag)"><div class="wrap">
+<section class="band" id="ch2" data-page="ch2" style="--c:var(--mag)"><div class="wrap">
 <p class="eyebrow">Chapter II · Transmedia</p><div class="ch-head"><span class="num">第二站</span><h2>跨媒介傳播</h2></div>
 <p class="intro">片中的女團 HUNTR/X 並不存在，主題曲〈Golden〉卻和真人歌手一起競爭排行榜，拿下葛萊美與奧斯卡。編劇 Hannah McMechan 說，除了一支預告片幾乎沒有行銷，作品是靠 TikTok 粉絲剪輯紅起來的。</p>
 <div class="two" style="margin-top:28px">
@@ -205,7 +205,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .big{font-family:"Noto Serif TC",serif;font-size:clamp(38px,5vw,56px);color:var(--gold);line-height:1.1}
 .fans .card a{font-size:14px}
 </style>
-<section class="band" id="ch3" style="--c:var(--gold)"><div class="wrap">
+<section class="band" id="ch3" data-page="ch3" style="--c:var(--gold)"><div class="wrap">
 <p class="eyebrow">Chapter III · Fans &amp; Merchandise</p><div class="ch-head"><span class="num">第三站</span><h2>商品化與粉絲參與</h2></div>
 <p class="intro">角色被做成萬聖節服裝、玩具，也出現在大量翻唱影片中。K-pop 原本以青少年為主要受眾，這部動畫讓兒童與家庭也成為消費者；韓國的博物館與觀光業同時受惠。</p>
 <div class="two" style="margin-top:28px">
@@ -243,7 +243,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .qnav button{border:0;background:var(--gold);color:#1b1410;border-radius:0;padding:10px 22px;font-weight:700;min-height:44px}
 .qnav button:disabled{opacity:.4;cursor:default}
 </style>
-<section class="band" id="quiz"><div class="wrap">
+<section class="band" id="quiz" data-page="quiz"><div class="wrap">
 <p class="eyebrow" style="justify-content:center">Quiz</p><h2 style="text-align:center">小測驗</h2>
 <div class="qbox" id="qbox"></div>
 </div></section>
@@ -260,12 +260,12 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 .mclose{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;width:44px;height:44px}
 .go{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:0;padding:10px 22px;font-weight:700}
 </style>
-<section class="band" id="imgs"><div class="wrap">
+<section class="band" id="imgs" data-page="src"><div class="wrap">
 <p class="eyebrow">Image List</p><h2>圖片清單</h2>
 <p class="small">網頁目前預留以下圖片位置。請把圖片依檔名命名（JPG），並記下每張圖的來源，之後一起放進網頁。</p>
 <ul class="slots" id="slotlist"></ul>
 </div></section>
-<section class="band" id="src"><div class="wrap">
+<section class="band" id="src" data-page="src"><div class="wrap">
 <p class="eyebrow">References</p><h2>資料來源</h2>
 <ol id="srcs"></ol>
 </div></section>
@@ -375,6 +375,47 @@ footer{font-size:12.5px;letter-spacing:.08em}
 .mclose{border-radius:50%!important;border:1px solid #3a3a3a!important;width:40px;height:40px;font-size:20px;line-height:1}
 .stop{transition:border-color .26s,transform .26s}
 </style>
+<style>
+/* paged views */
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+.prog{transition:width .26s}
+.pager{padding-top:8px!important;padding-bottom:56px!important}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+.pgn{font:italic 500 13px "Playfair Display",Georgia,serif;letter-spacing:.14em;color:var(--mute)}
+.pg .pill{display:inline-flex;align-items:center;min-height:44px;padding:11px 24px;border:1px solid #3a3a3a;border-radius:999px;color:#d2d2d2;text-decoration:none;font-size:14.5px;letter-spacing:.05em;transition:color .26s,background-color .26s,border-color .26s}
+.pg .pill:hover{border-color:var(--gold);color:var(--gold)}
+.pg .pnext{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
+.pg .pnext:hover{background:transparent}
+#home{min-height:auto}
+@media(max-width:520px){.pgn{display:none}.pg .pill{padding:10px 18px;font-size:13.5px}}
+</style>
+<style>
+/* glass: dim colour glows behind frosted panels */
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 82% 12%,rgba(255,61,154,.22),transparent 60%),radial-gradient(36vw 36vw at 8% 38%,rgba(61,224,255,.14),transparent 60%),radial-gradient(42vw 42vw at 60% 92%,rgba(255,200,61,.16),transparent 60%);filter:blur(40px)}
+body{background:#000}
+.card,.chart,.qbox,.media a,.flowbox>div,.detail,.stats,.tile,.theory,.view{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)!important}
+.card,.media a{padding:20px 22px!important}
+.chart,.qbox{padding:22px 24px!important}
+.detail{padding:18px 22px!important;border-left:1px solid rgba(255,200,61,.45)!important}
+.flowbox>div{padding:14px 18px!important}
+.theory,.view{padding:20px 24px!important}
+.stats{overflow:hidden}
+.stats div{padding:20px 22px!important}
+.tile{border-radius:16px!important}
+.tile[aria-pressed=true]{background:rgba(255,200,61,.12)!important;border-color:rgba(255,200,61,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
+.flip[aria-pressed=true]{border-color:rgba(255,200,61,.45)!important}
+.ph{border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.nav{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
+.stop{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.4)}
+.tabs button,.toggle button,.rank button,.opts button,#rall,.pg .pill:not(.pnext),.media a::after{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true]{background:var(--gold)!important;border-color:var(--gold)!important}
+.modal{background:rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mbox{background:rgba(20,20,20,.6)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
+.brow .bar{background:rgba(255,255,255,.06)!important;border-radius:999px}
+.brow .bar i{border-radius:999px}
+#quiz{border:0}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -449,9 +490,11 @@ const all=[...document.querySelectorAll('[data-slot]')].map(e=>e.dataset.slot.sp
 for(let i=2;i<=6;i++)all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
 all.sort((a,b)=>a[0].localeCompare(b[0]));
 $('slotlist').innerHTML=all.map(s=>`<li><code>img/${esc(s[0])}.jpg</code><br>${esc(s[1])}</li>`).join('');
-const secs=['home','ch1','ch2','ch3','quiz','src'].map($);const links=[...$('links').querySelectorAll('a')];
-const onS=()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k));};
-addEventListener('scroll',onS,{passive:true});onS();
+const order=[["home","首頁"],["ch1","文化製作"],["ch2","跨媒介傳播"],["ch3","商品化與粉絲參與"],["quiz","小測驗"],["src","資料來源"]];
+const links=[...$('links').querySelectorAll('a')];
+order.forEach(([k],i)=>{const els=[...document.querySelectorAll(`[data-page="${k}"]`)];const lastEl=els[els.length-1];const pv=order[i-1],nx=order[i+1];const d=document.createElement('nav');d.className='pager band';d.dataset.page=k;d.setAttribute('aria-label','換頁');d.innerHTML=`<div class="wrap pg">${pv?`<a class="pill" href="#${pv[0]}">← ${pv[1]}</a>`:'<span></span>'}<span class="pgn">${i+1} / ${order.length}</span>${nx?`<a class="pill pnext" href="#${nx[0]}">${nx[1]} →</a>`:'<span></span>'}</div>`;lastEl.after(d);});
+const route=()=>{let k=(location.hash||'#home').slice(1);if(!order.some(o=>o[0]===k))k='home';document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==k);links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('prog').style.width=((order.findIndex(o=>o[0]===k)+1)/order.length*100)+'%';window.scrollTo(0,0);document.title=(k==='home'?'':order.find(o=>o[0]===k)[1]+'｜')+'獵魔女團互動導覽';};
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
