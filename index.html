@@ -271,6 +271,56 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 <footer>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日・圖示為自繪，未使用電影劇照與角色圖</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"><button class="mclose" id="mclose" aria-label="關閉">×</button><div id="mcont"></div></div></div>
 
+<style>
+/* minimal override: black, one accent, rules instead of boxes */
+:root,:root[data-theme=light],:root[data-theme=dark]{--paper:#000;--soft:#000;--mag:#ffc83d;--teal:#ffc83d;--gold:#ffc83d;--line:#262626;--mute:#8a8a8a}
+h1,h2,.sub,.big,.stats b,.stop strong,.nav b{font-family:"Noto Sans TC",system-ui,sans-serif!important;font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.stats{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0}
+.stats div{background:none;padding:20px 0}
+.stats b{color:var(--ink);font-weight:500}
+.card,.chart,.detail,.qbox,.media a,.flowbox>div,.tl button,.tabs button,.opts button,.rank button,.toggle,.toggle button,.tile{background:none!important;border:0!important;border-radius:0}
+.card,.media a{border-top:1px solid var(--line)!important;padding:16px 0}
+.chart,.qbox{padding:0}
+.detail{border-left:1px solid var(--gold)!important;padding:4px 0 4px 18px}
+.tl button{border-bottom:1px solid var(--line)!important;padding:12px 0}
+.tl button[aria-expanded=true] time,.tl time{color:var(--gold)}
+.tabs button{padding:6px 0;margin-right:16px;color:var(--mute);min-height:40px}
+.tabs button[aria-selected=true]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)}
+.flowbox>div{border-top:1px solid var(--line)!important;padding:12px 0}
+.tile{color:var(--mute)}
+.tile svg{opacity:.85}
+.tile[aria-pressed=true]{color:var(--gold)!important;box-shadow:inset 0 -2px 0 var(--gold)}
+.flip[aria-pressed=true]{box-shadow:none}
+.flip[aria-pressed=true] .role{color:var(--gold)}
+.role,.media .ty,.unit,.num{color:var(--mute)!important}
+.num{border:0;padding:0;font-size:14px}
+.theory{background:none!important;border-top:1px solid var(--line);padding:20px 0 0;margin:40px 0 0}
+.theory h3,.view h3{color:var(--mute);font-size:14px;font-weight:500}
+.view{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+#ch2{background:none}
+.ph{background:#0a0a0a;border:1px solid var(--line)}
+.ph .in b{color:var(--mute)}
+.stop{background:#000;border:1px solid var(--line)!important}
+.stop:hover{border-color:var(--gold)!important}
+.stop small{color:var(--mute)}
+.rank button{border-bottom:1px solid var(--line)!important;min-width:6em;padding:8px 0;margin-right:12px}
+.rank button b{color:var(--mute)!important}
+.rank button[aria-pressed=true]{color:var(--gold)!important}
+.toggle button{padding:6px 0;margin-right:16px;color:var(--mute)}
+.toggle button[aria-pressed=true]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)}
+.brow .bar{background:#141414}
+.brow .bar i{background:#555}
+.brow.hi .bar i{background:var(--gold)}
+.opts button{border-bottom:1px solid var(--line)!important;padding:12px 0}
+.opts button.ok{color:var(--gold)}
+.opts button.no{color:var(--mute);text-decoration:line-through}
+.qnav button{background:none;color:var(--gold);border:1px solid var(--gold);border-radius:0}
+.go{background:none;color:var(--gold);border:1px solid var(--gold)}
+.mbox{background:#000;border:1px solid var(--line);border-top:2px solid var(--gold)}
+.tag{background:none;padding:0;color:var(--mute)}
+.band{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
