@@ -507,6 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false"></button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
+<div id="intro" aria-hidden="true"><span>點一下略過</span></div>
 <div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -988,9 +989,18 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 body.saved[data-song="0"] #glit{opacity:1}
 body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 </style>
-<link rel="stylesheet" href="js/songbg.css?v=8">
-<script src="js/songbg.js?v=8" defer></script>
-<script src="js/sound.js?v=8"></script>
+<style>
+/* opening: Laser Flow plays on black, then the site fades in */
+#intro{position:fixed;inset:0;z-index:10000;background:#000;cursor:pointer;transition:opacity 1.4s ease}
+#intro>div{position:absolute;inset:0}
+#intro span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:500 12px/1 'Noto Sans TC',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45);z-index:2}
+#intro.out{opacity:0;pointer-events:none}
+html.intro-on body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<link rel="stylesheet" href="js/songbg.css?v=9">
+<script src="js/songbg.js?v=9" defer></script>
+<script src="js/sound.js?v=9"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1332,7 +1342,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 
 /* ---- one React Bits background per song ---- */
 {const FX=[
- ['GoldRush','金色光速・雷射光流',{hyper:{curve:'gentle',speed:1,lanes:3,density:1,glow:1.2,tailColors:['#ffc83d','#ff9d00','#ffe08a'],headColors:['#fff3c4','#ffd35c','#ff6fae'],poleColors:['#ffc83d'],roadColor:'#1d1406',lineColor:'#ffc83d',background:'#140d03',theme:'dark',interactive:false},laser:{color:'#ffc83d',intensity:2.2,intro:true,mouseInteraction:false,theme:'dark'}}],
+ ['GoldRush','金色光速・雷射光流',{hyper:{curve:'gentle',speed:1,lanes:3,density:1,glow:1.2,tailColors:['#ffc83d','#ff9d00','#ffe08a'],headColors:['#fff3c4','#ffd35c','#ff6fae'],poleColors:['#ffc83d'],roadColor:'#1d1406',lineColor:'#ffc83d',background:'#140d03',theme:'dark',interactive:false}}],
  ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.3,glow:.3,thickness:.6,flicker:.2,speed:.6,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
@@ -1373,6 +1383,12 @@ const tick=t=>{x.clearRect(0,0,W,H);const k=t/1000;for(const q of P){const a=Mat
 const on=()=>document.body.classList.contains('saved')&&document.body.dataset.song==='0';
 const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(!raf){size();raf=requestAnimationFrame(tick)}}else if(raf){setTimeout(()=>{if(!on()&&raf){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,W,H)}},1100)}};
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
+
+/* opening Laser Flow, then reveal the site */
+{const el=document.getElementById('intro');if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
+const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{color:'#ffc83d',intensity:2.2,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
+const end=()=>{if(done)return;done=true;el.classList.add('out');document.documentElement.classList.remove('intro-on');setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},1500)};
+el.addEventListener('click',end);setTimeout(end,4800);}else if(el){el.remove()}}
 </script>
 </body>
 </html>
