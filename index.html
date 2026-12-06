@@ -937,7 +937,7 @@ canvas.motes,.night .sp{display:none!important}
 <style>
 /* per-song colour theme while music plays: dark songs go black, others take the song's colour */
 body.saved{--bg:#08070b;--paper:#111014;--ink:#f3f1f5;--ink2:#d4d0da;--mute:#9e98a8;--rule:#2d2a33;--tint:#17151c;--acc:#ff5c9d;--acc2:#ffc83d;--acc2t:#ffd36b;--veil:8,7,11;color:var(--ink2)}
-body.saved[data-song="0"]{--bg:#ffe9a6;--paper:#fff3cc;--ink:#2b1500;--ink2:#4a2a00;--mute:#94621a;--rule:#f0c766;--tint:#ffdf85;--acc:#d81b60;--veil:255,233,166}
+body.saved[data-song="0"]{--bg:#140d03;--paper:#1d1406;--ink:#fff6e2;--ink2:#f1dfb8;--mute:#bfa473;--rule:#3b2c12;--tint:#22180a;--acc:#ffc83d;--veil:20,13,3}
 body.saved[data-song="1"]{--bg:#1a0714;--paper:#240b1c;--ink:#fff0f7;--ink2:#f0cfe0;--mute:#c493ad;--rule:#44203a;--tint:#2c1024;--acc:#ff5c9d;--veil:26,7,20}
 body.saved[data-song="2"]{--bg:#e6fbff;--paper:#f5feff;--ink:#062033;--ink2:#12384f;--mute:#4f7c93;--rule:#bdeaf5;--tint:#d2f5ff;--acc:#ff3d9a;--veil:230,251,255}
 body.saved[data-song="3"]{--bg:#1b0508;--paper:#26090d;--ink:#fff1f1;--ink2:#f2cfcf;--mute:#c48f92;--rule:#46181d;--tint:#2d0b10;--acc:#ff4d5e;--veil:27,5,8}
@@ -1321,8 +1321,8 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 
 /* ---- one React Bits background per song ---- */
 {const FX=[
- ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ff9d00',saturation:1.4,raysSpeed:1.1,lightSpread:1,rayLength:1.6,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1.2,haze:0,atmosphere:0,glow:.4}],
- ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:1.1,speed:1,mouseInteraction:true,clickStrike:true}],
+ ['LightRays','金色光束',{raysOrigin:'top-center',raysColor:'#ffb52e',saturation:1.2,raysSpeed:1.1,lightSpread:1,rayLength:1.6,pulsating:true,followMouse:true,mouseInfluence:.15,intensity:1.2,haze:0,atmosphere:0,glow:.4}],
+ ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.45,glow:.4,thickness:.7,flicker:.3,speed:.7,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
  ['Threads','流動絲線',{color:'#3de0ff',accentColor:'#ff3d9a',amplitude:1.2,distance:.2,enableMouseInteraction:true,brightness:1.2}],
