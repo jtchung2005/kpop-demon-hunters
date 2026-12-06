@@ -461,7 +461,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <header data-page="music" class="chead"><div class="wide">
 <span class="label">Soundtrack</span>
 <h2>原聲帶：聽見 HUNTR/X</h2>
-<p class="dek">電影原聲帶中的歌曲，在片中各自承擔角色塑造與劇情推進的功能。點選任一首開始播放，播放器會固定在畫面下方，切換到其他頁面時音樂會繼續播放。</p>
+<p class="dek">電影原聲帶中的歌曲，在片中各自承擔角色塑造與劇情推進的功能。點選任一首開始播放，播放器會固定在畫面下方，切換到其他頁面時音樂會繼續播放。就像電影裡以歌聲守護世界，音樂響起時，整個網站也會被點亮。</p>
 </div></header>
 <section data-page="music" class="col body musicp">
 <div class="mtools"><button class="mplay" id="playall">▶ 全部播放</button><span class="note">共 7 首・官方歌詞影片</span></div>
@@ -507,6 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><a href="#music" class="dlist" aria-label="歌單">歌單</a><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
+<div class="glowframe" aria-hidden="true"></div>
 <footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、Silk、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
@@ -840,6 +841,29 @@ body.has-dock{padding-bottom:120px}
 .sfx:hover{border-color:var(--acc);color:var(--acc)}
 .sfx[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 </style>
+<style>
+/* music saves the world: site transformation while music plays */
+.honmoon-ring{position:fixed;z-index:70;pointer-events:none;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #ffc83d;box-shadow:0 0 30px 8px rgba(255,200,61,.55),inset 0 0 30px 6px rgba(255,61,154,.45);animation:honmoon 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes honmoon{0%{transform:scale(.2);opacity:1}70%{opacity:.85}100%{transform:scale(90);opacity:0}}
+.glowframe{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;transition:opacity 1.5s ease;box-shadow:inset 0 0 90px 10px rgba(255,200,61,.38),inset 0 0 220px 30px rgba(255,61,154,.16)}
+body.saved .glowframe{opacity:1;animation:breatheFrame 4s ease-in-out infinite}
+@keyframes breatheFrame{0%,100%{box-shadow:inset 0 0 80px 8px rgba(255,200,61,.32),inset 0 0 200px 24px rgba(255,61,154,.12)}50%{box-shadow:inset 0 0 120px 16px rgba(255,200,61,.5),inset 0 0 260px 40px rgba(255,61,154,.22)}}
+canvas.motes{position:fixed;inset:0;width:100vw;height:100vh;z-index:44;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
+body.saved canvas.motes{opacity:1}
+.cover h1,.chead h2,.chead h2 .bt{transition:color 1.2s ease}
+body.saved .cover h1,body.saved .chead h2{background:linear-gradient(100deg,#b8860b 0%,#ffc83d 25%,#ff3d9a 50%,#ffc83d 75%,#b8860b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+body.saved .cover h1 .bt,body.saved .chead h2 .bt{color:transparent;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text}
+@keyframes shine{to{background-position:-250% 0}}
+.prog{transition:width .4s,box-shadow 1.2s,background-color 1.2s}
+body.saved .prog{background:linear-gradient(90deg,#ffc83d,#ff3d9a);box-shadow:0 0 14px rgba(255,200,61,.8)}
+body.saved .mast nav a.on{color:#c98a00}
+body.saved .mast nav a::after{background:linear-gradient(90deg,#ffc83d,#ff3d9a)}
+.night .magic canvas.aurora,.night .sp{transition:opacity 1.5s,filter 1.5s}
+body.saved .night .magic canvas.aurora{opacity:1;filter:saturate(1.4) brightness(1.35)}
+body.saved .night .sp{filter:brightness(1.6)}
+body.saved .dock{box-shadow:0 0 0 1px rgba(255,200,61,.6),0 12px 40px rgba(255,200,61,.35)}
+@media (prefers-reduced-motion:reduce){.honmoon-ring,canvas.motes{display:none}body.saved .glowframe{animation:none}body.saved .cover h1,body.saved .chead h2{animation:none}}
+</style>
 <script src="js/silk.js"></script>
 <script src="js/sound.js"></script>
 <script>
@@ -1117,18 +1141,18 @@ let player=null,cur=-1,ready=false,pending=null,playing=false;
 const dock=$('dock');
 const ui=()=>{ol.querySelectorAll('li').forEach((l,j)=>{l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
-const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui()},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
+const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();dispatchEvent(new CustomEvent('kpdh-music',{detail:playing}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 ol.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
 $('dprev').onclick=()=>go(cur-1);$('dnext').onclick=()=>go(cur+1);
 $('dplay').onclick=()=>{if(!ready)return;playing?player.pauseVideo():player.playVideo()};
-$('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dock.hidden=true;document.body.classList.remove('has-dock');ui()};
+$('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dispatchEvent(new CustomEvent('kpdh-music',{detail:false}));dock.hidden=true;document.body.classList.remove('has-dock');ui()};
 }
 
 /* ---- Silk hero (React Bits) + Sound Lab sounds driving it ---- */
 {let silk=null;const SB={speed:4,scale:1,color:'#c2185b',sheenColor:'#ffc83d',noiseIntensity:1.2,rotation:0,sheen:.6,depth:.5,glow:.35,ripple:1,wave:1,variation:0,mouseInteraction:true,interactionStrength:1,clickRipple:true,intro:true,fade:0,lightMode:false,paused:false};
-const tryMount=()=>{const host=document.querySelector('.fig.bleed .ph.silkon');if(!host||silk||!window.SilkLib)return;silk={...SB};SilkLib.mountSilk(host,silk);};
+const tryMount=()=>{const host=document.querySelector('.fig.bleed .ph.silkon');if(!host||silk||!window.SilkLib)return;silk={...SB};window.__silk=silk;window.__silkBase=SB;SilkLib.mountSilk(host,silk);};
 new MutationObserver(tryMount).observe(document.querySelector('.fig.bleed'),{subtree:true,attributes:true,attributeFilter:['class']});tryMount();
 const R=window.RBSound;let on=true;try{on=localStorage.getItem('kpdh-sfx')!=='off'}catch(e){}
 const btn=$('sfx');const setOn=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'音效 開':'音效 關';R&&R.setSoundMuted(!v);try{localStorage.setItem('kpdh-sfx',v?'on':'off')}catch(e){}};setOn(on);
@@ -1147,6 +1171,24 @@ if(t.closest('#cprev,#cnext,#dprev,#dnext'))return play('flick');
 if(t.closest('.rank button,#rall,.stabs button,.elist button,.seg button,.toc .more'))return play('glint');
 if(t.closest('a,button'))return play('tink');},{passive:true});
 addEventListener('hashchange',()=>play('swish'));
+}
+
+/* ---- music saves the world ---- */
+{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let saved=false,offT=0;
+const mc=document.createElement('canvas');mc.className='motes';mc.setAttribute('aria-hidden','true');document.body.append(mc);const mx=mc.getContext('2d');let motes=[],mraf=0;
+const msz=()=>{const r=Math.min(devicePixelRatio||1,2);mc.width=innerWidth*r;mc.height=innerHeight*r;mx.setTransform(r,0,0,r,0,0)};msz();addEventListener('resize',msz);
+const spawn=()=>({x:Math.random()*innerWidth,y:innerHeight+10+Math.random()*innerHeight*.5,r:1+Math.random()*2.6,v:18+Math.random()*40,w:Math.random()*Math.PI*2,c:Math.random()<.7?'255,200,61':'255,111,174'});
+let mlast=0;const mtick=now=>{const dt=mlast?Math.min(.05,(now-mlast)/1000):.016;mlast=now;mx.clearRect(0,0,innerWidth,innerHeight);
+for(const m of motes){m.y-=m.v*dt;m.w+=dt*1.5;const x=m.x+Math.sin(m.w)*14;const a=Math.max(0,Math.min(1,m.y/innerHeight*1.4));mx.beginPath();mx.fillStyle=`rgba(${m.c},${(.35+.5*a).toFixed(2)})`;mx.shadowColor=`rgba(${m.c},.9)`;mx.shadowBlur=10;mx.arc(x,m.y,m.r,0,Math.PI*2);mx.fill();if(m.y<-20&&saved)Object.assign(m,spawn());}
+mx.shadowBlur=0;motes=motes.filter(m=>m.y>-20);if(motes.length){mraf=requestAnimationFrame(mtick)}else{mraf=0;mlast=0}};
+const ring=()=>{if(reduce)return;const d=$('dock');const r=d&&!d.hidden?d.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const el=document.createElement('div');el.className='honmoon-ring';el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';document.body.append(el);setTimeout(()=>el.remove(),1900);};
+let tw=0;const tween=(to,ms)=>{const S=window.__silk,B=window.__silkBase;if(!S||!B)return;cancelAnimationFrame(tw);const from={k:S.__k||0};const t0=performance.now();
+const lerpHex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const step=now=>{const t=Math.min(1,(now-t0)/ms),e=t*t*(3-2*t),k=from.k+(to-from.k)*e;S.__k=k;
+S.color=lerpHex(B.color,'#e8a400',k);S.sheenColor=lerpHex(B.sheenColor,'#ffffff',k);B.speed=4+k*6;B.glow=.35+k*.8;B.sheen=.6+k*.9;S.speed=B.speed;S.glow=B.glow;S.sheen=B.sheen;S.__wakeNow&&S.__wakeNow();if(t<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)};
+addEventListener('kpdh-music',e=>{const on=!!e.detail;clearTimeout(offT);
+if(on&&!saved){saved=true;document.body.classList.add('saved');ring();tween(1,1800);if(!reduce){for(let i=0;i<70;i++){const m=spawn();m.y=innerHeight*(.3+Math.random()*1.1);motes.push(m)}if(!mraf)mraf=requestAnimationFrame(mtick);}}
+else if(!on&&saved){offT=setTimeout(()=>{saved=false;document.body.classList.remove('saved');tween(0,1500);},600);}});
 }
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
