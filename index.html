@@ -930,6 +930,10 @@ body.saved .night .magic canvas.aurora{opacity:.8!important}
 #dmin svg{width:18px;height:18px}
 .dock.min #dmin{transform:none!important}
 </style>
+<style>
+/* no floating dots */
+canvas.motes,.night .sp{display:none!important}
+</style>
 <link rel="stylesheet" href="js/songbg.css">
 <script src="js/songbg.js" defer></script>
 <script src="js/silk.js"></script>
@@ -1010,7 +1014,7 @@ let paused=false;const car=tr.closest('.carousel');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden&&!car.closest('[hidden]'))cgo(ci+1)},5000);}
 
 {const mg=$('magic');const cols=['#ffc83d','#ff6fae','#3de0ff','#ffffff','#ffe08a'];let h='';let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-for(let i=0;i<90;i++){const sz=(rnd()*2.4+1).toFixed(1);const star=rnd()<.18;h+=`<i class="sp${star?' star':''}" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;--c:${cols[Math.floor(rnd()*cols.length)]};--t:${(2+rnd()*4).toFixed(1)}s;--d:-${(rnd()*8).toFixed(1)}s;--dr:${(12+rnd()*14).toFixed(0)}s;--x:${((rnd()-.5)*40).toFixed(0)}px"></i>`;}
+for(let i=0;i<0;i++){const sz=(rnd()*2.4+1).toFixed(1);const star=rnd()<.18;h+=`<i class="sp${star?' star':''}" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;--c:${cols[Math.floor(rnd()*cols.length)]};--t:${(2+rnd()*4).toFixed(1)}s;--d:-${(rnd()*8).toFixed(1)}s;--dr:${(12+rnd()*14).toFixed(0)}s;--x:${((rnd()-.5)*40).toFixed(0)}px"></i>`;}
 mg.insertAdjacentHTML('beforeend',h);}
 
 /* Aurora and ClickSpark adapted from React Bits (https://reactbits.dev) by David Haz.
@@ -1265,7 +1269,7 @@ const lerpHex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)
 const step=now=>{const t=Math.min(1,(now-t0)/ms),e=t*t*(3-2*t),k=from.k+(to-from.k)*e;S.__k=k;
 S.color=lerpHex(B.color,'#e8a400',k);S.sheenColor=lerpHex(B.sheenColor,'#ffffff',k);B.speed=4+k*6;B.glow=.35+k*.8;B.sheen=.6+k*.9;S.speed=B.speed;S.glow=B.glow;S.sheen=B.sheen;S.__wakeNow&&S.__wakeNow();if(t<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)};
 addEventListener('kpdh-music',e=>{const on=!!e.detail;clearTimeout(offT);
-if(on&&!saved){saved=true;document.body.classList.add('saved');ring();tween(1,1800);if(!reduce){for(let i=0;i<70;i++){const m=spawn();m.y=innerHeight*(.3+Math.random()*1.1);motes.push(m)}if(!mraf)mraf=requestAnimationFrame(mtick);}}
+if(on&&!saved){saved=true;document.body.classList.add('saved');ring();tween(1,1800);}
 else if(!on&&saved){offT=setTimeout(()=>{saved=false;document.body.classList.remove('saved');tween(0,1500);},600);}});
 }
 
