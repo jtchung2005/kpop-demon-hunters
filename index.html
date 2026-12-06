@@ -503,9 +503,9 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
 <div class="dock" id="dock" hidden aria-label="音樂播放器">
-<div class="dv"><div id="ytp"></div></div>
+<div class="dv"><div id="ytp"></div></div><span class="meq" aria-hidden="true"><i></i><i></i><i></i></span>
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
-<div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dclose" aria-label="關閉播放器">✕</button></div>
+<div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false">▾</button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
 <div class="glowframe" aria-hidden="true"></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -888,6 +888,23 @@ body.saved .dock{box-shadow:0 0 0 1px rgba(255,200,61,.6),0 12px 40px rgba(255,2
 body.saved .drawer{box-shadow:-20px 0 60px rgba(255,200,61,.3)}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
+<style>
+/* minimized player in bottom-right */
+.dock{transition:width .35s cubic-bezier(.2,.7,.2,1),left .35s,right .35s,transform .35s,border-radius .35s,padding .35s}
+.dock.min{left:auto;right:16px;transform:none;width:auto;grid-template-columns:72px auto;gap:10px;padding:8px;border-radius:999px}
+.dock.min .dv{width:72px;border-radius:999px 12px 12px 999px}
+.dock.min .di,.dock.min #dprev,.dock.min #dnext,.dock.min .dlist,.dock.min #dclose{display:none}
+.dock.min .dc{grid-column:auto;gap:2px}
+.dock.min #dmin{transform:rotate(180deg)}
+.dock.min:hover{box-shadow:0 12px 40px rgba(0,0,0,.22)}
+.dock .meq{display:none}
+.dock.min .meq{display:flex;position:absolute;left:14px;bottom:10px;gap:2px;align-items:flex-end;height:12px;pointer-events:none}
+.dock.min .meq i{width:3px;background:#fff;animation:eq .9s ease-in-out infinite}
+.dock.min .meq i:nth-child(2){animation-delay:-.3s}.dock.min .meq i:nth-child(3){animation-delay:-.6s}
+.dock.min:not(.on) .meq{display:none!important}
+body.has-dock.dock-min{padding-bottom:24px}
+@media(max-width:600px){.dock.min{right:10px;bottom:10px;grid-template-columns:60px auto}.dock.min .dv{width:60px}.dock.min .dc{grid-column:auto}}
+</style>
 <script src="js/silk.js"></script>
 <script src="js/sound.js"></script>
 <script>
@@ -1163,12 +1180,15 @@ document.querySelectorAll('#stats b').forEach(cu);
 const ol=$('tracks');const dl=$('dtracks');const row=(t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`;dl.innerHTML=tracks.map(row).join('');ol.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`).join('');
 let player=null,cur=-1,ready=false,pending=null,playing=false;
 const dock=$('dock');
-const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEach((l,k)=>{const j=k%tracks.length;l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
+const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEach((l,k)=>{const j=k%tracks.length;l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';dock.classList.toggle('on',playing);$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();dispatchEvent(new CustomEvent('kpdh-music',{detail:playing}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
+const setMin=v=>{dock.classList.toggle('min',v);document.body.classList.toggle('dock-min',v);$('dmin').setAttribute('aria-pressed',v);$('dmin').setAttribute('aria-label',v?'展開播放器':'縮小播放器');try{localStorage.setItem('kpdh-dock-min',v?'1':'0')}catch(e){}};
+$('dmin').onclick=()=>setMin(!dock.classList.contains('min'));
+try{if(localStorage.getItem('kpdh-dock-min')==='1')setMin(true)}catch(e){}
 const dr=$('drawer'),sm=$('scrim'),db=$('dlist');let lastF=null;
 const openD=()=>{lastF=document.activeElement;sm.hidden=false;void sm.offsetWidth;sm.classList.add('show');dr.classList.add('open');dr.setAttribute('aria-hidden','false');db.setAttribute('aria-expanded','true');setTimeout(()=>(dl.querySelector('li.on button')||dl.querySelector('button')).focus(),350);};
 const closeD=()=>{sm.classList.remove('show');dr.classList.remove('open');dr.setAttribute('aria-hidden','true');db.setAttribute('aria-expanded','false');setTimeout(()=>{sm.hidden=true},300);lastF&&lastF.focus&&lastF.focus();};
