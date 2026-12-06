@@ -480,7 +480,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <header data-page="src" class="chead"><div class="wide"><span class="label">延伸閱讀</span><h2>資料來源與相關內容</h2><p class="dek">本專題參考以下資料，提供讀者進一步了解電影製作、音樂與文化背景的管道。</p></div></header>
 <section data-page="src" class="srcp"><div class="wide">
 <div class="further">
-<div><h4>電影與製作團隊</h4><ul><li>Sony Pictures Animation 官方電影介紹</li><li><a href="https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history" target="_blank" rel="noopener">Netflix Tudum：《KPop Demon Hunters》電影與製作資訊</a></li></ul></div>
+<div><h4>電影與製作團隊</h4><ul><li><a href="https://www.youtube.com/watch?v=AzCAwdp1uIQ" target="_blank" rel="noopener">Netflix 官方 YouTube：KPop Demon Hunters | Official Trailer（首頁大圖影片）</a></li><li>Sony Pictures Animation 官方電影介紹</li><li><a href="https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history" target="_blank" rel="noopener">Netflix Tudum：《KPop Demon Hunters》電影與製作資訊</a></li></ul></div>
 <div><h4>音樂與傳播</h4><ul><li><a href="https://www.netflix.com/tudum/articles/kpop-demon-hunters-soundtrack" target="_blank" rel="noopener">Netflix Tudum：電影原聲帶與歌曲介紹</a></li><li><a href="https://www.billboard.com/lists/huntrx-golden-hot-100-number-one-fifth-week/" target="_blank" rel="noopener">Billboard：音樂排行榜與歌曲表現</a></li></ul></div>
 <div><h4>韓國文化</h4><ul><li><a href="https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=276709" target="_blank" rel="noopener">Korea.net：電影中的韓國傳統文化元素</a></li></ul></div>
 <div><h4>課堂理論</h4><ul><li>Arjun Appadurai，<i>Modernity at Large: Cultural Dimensions of Globalization</i></li><li>Henry Jenkins，<i>Convergence Culture: Where Old and New Media Collide</i></li><li>參與式文化（Participatory Culture）相關研究</li></ul></div>
@@ -508,6 +508,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><button class="dlist" id="dlist" aria-label="開啟歌單" aria-expanded="false" aria-controls="drawer">歌單</button><button id="dmin" aria-label="縮小播放器" aria-pressed="false"></button><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
 <div class="mhint" id="mhint" role="status" hidden><span>背景正在播放〈Golden〉。不想聽的話，可以在下方播放器暫停，或按 ✕ 關閉音樂。</span><button type="button" aria-label="知道了">知道了</button></div>
+<div class="tmodal" id="tmodal" role="dialog" aria-modal="true" aria-label="KPop Demon Hunters 官方預告片" hidden><div class="box"><button class="x" type="button">關閉 ✕</button><div class="slot"></div><p class="src">來源：Netflix 官方 YouTube 頻道〈KPop Demon Hunters | Official Trailer〉・<a href="https://www.youtube.com/watch?v=AzCAwdp1uIQ" target="_blank" rel="noopener">在 YouTube 觀看</a></p></div></div>
 <div id="intro" aria-hidden="true"><span>點一下略過</span></div>
 <div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
@@ -1018,6 +1019,23 @@ html.intro-on body{overflow:hidden}
 @media(max-width:600px){.mhint{left:12px;right:12px;max-width:none}}
 .mhint.mini::after{right:72px}
 </style>
+<style>
+/* hero: official trailer playing muted behind the splash effect */
+.ph.silkon .trailer{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#000}
+.ph.silkon .trailer iframe{position:absolute;top:50%;left:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.18);opacity:0;transition:opacity 1.2s ease}
+.ph.silkon .trailer.ready iframe{opacity:.88}
+.ph.silkon>div:not(.in):not(.trailer){z-index:1}
+.tbtn{position:absolute;z-index:4;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 14px/1 'Noto Sans TC',sans-serif;letter-spacing:.04em;cursor:pointer}
+.tbtn:hover{background:rgba(0,0,0,.7)}
+.tmodal{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(0,0,0,.86);padding:24px}
+.tmodal[hidden]{display:none}
+.tmodal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000}
+.tmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tmodal .x{position:absolute;right:0;top:-44px;border:0;background:none;color:#fff;font:500 15px/1 'Noto Sans TC',sans-serif;cursor:pointer;padding:10px 0}
+.tmodal .src{position:absolute;left:0;bottom:-34px;color:rgba(255,255,255,.7);font-size:13px}
+.tmodal .src a{color:#fff}
+@media(max-width:600px){.tbtn{left:12px;bottom:12px;padding:8px 12px;font-size:13px}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1304,7 +1322,7 @@ const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEv
 const first=e=>{if(!kick)return;if(e.target&&e.target.closest&&e.target.closest('#dock,#drawer,#sfx,#mhint'))return;kick=false;
 if(ready){if(window.__kpdhMuted){player.unMute();player.setVolume(100);window.__kpdhMuted=false;dispatchEvent(new CustomEvent('kpdh-unmuted'))}if(!playing)player.playVideo();}else pending=0;};
 ['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
-$('dclose').addEventListener('click',()=>{kick=false});
+$('dclose').addEventListener('click',()=>{kick=false});addEventListener('kpdh-pause',()=>{kick=false;if(ready&&playing)player.pauseVideo()});
 if(!PHONE)setTimeout(()=>go(0),400);
 const fallback=()=>{if(!kick||playing)return;if(!ready){setTimeout(fallback,500);return;}player.mute();player.playVideo();window.__kpdhMuted=true;dispatchEvent(new CustomEvent('kpdh-muted'))};
 if(!PHONE)setTimeout(fallback,2600);}
@@ -1421,6 +1439,19 @@ if(h&&!seen){let t=0;const hide=()=>{h.classList.remove('on');clearTimeout(t);se
 const show=()=>{const d=document.getElementById('dock');if(!d||d.hidden)return;const r=d.getBoundingClientRect();h.style.setProperty('--dockh',(innerHeight-r.top)+'px');if(innerWidth>600)h.style.right=Math.max(12,innerWidth-r.right)+'px';if(d.classList.contains('min')&&!window.__kpdhMuted){h.querySelector('span').textContent='背景正在播放〈Golden〉。不想聽的話，點右下角的播放鍵就能暫停；按 ⤢ 展開播放器，還可以按 ✕ 關閉音樂。';h.classList.add('mini')}h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'));t=setTimeout(hide,9000)};
 h.querySelector('button').onclick=hide;addEventListener('kpdh-muted',()=>{h.querySelector('span').textContent='手機會先靜音播放〈Golden〉。點畫面任一處就會開啟聲音；不想聽的話，可以在播放器暫停或關閉。';h.classList.remove('mini')});addEventListener('kpdh-unmuted',hide);document.getElementById('dclose')?.addEventListener('click',hide);
 setTimeout(show,document.getElementById('intro')?4200:1200);}}
+
+/* hero: Netflix official trailer, muted loop in the background; button opens it with sound */
+{const ID='AzCAwdp1uIQ';const CAP='背景影片：Netflix 官方預告片〈KPop Demon Hunters | Official Trailer〉（靜音播放，按「觀看預告片」可開聲音看完整版）。移動滑鼠會拖出流體色彩，點擊會浮現本專題的關鍵字（SplashCursor 改編自 React Bits）。';
+const mount=()=>{const h=document.querySelector('.fig.bleed .ph.silkon');if(!h){setTimeout(mount,300);return;}if(h.querySelector('.trailer'))return;
+const t=document.createElement('div');t.className='trailer';t.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&mute=1&loop=1&playlist=${ID}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0" title="KPop Demon Hunters 官方預告片（靜音背景）" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>`;
+h.prepend(t);t.querySelector('iframe').addEventListener('load',()=>setTimeout(()=>t.classList.add('ready'),600));
+const b=document.createElement('button');b.type='button';b.className='tbtn';b.innerHTML='▶ 觀看預告片';h.append(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();open()});
+document.querySelectorAll('[data-cap="hero-keyvisual"]').forEach(c=>c.textContent=CAP);};
+const m=document.getElementById('tmodal');const slot=m.querySelector('.slot');
+const close=()=>{m.hidden=true;slot.innerHTML='';document.documentElement.style.overflow=''};
+const open=()=>{dispatchEvent(new CustomEvent('kpdh-pause'));slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1" title="KPop Demon Hunters 官方預告片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.x').focus()};
+m.querySelector('.x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+mount();}
 </script>
 </body>
 </html>
