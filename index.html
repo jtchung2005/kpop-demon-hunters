@@ -994,6 +994,9 @@ body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 #intro{position:fixed;inset:0;z-index:10000;background:#000;cursor:pointer;transition:opacity 1.4s ease}
 #intro>div{position:absolute;inset:0}
 #intro span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:500 12px/1 'Noto Sans TC',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45);z-index:2}
+#intro::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 60% 100%,#fff 0,#fff8dc 35%,#ffe7a0 100%);opacity:0;transform:scaleX(.04);transform-origin:60% 50%;transition:opacity .35s ease,transform .7s cubic-bezier(.6,0,.2,1)}
+#intro.flash::after{opacity:1;transform:scaleX(1)}
+#intro.flash span{opacity:0}
 #intro.out{opacity:0;pointer-events:none}
 html.intro-on body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
@@ -1386,8 +1389,8 @@ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilte
 
 /* opening Laser Flow, then reveal the site */
 {const el=document.getElementById('intro');if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
-const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{color:'#ffc83d',intensity:2.2,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
-const end=()=>{if(done)return;done=true;el.classList.add('out');document.documentElement.classList.remove('intro-on');setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},1500)};
+const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{color:'#ffc83d',intensity:2.2,beamWidth:4,flare:2.5,spread:2.2,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
+const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},800);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2300)};
 el.addEventListener('click',end);setTimeout(end,4800);}else if(el){el.remove()}}
 </script>
 </body>
