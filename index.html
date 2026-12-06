@@ -1118,6 +1118,19 @@ body.saved{--x3d:color-mix(in srgb,color-mix(in srgb,var(--acc) 60%,#000) 45%,tr
 #fans .case:nth-child(3) .ftile *{color:#1a1206}
 #fans .case:nth-child(4) .ftile{background:#7a1340}
 </style>
+<style>
+/* animated cat cursor: follows the pointer, sometimes wiggles with a faint blue glow */
+html.kcur,html.kcur *{cursor:none!important}
+html.kcur iframe{cursor:auto!important}
+#kcur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;width:48px;height:48px;will-change:transform;opacity:0;transition:opacity .2s}
+#kcur.on{opacity:1}
+#kcur img{display:block;width:100%;height:100%;transform-origin:8px 12px;filter:drop-shadow(0 0 0 rgba(90,180,255,0));transition:filter .4s}
+#kcur.hov{width:56px;height:56px}
+#kcur.hov img{transform-origin:9px 14px}
+#kcur.wig img{animation:kwig .9s ease-in-out;filter:drop-shadow(0 0 6px rgba(90,180,255,.75)) drop-shadow(0 0 14px rgba(90,180,255,.45))}
+@keyframes kwig{0%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#kcur.wig img{animation:none}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1537,6 +1550,13 @@ const close=()=>{m.hidden=true;slot.innerHTML='';document.documentElement.style.
 const open=()=>{dispatchEvent(new CustomEvent('kpdh-pause'));slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1" title="KPop Demon Hunters 官方預告片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.x').focus()};
 m.querySelector('.x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
 mount();}
+
+/* animated cat cursor (mouse/trackpad only) */
+{if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('div');c.id='kcur';c.setAttribute('aria-hidden','true');c.innerHTML='<img src="img/cursor.png" alt="">';document.body.append(c);const im=c.firstChild;document.documentElement.classList.add('kcur');let hov=false;
+const HOV='a,button,[role=tab],.ccard,label,summary,.fc';
+addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;const h=!!(e.target.closest&&e.target.closest(HOV));if(h!==hov){hov=h;c.classList.toggle('hov',h);im.src=h?'img/cursor-hover.png':'img/cursor.png'}const ox=h?9:8,oy=h?14:12;c.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;c.classList.add('on')},{passive:true});
+document.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('blur',()=>c.classList.remove('on'));
+const wig=()=>{c.classList.remove('wig');void c.offsetWidth;c.classList.add('wig');setTimeout(()=>c.classList.remove('wig'),950);setTimeout(wig,4000+Math.random()*6000)};setTimeout(wig,3500);}}
 </script>
 </body>
 </html>
