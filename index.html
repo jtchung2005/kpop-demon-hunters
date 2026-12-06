@@ -963,9 +963,9 @@ body.saved .cover h1,body.saved .chead h2,body.saved .chead h2 .bt{color:#fff}
 body.saved .quote p{color:#fff}
 body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
-<link rel="stylesheet" href="js/songbg.css">
-<script src="js/songbg.js" defer></script>
-<script src="js/sound.js"></script>
+<link rel="stylesheet" href="js/songbg.css?v=3">
+<script src="js/songbg.js?v=3" defer></script>
+<script src="js/sound.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1263,9 +1263,9 @@ $('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dispatchEvent
 /* ---- Silk hero (React Bits) + Sound Lab sounds driving it ---- */
 {const BASE={gradientColors:['#c2185b','#ff3d9a','#ffc83d'],angle:20,noise:.25,blindCount:14,spotlightRadius:.55,spotlightSoftness:1,spotlightOpacity:1,mouseDampening:.15,distortAmount:0,shineDirection:'left',shine:.4,glow:.3,gradientSpeed:.3,speed:.6,clickEffect:'ripple',idle:'drift',intro:true};
 const GOLD=['#e8a400','#ffc83d','#ff6fae'];let host=null,cur={...BASE},snd=0,mus=0,rt=0;
-const draw=()=>{rt=0;if(!host||!window.SongBG)return;const p={...BASE,gradientColors:mus?GOLD:BASE.gradientColors,glow:BASE.glow+snd*1.2+mus*.5,shine:BASE.shine+snd*1+mus*.4,speed:BASE.speed+snd*2+mus*.6,gradientSpeed:BASE.gradientSpeed+mus*.4};SongBG.showIn(host,'GradientBlinds',p);};
+const draw=()=>{rt=0;if(!host||!window.SongBG||!SongBG.showIn)return;const p={...BASE,gradientColors:mus?GOLD:BASE.gradientColors,glow:BASE.glow+snd*1.2+mus*.5,shine:BASE.shine+snd*1+mus*.4,speed:BASE.speed+snd*2+mus*.6,gradientSpeed:BASE.gradientSpeed+mus*.4};SongBG.showIn(host,'GradientBlinds',p);};
 const req=()=>{if(!rt)rt=requestAnimationFrame(draw)};
-const tryMount=()=>{if(host)return;const h=document.querySelector('.fig.bleed .ph.silkon');if(!h||!window.SongBG)return;host=document.createElement('div');h.prepend(host);draw();};
+const tryMount=()=>{if(host)return;const h=document.querySelector('.fig.bleed .ph.silkon');if(!h||!window.SongBG||!SongBG.showIn)return;host=document.createElement('div');h.prepend(host);draw();};
 addEventListener('load',tryMount);tryMount();setTimeout(tryMount,1500);
 window.__heroSound=v=>{snd=v;req()};window.__heroMusic=v=>{mus=v?1:0;req()};
 const R=window.RBSound;let on=true;try{on=localStorage.getItem('kpdh-sfx')!=='off'}catch(e){}
