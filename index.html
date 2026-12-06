@@ -1039,6 +1039,18 @@ html.intro-on body{overflow:hidden}
 .tmodal .src a{color:#fff}
 @media(max-width:600px){.tbtn{left:12px;bottom:12px;padding:8px 12px;font-size:13px}}
 </style>
+<style>
+/* Halloween ranking: each answer reveals with a picture */
+.rank button{grid-template-columns:3em minmax(0,1fr) auto auto;align-items:center}
+.rank .rimg{width:88px;height:88px;border-radius:10px;overflow:hidden;opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.rank .rimg{display:block;min-width:88px}
+.rank .rimg .ph{position:relative;display:block;width:100%;height:100%;aspect-ratio:auto!important;margin:0}
+.rank .rimg .ph img{position:absolute!important;inset:0;display:block!important;width:100%!important;height:100%!important;object-fit:cover;opacity:1!important}
+.rank .rimg .ph .in{display:none}
+.rank button[aria-pressed=true] .rimg{opacity:1;transform:none}
+.rank button[aria-pressed=true]{padding-top:10px;padding-bottom:10px}
+@media(max-width:600px){.rank .rimg{width:64px;height:64px;min-width:64px}.rank button{grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:10px}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1088,7 +1100,7 @@ const media=[["音樂影片","〈Golden〉官方 MV","Netflix Tudum 官方影片
 $('media').innerHTML=media.map(m=>`<li><a href="${m[3]}" target="_blank" rel="noopener"><span class="ty">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]}</small></span><span class="go">前往 →</span></a></li>`).join('');
 
 const rank=["Rumi","Zoey","Mira","Jinu","Baby Saja"];
-$('rank').innerHTML=rank.map((r,i)=>`<li><button aria-pressed="false" data-r="${r}"><span class="no">${i+1}</span><span class="nm">＿＿＿</span><span class="h">點選揭曉</span></button></li>`).join('');
+$('rank').innerHTML=rank.map((r,i)=>`<li><button aria-pressed="false" data-r="${r}"><span class="no">${i+1}</span><span class="nm">＿＿＿</span><span class="rimg" aria-hidden="true"><span data-slot="rank-${r.toLowerCase().replace(/\s+/g,'')}|${r} 角色圖（萬聖節變裝排行）|1/1|core"></span></span><span class="h">點選揭曉</span></button></li>`).join('');
 const rv=b=>{b.setAttribute('aria-pressed','true');b.querySelector('.nm').textContent=b.dataset.r;b.querySelector('.h').textContent='';};
 $('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>rv(b));
 $('rall').onclick=()=>$('rank').querySelectorAll('button').forEach(rv);
