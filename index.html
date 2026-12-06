@@ -351,6 +351,30 @@ h3{font-size:16px;font-weight:600;letter-spacing:.04em}
 .opts button,.tabs button,.toggle button,.rank button{font-size:14.5px}
 footer{font-size:12.5px;letter-spacing:.08em}
 </style>
+<style>
+/* pill buttons: hairline outline, filled gold when selected */
+.pill,.tabs button,.toggle button,.rank button,.qnav button,.go,#rall,.opts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 24px!important;margin:0!important;border:1px solid #3a3a3a!important;border-radius:999px!important;background:transparent!important;color:#d2d2d2!important;font-size:14.5px;letter-spacing:.05em;line-height:1.4;box-shadow:none!important;transition:color .26s,background-color .26s,border-color .26s,box-shadow .26s;text-decoration:none}
+.tabs button:hover,.toggle button:hover,.rank button:hover,.qnav button:hover:not(:disabled),.go:hover,.opts button:hover{border-color:var(--gold)!important;color:var(--gold)!important}
+.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true],.qnav button,.go{background:var(--gold)!important;border-color:var(--gold)!important;color:#0b0b0b!important;box-shadow:0 3px 12px rgba(255,200,61,.18)!important}
+.qnav button:hover:not(:disabled),.go:hover{background:transparent!important}
+.qnav button:disabled{opacity:.35}
+.tabs,.rank{display:flex;flex-wrap:wrap;gap:10px}
+.toggle{display:inline-flex;gap:10px;border:0!important}
+.rank button{flex-direction:column;align-items:flex-start;min-width:7.5em;border-radius:22px!important;padding:10px 20px!important}
+.rank button b{font-size:12px;font-weight:400;color:inherit!important;opacity:.7}
+.rank button[aria-pressed=true] b{color:#0b0b0b!important}
+.opts{gap:10px}
+.opts button{justify-content:flex-start;text-align:left;border-radius:24px!important;padding:12px 22px!important}
+.opts button.ok{border-color:var(--gold)!important;color:var(--gold)!important;background:rgba(255,200,61,.08)!important}
+.opts button.no{text-decoration:line-through;opacity:.6}
+.nav .links a{border-radius:999px;padding:6px 14px;transition:color .26s,background-color .26s}
+.nav .links a.on{box-shadow:none;background:var(--gold);color:#0b0b0b}
+.media a{position:relative;padding-right:0}
+.media a::after{content:"前往 →";display:inline-flex;margin-top:12px;padding:6px 16px;border:1px solid #3a3a3a;border-radius:999px;font-size:13px;color:#d2d2d2;transition:border-color .26s,color .26s}
+.media a:hover::after{border-color:var(--gold);color:var(--gold)}
+.mclose{border-radius:50%!important;border:1px solid #3a3a3a!important;width:40px;height:40px;font-size:20px;line-height:1}
+.stop{transition:border-color .26s,transform .26s}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
