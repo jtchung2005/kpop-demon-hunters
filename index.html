@@ -301,7 +301,8 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <li><b>媒體混合 Media Mix（W9）</b>：借用日本動漫產業的概念，作品透過音樂、遊戲、商品互相帶動。</li>
 </ul></div></aside>
 </section>
-<section data-page="ch2" class="scrolly" aria-label="時間軸">
+<section data-page="ch2" class="scrolly night" aria-label="時間軸">
+<div class="magic" id="magic" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div>
 <div class="stick" aria-hidden="true"><div class="d" id="sd"></div><div class="t" id="st"></div><div class="bar"><i id="sb"></i></div></div>
 <ol class="steps" id="tl"></ol>
 </section>
@@ -721,6 +722,34 @@ a,button,[role=tab],.ccard,label{cursor:url(img/cursor-hover.png) 9 14,pointer!i
 .fig{margin:56px 0}
 @media(max-width:600px){.toc li{padding:22px 12px}.theory{padding:26px 18px!important}.case,.case.has{padding:18px 10px}}
 </style>
+<style>
+/* night timeline with magic */
+.night{position:relative;isolation:isolate;max-width:none!important;padding-top:240px!important;padding-bottom:240px!important;margin-top:56px!important;padding-left:max(clamp(20px,5vw,48px),calc((100% - 1080px)/2 + 20px))!important;padding-right:max(clamp(20px,5vw,48px),calc((100% - 1080px)/2 + 20px))!important;background:linear-gradient(180deg,#fff 0,#0a0612 230px,#07040d 50%,#0a0612 calc(100% - 230px),#fff 100%);color:#d8d3e0}
+.night .magic{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 260px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 260px),transparent 100%)}
+.night .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:breathe 9s ease-in-out infinite}
+.night .g1{width:46vw;height:46vw;left:-10vw;top:22%;background:radial-gradient(circle,#7b3fe4,transparent 65%)}
+.night .g2{width:40vw;height:40vw;right:-8vw;top:45%;background:radial-gradient(circle,#ff3d9a,transparent 65%);animation-delay:-3s}
+.night .g3{width:34vw;height:34vw;left:30%;top:65%;background:radial-gradient(circle,#3de0ff,transparent 65%);opacity:.22;animation-delay:-6s}
+.night .sp{position:absolute;border-radius:50%;background:var(--c);box-shadow:0 0 6px 1px var(--c),0 0 14px 2px color-mix(in srgb,var(--c) 40%,transparent);animation:twinkle var(--t) ease-in-out infinite,drift var(--dr) linear infinite;animation-delay:var(--d),var(--d)}
+.night .sp.star::before,.night .sp.star::after{content:"";position:absolute;left:50%;top:50%;width:1px;height:14px;background:linear-gradient(transparent,var(--c),transparent);transform:translate(-50%,-50%)}
+.night .sp.star::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes twinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.15}}
+@keyframes drift{from{translate:0 0}to{translate:var(--x) -60px}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.28}50%{transform:scale(1.12);opacity:.42}}
+.night .stick{border-top-color:rgba(255,255,255,.85)}
+.night .stick .d{color:#ff6fae;text-shadow:0 0 24px rgba(255,61,154,.45)}
+.night .stick .t{color:#fff}
+.night .stick .bar{background:rgba(255,255,255,.18)}
+.night .stick .bar i{background:linear-gradient(90deg,#ffc83d,#ff6fae);box-shadow:0 0 12px rgba(255,111,174,.7)}
+.night .steps time{color:#ffc83d}
+.night .steps h4{color:#fff}
+.night .steps p{color:#cfc9d8}
+.night .steps li{opacity:.35}
+.night .steps li.on{opacity:1}
+.night .steps li.on h4{text-shadow:0 0 18px rgba(255,255,255,.25)}
+@media(max-width:820px){.night{padding-top:180px!important;padding-bottom:180px!important}.night .stick{background:rgba(7,4,13,.92)!important;border-bottom-color:rgba(255,255,255,.15)!important}.night .steps li{border-bottom-color:rgba(255,255,255,.12)!important;opacity:.6}}
+@media (prefers-reduced-motion:reduce){.night .sp,.night .glow{animation:none!important;opacity:.6}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -795,6 +824,10 @@ let cst;tr.addEventListener('scroll',()=>{clearTimeout(cst);cst=setTimeout(()=>{
 let paused=false;const car=tr.closest('.carousel');
 ['mouseenter','focusin'].forEach(ev=>car.addEventListener(ev,()=>paused=true));['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>paused=false));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden&&!car.closest('[hidden]'))cgo(ci+1)},5000);}
+
+{const mg=$('magic');const cols=['#ffc83d','#ff6fae','#3de0ff','#ffffff','#b28cff'];let h='';let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<90;i++){const sz=(rnd()*2.4+1).toFixed(1);const star=rnd()<.18;h+=`<i class="sp${star?' star':''}" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;--c:${cols[Math.floor(rnd()*cols.length)]};--t:${(2+rnd()*4).toFixed(1)}s;--d:-${(rnd()*8).toFixed(1)}s;--dr:${(12+rnd()*14).toFixed(0)}s;--x:${((rnd()-.5)*40).toFixed(0)}px"></i>`;}
+mg.insertAdjacentHTML('beforeend',h);}
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
 for(let i=2;i<=6;i++)if(!all.some(a=>a[0]===`ch1-culture-${i}`))all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
