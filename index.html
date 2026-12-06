@@ -1001,7 +1001,7 @@ body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 #intro.flash span{opacity:0}
 #intro.out{opacity:0;pointer-events:none}
 html.intro-on body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){#intro{display:none}}
+
 </style>
 <style>
 /* phone tweaks */
@@ -1299,10 +1299,15 @@ const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementBy
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();if(e.data===1||e.data===2)dispatchEvent(new CustomEvent('kpdh-music',{detail:e.data===1}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 /* open with Golden: try autoplay; browsers that block sound start it on the first click or key press */
-{let kick=true;const first=e=>{if(!kick)return;if(e.target.closest&&e.target.closest('#dock,#drawer,#sfx'))return;kick=false;if(!playing){if(ready)player.playVideo();else pending=0;}};
-addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+{let kick=true;window.__kpdhMuted=false;
+/* phones block sound autoplay: if Golden has not started, start it muted, then turn sound on at the first tap */
+const first=e=>{if(!kick)return;if(e.target&&e.target.closest&&e.target.closest('#dock,#drawer,#sfx,#mhint'))return;kick=false;
+if(ready){if(window.__kpdhMuted){player.unMute();player.setVolume(100);window.__kpdhMuted=false;dispatchEvent(new CustomEvent('kpdh-unmuted'))}if(!playing)player.playVideo();}else pending=0;};
+['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
 $('dclose').addEventListener('click',()=>{kick=false});
-setTimeout(()=>go(0),400);}
+setTimeout(()=>go(0),400);
+const fallback=()=>{if(!kick||playing)return;if(!ready){setTimeout(fallback,500);return;}player.mute();player.playVideo();window.__kpdhMuted=true;dispatchEvent(new CustomEvent('kpdh-muted'))};
+setTimeout(fallback,2600);}
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
 const IC_MIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M10 14l-7 7"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/></svg>',IC_MAX='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6\"/><path d=\"M20 4l-7 7\"/><path d=\"M10 20H4v-6\"/><path d=\"M4 20l7-7\"/></svg>';
@@ -1405,16 +1410,16 @@ const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
 
 /* opening Laser Flow, then reveal the site */
-{const el=document.getElementById('intro');if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
-const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
+{const el=document.getElementById('intro');if(el){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
+const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
 const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};
 el.addEventListener('click',end);setTimeout(end,3000);}else if(el){el.remove()}}
 
 /* tell first-time visitors the music can be paused or closed */
 {const h=document.getElementById('mhint');let seen=false;try{seen=sessionStorage.getItem('kpdh-mhint')==='1'}catch(e){}
 if(h&&!seen){let t=0;const hide=()=>{h.classList.remove('on');clearTimeout(t);setTimeout(()=>h.hidden=true,450);try{sessionStorage.setItem('kpdh-mhint','1')}catch(e){}};
-const show=()=>{const d=document.getElementById('dock');if(!d||d.hidden)return;const r=d.getBoundingClientRect();h.style.setProperty('--dockh',(innerHeight-r.top)+'px');if(innerWidth>600)h.style.right=Math.max(12,innerWidth-r.right)+'px';if(d.classList.contains('min')){h.querySelector('span').textContent='背景正在播放〈Golden〉。不想聽的話，點右下角的播放鍵就能暫停；按 ⤢ 展開播放器，還可以按 ✕ 關閉音樂。';h.classList.add('mini')}h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'));t=setTimeout(hide,9000)};
-h.querySelector('button').onclick=hide;document.getElementById('dclose')?.addEventListener('click',hide);
+const show=()=>{const d=document.getElementById('dock');if(!d||d.hidden)return;const r=d.getBoundingClientRect();h.style.setProperty('--dockh',(innerHeight-r.top)+'px');if(innerWidth>600)h.style.right=Math.max(12,innerWidth-r.right)+'px';if(d.classList.contains('min')&&!window.__kpdhMuted){h.querySelector('span').textContent='背景正在播放〈Golden〉。不想聽的話，點右下角的播放鍵就能暫停；按 ⤢ 展開播放器，還可以按 ✕ 關閉音樂。';h.classList.add('mini')}h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'));t=setTimeout(hide,9000)};
+h.querySelector('button').onclick=hide;addEventListener('kpdh-muted',()=>{h.querySelector('span').textContent='手機會先靜音播放〈Golden〉。點畫面任一處就會開啟聲音；不想聽的話，可以在播放器暫停或關閉。';h.classList.remove('mini')});addEventListener('kpdh-unmuted',hide);document.getElementById('dclose')?.addEventListener('click',hide);
 setTimeout(show,document.getElementById('intro')?4200:1200);}}
 </script>
 </body>
