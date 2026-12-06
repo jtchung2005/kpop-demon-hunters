@@ -554,6 +554,62 @@ figcaption,.note{line-height:1.85}
 .toc h3{line-height:1.5}
 @media(max-width:600px){body{font-size:17px}.body p,.lede p,.endp p{font-size:17.5px;line-height:2}.body h3{font-size:22px;margin-top:48px}.theory{padding:22px 18px}}
 </style>
+<style>
+/* hover: quiet editorial feedback */
+a{transition:color .25s,border-color .25s,background-size .3s}
+.body p a,.note a,figcaption a,.case .src,.edet a,.credit .more a,.further a,#srcs a{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:1px;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--acc) 30%,transparent)}
+.body p a:hover,.note a:hover,figcaption a:hover,.case .src:hover,.edet a:hover,.credit .more a:hover,.further a:hover,#srcs a:hover{background-size:100% 1px}
+.mast nav a{position:relative;transition:color .25s}
+.mast nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.mast nav a:hover{color:var(--acc)}
+.mast nav a:hover::after{transform:scaleX(1)}
+.mast nav a.on::after{transform:scaleX(1)}
+.mast nav a.on{box-shadow:none}
+.mast .brand{transition:color .25s}.mast .brand:hover{color:var(--acc)}
+.toc li{transition:background-color .3s,padding .3s}
+.toc li:hover{background:var(--tint)}
+.toc .n{transition:transform .3s}
+.toc li:hover .n{transform:translateX(4px)}
+.toc li:hover h3 a{color:var(--acc)}
+.toc .more{transition:opacity .25s}.toc .more:hover{opacity:.7}
+.credit>button{transition:background-color .25s,padding .25s}
+.credit>button:hover{background:var(--tint);padding-left:10px;padding-right:10px}
+.credit>button:hover .nm{color:var(--acc)}
+.elist button{transition:color .25s,padding .25s,background-color .25s}
+.elist button:hover{color:var(--acc);background:var(--tint);padding-left:8px}
+.stabs button:hover{color:var(--ink);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--acc) 45%,transparent)}
+.stabs button[aria-selected=true]:hover{box-shadow:inset 0 -2px 0 var(--acc)}
+.rank button{transition:background-color .25s,padding .25s}
+.rank button:hover{background:var(--tint);padding-left:8px}
+.rank button:hover .h{color:var(--acc)}
+.txtbtn{transition:opacity .25s}.txtbtn:hover{opacity:.7}
+.seg button{transition:background-color .25s,color .25s}
+.seg button[aria-pressed=false]:hover{background:var(--tint)}
+.watch a{transition:background-color .25s,padding .25s}
+.watch a:hover{background:var(--tint);padding-left:10px;padding-right:10px}
+.watch .go{display:inline-block;transition:transform .3s}
+.watch a:hover .go{transform:translateX(4px)}
+.case{transition:background-color .25s}
+.case:hover{background:linear-gradient(90deg,var(--tint),transparent)}
+.case:hover h4{color:var(--acc)}
+.three>div h4,.duo h4,.obs dt{transition:color .25s}
+.ph img{transition:transform .8s ease}
+.fig:hover .ph img,.elems:hover .ph img{transform:scale(1.03)}
+.fig.bleed:hover .ph img{transform:scale(1.015)}
+.pager a small{transition:color .25s}
+.pager a b{display:inline-block;transition:color .25s,transform .3s}
+.pager a:hover small{color:var(--acc)}
+.pager a:not(.nx):hover b{transform:translateX(-4px)}
+.pager .nx:hover b{transform:translateX(4px)}
+.brow{transition:opacity .25s}
+.chart:hover .brow:not(:hover){opacity:.55}
+.flow .node{transition:color .25s}
+.flow .node:hover b{color:var(--acc)}
+.stats div{transition:background-color .25s}
+.stats div:hover{background:var(--tint)}
+.path li{transition:color .25s}.path li:hover{color:var(--acc)}
+@media (hover:none){.credit>button:hover,.elist button:hover,.watch a:hover,.rank button:hover{padding-left:0;padding-right:0;background:none}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
