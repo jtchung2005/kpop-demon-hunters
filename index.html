@@ -421,6 +421,17 @@ body{background:#000}
 .kvt h1 span{display:block;font-size:15px;font-weight:400;color:#cfcfcf;margin-top:12px;letter-spacing:.1em}
 #home{padding-top:clamp(36px,5vw,64px)}
 </style>
+<style>
+/* glass buttons */
+.tabs button,.toggle button,.rank button,.opts button,#rall,.qnav button,.go,.pg .pill,.media a::after,.mclose,.nav .links a.on{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.02) 100%)!important;border:1px solid rgba(255,255,255,.18)!important;color:#ececec!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 6px 18px rgba(0,0,0,.35)!important;transition:background .26s,border-color .26s,color .26s,box-shadow .26s,transform .26s}
+.tabs button:hover,.toggle button:hover,.rank button:hover,.opts button:hover,#rall:hover,.pg .pill:hover,.go:hover,.media a:hover::after{border-color:rgba(255,255,255,.34)!important;color:#fff!important;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.45)!important}
+.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true],.pg .pnext,.go,.nav .links a.on{background:linear-gradient(180deg,rgba(255,200,61,.38) 0%,rgba(255,200,61,.14) 55%,rgba(255,200,61,.08) 100%)!important;border-color:rgba(255,200,61,.55)!important;color:#ffe3a1!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.45),0 0 24px rgba(255,200,61,.18),0 6px 18px rgba(0,0,0,.35)!important}
+.rank button[aria-pressed=true] b{color:#ffe3a1!important}
+.opts button.ok{border-color:rgba(255,200,61,.55)!important;color:#ffe3a1!important}
+.stop{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 30px rgba(0,0,0,.45)!important}
+.stop:hover{border-color:rgba(255,200,61,.55)!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.45),0 0 28px rgba(255,200,61,.2)!important}
+@media (prefers-reduced-motion:reduce){.tabs button:hover,.toggle button:hover,.rank button:hover,.pg .pill:hover{transform:none}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
