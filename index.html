@@ -1170,7 +1170,7 @@ const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
 const dr=$('drawer'),sm=$('scrim'),db=$('dlist');let lastF=null;
-const openD=()=>{lastF=document.activeElement;sm.hidden=false;requestAnimationFrame(()=>{sm.classList.add('show');dr.classList.add('open')});dr.setAttribute('aria-hidden','false');db.setAttribute('aria-expanded','true');setTimeout(()=>(dl.querySelector('li.on button')||dl.querySelector('button')).focus(),350);};
+const openD=()=>{lastF=document.activeElement;sm.hidden=false;void sm.offsetWidth;sm.classList.add('show');dr.classList.add('open');dr.setAttribute('aria-hidden','false');db.setAttribute('aria-expanded','true');setTimeout(()=>(dl.querySelector('li.on button')||dl.querySelector('button')).focus(),350);};
 const closeD=()=>{sm.classList.remove('show');dr.classList.remove('open');dr.setAttribute('aria-hidden','true');db.setAttribute('aria-expanded','false');setTimeout(()=>{sm.hidden=true},300);lastF&&lastF.focus&&lastF.focus();};
 db.onclick=()=>dr.classList.contains('open')?closeD():openD();$('dclose2').onclick=closeD;sm.onclick=closeD;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))closeD()});
