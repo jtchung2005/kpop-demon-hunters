@@ -1002,6 +1002,12 @@ body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 html.intro-on body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
+<style>
+/* phone tweaks */
+.cover h1{word-break:keep-all;overflow-wrap:anywhere}
+.chead h2,.cover h1{text-wrap:balance}
+@media(max-width:600px){#intro span{bottom:max(28px,env(safe-area-inset-bottom))}.kw{font-size:24px}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1266,7 +1272,7 @@ for(const s of b.s){const d=e*b.r*s.reach,x=b.x+Math.cos(s.a)*d,y=b.y+Math.sin(s
 sx.globalAlpha=1;sraf=bursts.length?requestAnimationFrame(tick):0};
 addEventListener('pointerdown',e=>{if(reduce||e.button>0)return;const s=[];const n=9;for(let i=0;i<n;i++)s.push({a:i/n*Math.PI*2+(Math.random()-.5)*.5,reach:.7+Math.random()*.5,size:4+Math.random()*4,spin:(Math.random()-.5)*4,c:COLS[(Math.random()*COLS.length)|0]});bursts.push({x:e.clientX,y:e.clientY,t:performance.now(),d:650,r:42,c:COLS[0],s});if(bursts.length>32)bursts.shift();if(!sraf)sraf=requestAnimationFrame(tick)},{passive:true});
 /* ---- BlurText (vanilla) ---- */
-const blur=el=>{if(el.dataset.bt)return;el.dataset.bt=1;const txt=el.textContent;el.setAttribute('aria-label',txt);el.innerHTML=(txt.match(/[A-Za-z0-9\-]+|\s+|./g)||[]).map((c,i)=>/^\s+$/.test(c)?' ':`<span class="bt" aria-hidden="true" style="animation-delay:${(i*35).toFixed(0)}ms">${esc(c)}</span>`).join('')};
+const blur=el=>{if(el.dataset.bt)return;el.dataset.bt=1;const txt=el.textContent;el.setAttribute('aria-label',txt);let i=0;el.innerHTML=txt.split(/(\s+)/).map(seg=>{if(/^\s+$/.test(seg))return ' ';const inner=(seg.match(/[A-Za-z0-9\-]+|./g)||[]).map(c=>`<span class="bt" aria-hidden="true" style="animation-delay:${(i++*35).toFixed(0)}ms">${esc(c)}</span>`).join('');return seg.length<=8?`<span style="white-space:nowrap">${inner}</span>`:inner}).join('')};
 if(!reduce)document.querySelectorAll('.cover h1,.chead h2').forEach(blur);
 /* ---- CountUp ---- */
 const cu=el=>{const m=el.textContent.match(/^([\d.,]+)(.*)$/);if(!m||reduce)return;const target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,suf=m[2];let st=0;const run=now=>{st=st||now;const t=Math.min(1,(now-st)/1600),e=1-Math.pow(1-t,4);el.textContent=(target*e).toFixed(dec)+suf;if(t<1)requestAnimationFrame(run)};el.textContent=(0).toFixed(dec)+suf;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();requestAnimationFrame(run)}},{threshold:.4}).observe(el)};
@@ -1292,7 +1298,7 @@ $('playall').onclick=()=>go(0);
 const IC_MIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M10 14l-7 7"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/></svg>',IC_MAX='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6\"/><path d=\"M20 4l-7 7\"/><path d=\"M10 20H4v-6\"/><path d=\"M4 20l7-7\"/></svg>';
 const setMin=v=>{$('dmin').innerHTML=v?IC_MAX:IC_MIN;dock.classList.toggle('min',v);document.body.classList.toggle('dock-min',v);$('dmin').setAttribute('aria-pressed',v);$('dmin').setAttribute('aria-label',v?'展開播放器':'縮小播放器');try{localStorage.setItem('kpdh-dock-min',v?'1':'0')}catch(e){}};
 $('dmin').onclick=()=>setMin(!dock.classList.contains('min'));
-{let m=false;try{m=localStorage.getItem('kpdh-dock-min')==='1'}catch(e){}setMin(m);}
+{let m=matchMedia('(max-width:600px)').matches;try{const v=localStorage.getItem('kpdh-dock-min');if(v!==null)m=v==='1'}catch(e){}setMin(m);}
 const dr=$('drawer'),sm=$('scrim'),db=$('dlist');let lastF=null;
 const openD=()=>{lastF=document.activeElement;sm.hidden=false;void sm.offsetWidth;sm.classList.add('show');dr.classList.add('open');dr.setAttribute('aria-hidden','false');db.setAttribute('aria-expanded','true');setTimeout(()=>(dl.querySelector('li.on button')||dl.querySelector('button')).focus(),350);};
 const closeD=()=>{sm.classList.remove('show');dr.classList.remove('open');dr.setAttribute('aria-hidden','true');db.setAttribute('aria-expanded','false');setTimeout(()=>{sm.hidden=true},300);lastF&&lastF.focus&&lastF.focus();};
