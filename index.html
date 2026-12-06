@@ -1268,6 +1268,11 @@ const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEac
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();if(e.data===1||e.data===2)dispatchEvent(new CustomEvent('kpdh-music',{detail:e.data===1}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
+/* open with Golden: try autoplay; browsers that block sound start it on the first click or key press */
+{let kick=true;const first=e=>{if(!kick)return;if(e.target.closest&&e.target.closest('#dock,#drawer,#sfx'))return;kick=false;if(!playing){if(ready)player.playVideo();else pending=0;}};
+addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+$('dclose').addEventListener('click',()=>{kick=false});
+setTimeout(()=>go(0),400);}
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
 $('playall').onclick=()=>go(0);
 const IC_MIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M10 14l-7 7"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/></svg>',IC_MAX='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6\"/><path d=\"M20 4l-7 7\"/><path d=\"M10 20H4v-6\"/><path d=\"M4 20l7-7\"/></svg>';
