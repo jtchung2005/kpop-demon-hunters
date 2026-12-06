@@ -750,6 +750,19 @@ a,button,[role=tab],.ccard,label{cursor:url(img/cursor-hover.png) 9 14,pointer!i
 @media(max-width:820px){.night{padding-top:180px!important;padding-bottom:180px!important}.night .stick{background:rgba(7,4,13,.92)!important;border-bottom-color:rgba(255,255,255,.15)!important}.night .steps li{border-bottom-color:rgba(255,255,255,.12)!important;opacity:.6}}
 @media (prefers-reduced-motion:reduce){.night .sp,.night .glow{animation:none!important;opacity:.6}}
 </style>
+<style>
+/* wider side margins at desktop widths */
+:root{--side:clamp(22px,8vw,112px)}
+.col,.wide,.grid,.scrolly,.pager,footer{padding-left:var(--side)!important;padding-right:var(--side)!important}
+.mast .in{padding:0 var(--side)!important}
+.wide,.pager,footer,.mast .in{max-width:calc(1080px + 2*var(--side))!important}
+.col{max-width:calc(680px + 2*var(--side))!important}
+.grid{max-width:calc(1080px + 2*var(--side))!important}
+.night{padding-left:max(var(--side),calc((100% - 1080px)/2))!important;padding-right:max(var(--side),calc((100% - 1080px)/2))!important}
+@media(max-width:1200px){.grid{grid-template-columns:minmax(0,680px) 220px;gap:44px}}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,680px)}}
+@media(max-width:820px){.night .stick{background:#07040d!important}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
