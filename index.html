@@ -104,6 +104,10 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div class="wide">
 <div class="stats reveal" id="stats"></div>
 <p class="note">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料來源：Netflix、Billboard。</p>
+<section class="carousel reveal" aria-roledescription="carousel" aria-label="影像巡禮">
+<div class="chd"><h2>影像巡禮</h2><div class="cbtn"><button id="cprev" aria-label="上一張">←</button><span id="cpos" aria-live="polite">1 / 8</span><button id="cnext" aria-label="下一張">→</button></div></div>
+<div class="ctrack" id="ctrack" tabindex="0"></div>
+</section>
 <nav class="toc reveal" aria-label="本期專題"><h2>本專題將從三個面向，拆解《KPop 獵魔女團》背後的全球文化流動。</h2><ol id="toc"></ol></nav>
 </div></section>
 
@@ -610,6 +614,26 @@ a{transition:color .25s,border-color .25s,background-size .3s}
 .path li{transition:color .25s}.path li:hover{color:var(--acc)}
 @media (hover:none){.credit>button:hover,.elist button:hover,.watch a:hover,.rank button:hover{padding-left:0;padding-right:0;background:none}}
 </style>
+<style>
+/* looping image card carousel */
+.carousel{margin:64px 0 0;border-top:2px solid var(--ink)}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.chd h2{font:700 15px "Noto Sans TC",sans-serif;letter-spacing:.16em;color:var(--ink)}
+.cbtn{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.cbtn button{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;font-size:17px;color:var(--ink);transition:border-color .25s,color .25s,background-color .25s}
+.cbtn button:hover{border-color:var(--acc);color:var(--acc)}
+.cbtn span{min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums}
+.ctrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:6px}
+.ctrack::-webkit-scrollbar{display:none}
+.ccard{flex:0 0 clamp(240px,31%,340px);scroll-snap-align:start;min-width:0;color:var(--ink2);border:0;display:block}
+.ccard .ph{aspect-ratio:4/3!important}
+.ccard .k{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--acc);font-weight:700;margin-top:12px}
+.ccard b{display:block;font:700 18px/1.5 "Noto Serif TC",serif;color:var(--ink);margin-top:2px;transition:color .25s}
+.ccard span.d{display:block;font-size:14.5px;line-height:1.8;color:var(--mute);margin-top:4px}
+.ccard:hover b{color:var(--acc)}
+.ccard:hover .ph img{transform:scale(1.04)}
+@media(max-width:600px){.ccard{flex-basis:78%}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -676,9 +700,21 @@ $('fans').innerHTML=fans.map((f,i)=>`<div class="case has"><span class="k">${f[0
 const src=[["Netflix：一週年數據","https://about.netflix.com/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary"],["Netflix：Mattel、Hasbro 授權公告","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro"],["Netflix Tudum：〈Golden〉官方 MV","https://www.netflix.com/tudum/videos/kpop-demon-hunters-golden-music-video"],["Netflix Tudum：〈Golden〉誕生故事","https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history"],["Billboard：〈Golden〉Hot 100 冠軍分析","https://www.billboard.com/lists/huntrx-golden-hot-100-number-one-fifth-week/"],["Variety：成為 Netflix 最多觀看電影","https://au.variety.com/2025/film/news/kpop-demon-hunters-netflix-most-watched-movie-history-26899/"],["Anime News Network：3 億觀看與歡唱版票房","https://www.animenewsnetwork.com/interest/2025-09-19/kpop-demon-hunters-becomes-1st-netflix-title-to-surpass-300-million-views/.228970"],["Good Morning America：奧斯卡雙獎","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091"],["AP：〈Golden〉獲奧斯卡最佳原創歌曲","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html"],["Variety：Maggie Kang 談巫俗靈感","https://au.variety.com/2025/tv/global/kpop-demon-hunters-creator-maggie-kang-favorite-character-28035/"],["京鄉新聞：導演首爾記者會","https://www.khan.co.kr/en/article/202508251736297"],["公視新聞：導演談不刻意解釋","https://news.pts.org.tw/article/769028"],["CTV：導演談羞恥、身分與飲食","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/"],["Korea.net：導演專訪（鵲虎圖）","https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=276709"],["TVBS：片中的韓國元素與應援文化","https://news.tvbs.com.tw/focus/2946513"],["Korea Times：重塑韓國觀光地圖","https://www.koreatimes.co.kr/lifestyle/travel-food/20250831/global-popularity-of-kpop-demon-hunters-reshapes-koreas-tourism-map"],["Variety：編劇談 TikTok 粉絲剪輯","https://au.variety.com/2026/film/news/variety-adobe-sundance-panel-storytelling-audience-engagement-32294/"],["Fortune：Sony 賣斷版權","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/"],["Asia Economy：韓國今天做不出來","https://cm.asiae.co.kr/en/article/2025090308111419635"],["Variety：Mattel、Hasbro 共同授權","https://au.variety.com/2025/film/news/kpop-demon-hunters-toys-games-merch-netflix-mattel-hasbro-29183"],["Fox 9：Google 萬聖節變裝榜","https://www.fox9.com/news/here-hottest-halloween-costumes-2025-according-google"],["Asia Economy：農協銀行交易分析","https://cm.asiae.co.kr/en/article/2025102114332731553"],["Asia Economy：博物館周邊營收 2.5 倍","https://www.asiae.co.kr/en/article/2025092417421890281"],["Korea Times：博物館 2025 周邊營收","https://www.koreatimes.co.kr/lifestyle/arts-theater/20260113/after-65-mil-visitors-whats-next-for-national-museum-of-korea?amp=1"],["Kbizoom：朴多慧翻唱觀看數","https://kbizoom.com/?p=865788"],["Korea Times：偶像為何迷上本片","https://www.koreatimes.co.kr/amp/entertainment/k-pop/20250720/why-are-k-pop-stars-obsessed-with-netflix-animation-kpop-demon-hunters"],["GMA：SB19 翻跳〈Soda Pop〉","https://www.gmanetwork.com/news/lifestyle/content/950999/sb19-soda-pop-saja-boys-kpop-demon-hunters/story"],["Korea Times：高音挑戰與聲帶風險","https://www.koreatimes.co.kr/amp/southkorea/health/20250903/kpop-demon-hunters-sparks-warning-amid-dangerous-vocal-challenges"]];
 $('srcs').innerHTML=src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 
+
+const cards=[["ch1-culture-1","文化製作","巫堂儀式","主角以歌舞驅魔，源自巫堂的 gut 儀式。","ch1"],["ch1-culture-2","文化製作","鵲虎圖","片中的老虎與喜鵲取材自朝鮮民畫。","ch1"],["ch1-culture-3","文化製作","笠帽與陰間使者","反派男團的造型原型。","ch1"],["ch2-mv","跨媒介傳播","〈Golden〉MV","虛構女團的歌曲走進真實排行榜。","ch2"],["ch2-billboard","跨媒介傳播","Billboard Hot 100","〈Golden〉登上冠軍。","ch2"],["ch3-costume","商品化與粉絲","萬聖節變裝","2025 美國熱門變裝前五名都是本片角色。","ch3"],["ch3-merch","商品化與粉絲","授權玩具","Mattel 與 Hasbro 共同取得授權。","ch3"],["ch3-museum","商品化與粉絲","博物館周邊","喜鵲老虎徽章帶動客單價成長 38%。","ch3"]];
+const tr=$('ctrack');
+tr.innerHTML=cards.map((c,i)=>`<a class="ccard" href="#${c[4]}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${cards.length}"><div data-slot="${c[0]}|${c[2]}|4/3|core"></div><span class="k">${c[1]}</span><b>${c[2]}</b><span class="d">${c[3]}</span></a>`).join('');
+let ci=0;const cs=[...tr.children];
+const cgo=i=>{ci=(i+cs.length)%cs.length;tr.scrollTo({left:cs[ci].offsetLeft-tr.offsetLeft,behavior:'smooth'});$('cpos').textContent=`${ci+1} / ${cs.length}`;};
+$('cprev').onclick=()=>cgo(ci-1);$('cnext').onclick=()=>cgo(ci+1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();cgo(ci+1)}if(e.key==='ArrowLeft'){e.preventDefault();cgo(ci-1)}});
+let cst;tr.addEventListener('scroll',()=>{clearTimeout(cst);cst=setTimeout(()=>{const x=tr.scrollLeft;let b=0,bd=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;b=j}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4&&b<cs.length-1&&ci===cs.length-1)return;ci=b;$('cpos').textContent=`${ci+1} / ${cs.length}`;},120)},{passive:true});
+let paused=false;const car=tr.closest('.carousel');
+['mouseenter','focusin'].forEach(ev=>car.addEventListener(ev,()=>paused=true));['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>paused=false));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden&&!car.closest('[hidden]'))cgo(ci+1)},5000);
 slots(document);
-const all=[...document.querySelectorAll('[data-slot]')].map(e=>e.dataset.slot.split('|'));
-for(let i=2;i<=6;i++)all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
+const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
+for(let i=2;i<=6;i++)if(!all.some(a=>a[0]===`ch1-culture-${i}`))all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
 all.sort((a,b)=>a[0].localeCompare(b[0]));
 $('slotlist').innerHTML=all.map(s=>`<li><code>img/${esc(s[0])}.jpg</code><br>${esc(s[1])}</li>`).join('');
 
