@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
 @media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav><button class="sfx" id="sfx" aria-pressed="true" aria-label="網站音效">音效 開</button></div><div class="prog" id="prog"></div></header>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav><button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button><button class="sfx" id="sfx" aria-pressed="true" aria-label="網站音效">音效 開</button></div><div class="prog" id="prog"></div></header>
 
 <style>
 .cover{padding:56px 0 0}
@@ -1132,6 +1132,26 @@ html.kcur iframe{cursor:auto!important}
 @keyframes kwig{0%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){#kcur.wig img{animation:none}}
 </style>
+<style>
+/* phone: header nav collapses into a hamburger menu */
+.burger{display:none}
+@media(max-width:720px){
+.mast .in{gap:12px}
+.mast .brand{display:block!important;margin-right:auto}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:0 9px;border:1px solid var(--rule);border-radius:999px;background:transparent;order:3}
+.burger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mast .sfx{order:2}
+.mast nav{position:absolute;left:0;right:0;top:100%;margin:0!important;display:flex;flex-direction:column;gap:0;padding:6px var(--side,20px) 14px;background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px rgba(0,0,0,.08);overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+.mast nav.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .25s,transform .25s}
+.mast nav a{font-size:17px!important;padding:14px 4px!important;border-bottom:1px solid var(--rule)!important}
+.mast nav a:last-child{border-bottom:0!important}
+.mast nav a::after{display:none}
+.mast nav a.on{color:var(--acc)}
+}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1558,6 +1578,13 @@ const HOV='a,button,[role=tab],.ccard,label,summary,.fc';
 addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;const h=!!(e.target.closest&&e.target.closest(HOV));if(h!==hov){hov=h;c.classList.toggle('hov',h);im.src=h?'img/cursor-hover.png':'img/cursor.png'}const ox=h?9:8,oy=h?14:12;c.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;c.classList.add('on');c.classList.add('mv');clearTimeout(window.__kmv);window.__kmv=setTimeout(()=>c.classList.remove('mv'),220)},{passive:true});
 document.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('blur',()=>c.classList.remove('on'));
 const wig=()=>{c.classList.remove('wig');void c.offsetWidth;c.classList.add('wig');setTimeout(()=>c.classList.remove('wig'),950);setTimeout(wig,4000+Math.random()*6000)};setTimeout(wig,3500);}}
+
+/* hamburger menu (phones) */
+{const b=document.getElementById('burger'),n=document.getElementById('links');if(b&&n){const set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'關閉選單':'開啟選單')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(n.classList.contains('open')&&!e.target.closest('.mast'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('hashchange',()=>set(false));}}
 </script>
 </body>
 </html>
