@@ -1273,7 +1273,7 @@ $('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dispatchEvent
 }
 
 /* ---- Silk hero (React Bits) + Sound Lab sounds driving it ---- */
-{const BASE={colors:['#ff3d9a','#c2185b','#ffc83d'],intensity:1,size:1,force:1,swirl:1,trail:1,glow:1,quality:'medium',clickSplash:true,intro:true,contained:true,theme:'dark'};
+{const BASE={colors:['#ff3d9a','#c2185b','#ffc83d'],rainbow:false,intensity:1,size:1,force:1,swirl:1,trail:1,glow:1,quality:'medium',clickSplash:true,intro:true,contained:true,theme:'dark'};
 const GOLD=['#ffc83d','#ff6fae','#ffe08a'];let host=null,snd=0,mus=0,rt=0;
 const draw=()=>{rt=0;if(!host||!window.SongBG||!SongBG.showIn)return;SongBG.showIn(host,'SplashCursor',{...BASE,colors:mus?GOLD:BASE.colors,intensity:BASE.intensity+snd*.8+mus*.3,glow:BASE.glow+snd*.6+mus*.3});};
 const req=()=>{if(!rt)rt=requestAnimationFrame(draw)};
