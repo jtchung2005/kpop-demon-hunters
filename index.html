@@ -1286,15 +1286,15 @@ btn.addEventListener('click',e=>{e.stopPropagation();setOn(!on);if(on)play('glin
 let loop=0,until=0;const buf=new Uint8Array(256);
 const react=()=>{loop=0;const an=R&&R.getAnalyser&&R.getAnalyser();if(!an)return;an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d}const lvl=Math.min(1,Math.sqrt(sum/buf.length)*40);
 window.__heroSound&&window.__heroSound(lvl);if(performance.now()<until)loop=requestAnimationFrame(react);else{window.__heroSound&&window.__heroSound(0);}};
-const VOL={tink:-22,glint:-18,flick:-18,swish:-20,silk:-14,aurora:-12};const play=n=>{if(!R||!on||!R.sounds[n])return;R.playSound(R.sounds[n],{volume:VOL[n]??-18,tone:-.3}).catch(()=>{});until=performance.now()+1600;if(!loop)loop=requestAnimationFrame(react);};
+const VOL={tink:-32,glint:-30,flick:-32,swish:-34,silk:-30,aurora:-30};let last=0;const play=n=>{if(!R||!on||!R.sounds[n])return;const now=performance.now();if(now-last<140)return;last=now;R.playSound(R.sounds[n],{volume:VOL[n]??-18,tone:-.45+Math.random()*.15}).catch(()=>{});until=performance.now()+1600;if(!loop)loop=requestAnimationFrame(react);};
 if(R)['tink','swish','flick','glint','silk','aurora'].forEach(n=>R.preloadSound(R.sounds[n]));
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target;if(t.closest('#sfx'))return;
-if(t.closest('.fig.bleed .ph.silkon'))return play('silk');
-if(t.closest('#tracks button,#dtracks button,#playall'))return play('aurora');
+if(t.closest('.fig.bleed .ph.silkon'))return play('tink');
+if(t.closest('#tracks button,#dtracks button,#playall'))return;
 if(t.closest('#cprev,#cnext,#dprev,#dnext'))return play('flick');
-if(t.closest('.rank button,#rall,.stabs button,.elist button,.seg button,.toc .more'))return play('glint');
+if(t.closest('.rank button,#rall,.stabs button,.elist button,.seg button,.toc .more'))return play('tink');
 if(t.closest('a,button'))return play('tink');},{passive:true});
-addEventListener('hashchange',()=>play('swish'));
+
 }
 
 /* ---- music saves the world ---- */
