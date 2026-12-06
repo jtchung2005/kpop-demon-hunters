@@ -978,7 +978,7 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
 <style>
 .ph.silkon{overflow:hidden}
-.kw{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;color:#fff;white-space:nowrap;text-shadow:0 0 18px rgba(255,61,154,.7),0 0 2px rgba(0,0,0,.6);animation:kwPop 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+.kw{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 12px rgba(0,0,0,.9),0 0 28px rgba(0,0,0,.7);animation:kwPop 2.8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes kwPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.8);filter:blur(6px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.kw{animation:none;opacity:1}}
 </style>
@@ -1352,7 +1352,7 @@ addEventListener('hashchange',route);route();
 /* hero: click shows a keyword from the report */
 {const KW=['文化混雜','文化帝國主義','媒體景觀','族群景觀','科技景觀','資本景觀','意識形態景觀','跨媒介傳播','參與式文化','文化商品化','巫堂儀式','韓流','翻唱','粉絲','Netflix','Sony','Golden','HUNTR/X','Saja Boys','偶像'];
 let order=[],k=0;const next=()=>{if(k>=order.length){order=KW.slice().sort(()=>Math.random()-.5);k=0}return order[k++]};
-document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,90),r.width-90),y=Math.min(Math.max(e.clientY-r.top,40),r.height-40);const t=document.createElement('span');t.className='kw';t.textContent=next();t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),2500);},{passive:true});}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,90),r.width-90),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';t.textContent=next();t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),3200);},{passive:true});}
 </script>
 </body>
 </html>
