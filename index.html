@@ -104,10 +104,6 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div class="wide">
 <div class="stats reveal" id="stats"></div>
 <p class="note">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料來源：Netflix、Billboard。</p>
-<section class="carousel reveal" aria-roledescription="carousel" aria-label="影像巡禮">
-<div class="chd"><h2>影像巡禮</h2><div class="cbtn"><button id="cprev" aria-label="上一張">←</button><span id="cpos" aria-live="polite">1 / 8</span><button id="cnext" aria-label="下一張">→</button></div></div>
-<div class="ctrack" id="ctrack" tabindex="0"></div>
-</section>
 <nav class="toc reveal" aria-label="本期專題"><h2>本專題將從三個面向，拆解《KPop 獵魔女團》背後的全球文化流動。</h2><ol id="toc"></ol></nav>
 </div></section>
 
@@ -201,8 +197,10 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div><dt>全球發行</dt><dd>透過 Netflix 串流平台接觸不同國家的觀眾。</dd></div>
 </dl></div>
 
-<p class="reveal" style="margin-top:36px">幕後團隊（點選姓名展開背景）：</p>
-<div class="credits reveal" id="team"></div>
+<section class="carousel reveal" aria-roledescription="carousel" aria-label="幕後團隊">
+<div class="chd"><h2>幕後團隊</h2><div class="cbtn"><button id="cprev" aria-label="上一位">←</button><span id="cpos" aria-live="polite">1 / 5</span><button id="cnext" aria-label="下一位">→</button></div></div>
+<div class="ctrack" id="team" tabindex="0"></div>
+</section>
 
 <figure class="fig reveal"><div class="flow">
 <div class="row">
@@ -616,7 +614,9 @@ a{transition:color .25s,border-color .25s,background-size .3s}
 </style>
 <style>
 /* looping image card carousel */
-.carousel{margin:64px 0 0;border-top:2px solid var(--ink)}
+.carousel{margin:40px 0 0;border-top:2px solid var(--ink)}
+.ccard .src{display:inline-block;font-size:13.5px;margin-top:8px}
+.body .ccard{flex-basis:clamp(220px,46%,320px)}
 .chd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
 .chd h2{font:700 15px "Noto Sans TC",sans-serif;letter-spacing:.16em;color:var(--ink)}
 .cbtn{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
@@ -651,8 +651,7 @@ $('toc').innerHTML=chapters.map((c,i)=>`<li><span class="n">0${i+1}</span><div><
 $('toc').querySelectorAll('.more').forEach(b=>b.onclick=()=>{const u=$(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);u.hidden=o;b.textContent=o?'本章內容':'收合';});
 
 const team=[["導演、編劇","Maggie Kang","韓裔加拿大人，五歲從韓國移民。以韓國巫俗為靈感，想「真實呈現韓國文化」，並刻意不對外國觀眾多做解釋。","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/","CTV","kang"],["共同導演","Chris Appelhans","美國導演，與 Kang 共同執導並一起站上奧斯卡頒獎台。","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091","Good Morning America","appelhans"],["製作公司","Sony Pictures Animation","日本 Sony 旗下的美國動畫公司。2021 年疫情期間把片約交給 Netflix，每部酬金上限約 2,000 萬美元。","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/","Fortune","sony"],["發行與 IP","Netflix","全球發行並持有 IP，主導續集、周邊與玩具授權。","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro","Netflix","netflix"],["音樂","EJAE 與韓國製作人","〈Golden〉由 EJAE、Mark Sonnenblick 與 THEBLACKLABEL 的韓國製作人等共同創作；EJAE 曾是 K-pop 練習生。","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html","AP","music"]];
-$('team').innerHTML=team.map((t,i)=>`<div class="credit"><button aria-expanded="false" aria-controls="cr${i}"><span class="r">${t[0]}</span><span class="nm">${t[1]}</span><span class="pm" aria-hidden="true">+</span></button><div class="more" id="cr${i}" hidden><div data-opt><div data-slot="ch1-team-${t[5]}|${t[1]} 照片或標誌|1/1|opt"></div></div><div><p style="margin:0 0 6px">${t[2]}</p><a href="${t[3]}" target="_blank" rel="noopener">來源：${t[4]}</a></div></div></div>`).join('');
-$('team').querySelectorAll('.credit>button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);$(b.getAttribute('aria-controls')).hidden=o;});
+$('team').innerHTML=team.map((t,i)=>`<div class="ccard" role="group" aria-roledescription="slide" aria-label="${i+1} / ${team.length}"><div data-slot="ch1-team-${t[5]}|${t[1]} 照片或標誌|4/3|core"></div><span class="k">${t[0]}</span><b>${t[1]}</b><span class="d">${t[2]}</span><a class="src" href="${t[3]}" target="_blank" rel="noopener">來源：${t[4]}</a></div>`).join('');
 
 const ic={drum:'<ellipse cx="9" cy="18" rx="5" ry="10"/><ellipse cx="27" cy="18" rx="5" ry="10"/><path d="M9 8 Q18 13 27 8 M9 28 Q18 23 27 28"/>',bird:'<path d="M3 29 Q18 23 33 27"/><path d="M11 20 Q10 12 18 11 Q25 10 26 16 Q26 21 20 23 Q14 24 11 20Z"/><path d="M26 14 L31 13 L26 17 M11 20 L3 23 L6 17"/>',hat:'<ellipse cx="18" cy="24" rx="15" ry="3.5"/><path d="M12 24 L13.5 12 Q18 10 22.5 12 L24 24"/>',tower:'<path d="M2 32 Q10 22 18 26 Q26 20 34 32"/><path d="M18 26 V6 M15 11 H21 V15 H15Z"/>',bowl:'<path d="M6 18 H30 Q29 30 18 30 Q7 30 6 18Z"/><path d="M24 4 L18 18 M28 5 L21 18"/>',stick:'<path d="M18 33 V18"/><circle cx="18" cy="11" r="7"/>'};
 const gal=[["drum","巫堂儀式","主角以歌舞驅魔的設定，來自韓國巫堂（mudang）在 gut 儀式中以音樂驅趕惡靈的傳統。","導演訪談（Variety）","W2 文化混雜"],["bird","鵲虎圖","片中的老虎與喜鵲取材自朝鮮民畫「鵲虎圖」，也帶動博物館的喜鵲老虎周邊熱賣。","Korea.net 導演專訪","W4 文化再現"],["hat","笠帽與陰間使者","反派男團穿改良韓服、戴傳統笠帽（gat），原型是韓國民間信仰中的陰間使者。","TVBS 報導","W4 文化再現"],["tower","首爾地景","北村、南山塔等首爾景點入鏡，觀眾因此到韓國朝聖，帶動觀光。","Korea Times 觀光報導","W2 逆向文化流動"],["bowl","韓國飲食","角色吃泡麵、紫菜包飯，導演說片中的日常飲食細節都盡量真實呈現。","CTV 導演訪談","W2 文化再現"],["stick","應援文化","簽名會、應援棒與應援旗幟等韓流粉絲文化在片中重現，被美國粉絲稱為寫給韓流粉絲的情書。","TVBS 報導","W2 接收研究"]];
@@ -701,17 +700,14 @@ const src=[["Netflix：一週年數據","https://about.netflix.com/news/kpop-dem
 $('srcs').innerHTML=src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 
 
-const cards=[["ch1-culture-1","文化製作","巫堂儀式","主角以歌舞驅魔，源自巫堂的 gut 儀式。","ch1"],["ch1-culture-2","文化製作","鵲虎圖","片中的老虎與喜鵲取材自朝鮮民畫。","ch1"],["ch1-culture-3","文化製作","笠帽與陰間使者","反派男團的造型原型。","ch1"],["ch2-mv","跨媒介傳播","〈Golden〉MV","虛構女團的歌曲走進真實排行榜。","ch2"],["ch2-billboard","跨媒介傳播","Billboard Hot 100","〈Golden〉登上冠軍。","ch2"],["ch3-costume","商品化與粉絲","萬聖節變裝","2025 美國熱門變裝前五名都是本片角色。","ch3"],["ch3-merch","商品化與粉絲","授權玩具","Mattel 與 Hasbro 共同取得授權。","ch3"],["ch3-museum","商品化與粉絲","博物館周邊","喜鵲老虎徽章帶動客單價成長 38%。","ch3"]];
-const tr=$('ctrack');
-tr.innerHTML=cards.map((c,i)=>`<a class="ccard" href="#${c[4]}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${cards.length}"><div data-slot="${c[0]}|${c[2]}|4/3|core"></div><span class="k">${c[1]}</span><b>${c[2]}</b><span class="d">${c[3]}</span></a>`).join('');
-let ci=0;const cs=[...tr.children];
+{const tr=$('team');let ci=0;const cs=[...tr.children];
 const cgo=i=>{ci=(i+cs.length)%cs.length;tr.scrollTo({left:cs[ci].offsetLeft-tr.offsetLeft,behavior:'smooth'});$('cpos').textContent=`${ci+1} / ${cs.length}`;};
 $('cprev').onclick=()=>cgo(ci-1);$('cnext').onclick=()=>cgo(ci+1);
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();cgo(ci+1)}if(e.key==='ArrowLeft'){e.preventDefault();cgo(ci-1)}});
-let cst;tr.addEventListener('scroll',()=>{clearTimeout(cst);cst=setTimeout(()=>{const x=tr.scrollLeft;let b=0,bd=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;b=j}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4&&b<cs.length-1&&ci===cs.length-1)return;ci=b;$('cpos').textContent=`${ci+1} / ${cs.length}`;},120)},{passive:true});
+let cst;tr.addEventListener('scroll',()=>{clearTimeout(cst);cst=setTimeout(()=>{if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4&&ci===cs.length-1)return;let b=0,bd=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(d<bd){bd=d;b=j}});ci=b;$('cpos').textContent=`${ci+1} / ${cs.length}`;},120)},{passive:true});
 let paused=false;const car=tr.closest('.carousel');
 ['mouseenter','focusin'].forEach(ev=>car.addEventListener(ev,()=>paused=true));['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>paused=false));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden&&!car.closest('[hidden]'))cgo(ci+1)},5000);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden&&!car.closest('[hidden]'))cgo(ci+1)},5000);}
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
 for(let i=2;i<=6;i++)if(!all.some(a=>a[0]===`ch1-culture-${i}`))all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
