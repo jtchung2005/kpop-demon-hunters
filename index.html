@@ -935,32 +935,38 @@ body.saved .night .magic canvas.aurora{opacity:.8!important}
 canvas.motes,.night .sp{display:none!important}
 </style>
 <style>
-/* dark mode while music plays */
-body.saved{--bg:#08070b;--paper:#111014;--ink:#f3f1f5;--ink2:#d4d0da;--mute:#9e98a8;--rule:#2d2a33;--tint:#17151c;--acc:#ff5c9d;--acc2:#ffc83d;--acc2t:#ffd36b;color:var(--ink2)}
-html:has(body.saved){background:#08070b}
+/* per-song colour theme while music plays: dark songs go black, others take the song's colour */
+body.saved{--bg:#08070b;--paper:#111014;--ink:#f3f1f5;--ink2:#d4d0da;--mute:#9e98a8;--rule:#2d2a33;--tint:#17151c;--acc:#ff5c9d;--acc2:#ffc83d;--acc2t:#ffd36b;--veil:8,7,11;color:var(--ink2)}
+body.saved[data-song="0"]{--bg:#fff4d6;--paper:#fffaf0;--ink:#1c1405;--ink2:#3b2d10;--mute:#7d6b45;--rule:#ead9ad;--tint:#fbe9bd;--acc:#c2185b;--veil:255,244,214}
+body.saved[data-song="1"]{--bg:#1a0714;--paper:#240b1c;--ink:#fff0f7;--ink2:#f0cfe0;--mute:#c493ad;--rule:#44203a;--tint:#2c1024;--acc:#ff5c9d;--veil:26,7,20}
+body.saved[data-song="2"]{--bg:#050505;--paper:#0e0e0e;--ink:#f5f5f5;--ink2:#d2d2d2;--mute:#8e8e8e;--rule:#262626;--tint:#141414;--acc:#ff3d9a;--veil:5,5,5}
+body.saved[data-song="3"]{--bg:#1b0508;--paper:#26090d;--ink:#fff1f1;--ink2:#f2cfcf;--mute:#c48f92;--rule:#46181d;--tint:#2d0b10;--acc:#ff4d5e;--veil:27,5,8}
+body.saved[data-song="4"]{--bg:#0a1530;--paper:#101d3d;--ink:#eef4ff;--ink2:#cbd8f2;--mute:#8ea2c9;--rule:#26365e;--tint:#13224a;--acc:#3de0ff;--veil:10,21,48}
+body.saved[data-song="5"]{--bg:#000000;--paper:#0b0b0b;--ink:#f5f5f5;--ink2:#d0d0d0;--mute:#8a8a8a;--rule:#242424;--tint:#121212;--acc:#ff3d9a;--veil:0,0,0}
+body.saved[data-song="6"]{--bg:#fdf1f6;--paper:#fff8fb;--ink:#1d1020;--ink2:#3d2a40;--mute:#8a7390;--rule:#efd6e2;--tint:#f9e2ee;--acc:#c2185b;--veil:253,241,246}
 body.swapping,body.swapping *{transition:background-color .9s ease,color .9s ease,border-color .9s ease,box-shadow .9s ease!important}
-body.saved .songbg{background:#08070b}
-body.saved .songbg .veil{background:linear-gradient(90deg,rgba(8,7,11,.15) 0%,rgba(8,7,11,.82) calc(50% - 420px),rgba(8,7,11,.82) calc(50% + 420px),rgba(8,7,11,.15) 100%)}
-@media(max-width:1000px){body.saved .songbg .veil{background:rgba(8,7,11,.74)}}
-body.saved .mast{background:rgba(8,7,11,.82)!important;border-bottom-color:var(--rule)}
+body.saved .songbg{background:var(--bg)}
+body.saved .songbg .veil{background:linear-gradient(90deg,rgba(var(--veil),.15) 0%,rgba(var(--veil),.82) calc(50% - 420px),rgba(var(--veil),.82) calc(50% + 420px),rgba(var(--veil),.15) 100%)}
+@media(max-width:1000px){body.saved .songbg .veil{background:rgba(var(--veil),.76)}}
+body.saved .mast{background:color-mix(in srgb,var(--bg) 84%,transparent)!important;border-bottom-color:var(--rule)}
 body.saved .mast .brand,body.saved .mast nav a{color:var(--ink2)}
 body.saved .mast nav a.on{color:var(--acc)}
 body.saved .sfx{border-color:var(--rule);color:var(--ink2)}
-body.saved .ph{background:#1b1920}
-body.saved .dock{background:rgba(17,16,20,.92);border-color:var(--rule)}
-body.saved .dc button,body.saved .dc a{color:var(--ink)}
-body.saved .dc #dplay{background:var(--acc);color:#0b0b0b}
-body.saved .drawer{background:#111014}
-body.saved .seg button[aria-pressed=true]{background:var(--ink);color:#08070b}
-body.saved .stats{border-top-color:var(--ink)}
-body.saved .brow .bar i{background:#5a5662}
+body.saved .ph{background:var(--tint)}
+body.saved .dock{background:color-mix(in srgb,var(--paper) 94%,transparent);border-color:var(--rule)}
+body.saved .dc button,body.saved .dc a,body.saved .di b{color:var(--ink)}
+body.saved .dc #dplay{background:var(--acc);color:var(--bg)}
+body.saved .drawer{background:var(--paper)}
+body.saved .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.saved .stats,body.saved .toc,body.saved .credits,body.saved .elist,body.saved .flow,body.saved .scapes,body.saved .chart,body.saved .watch,body.saved .rank,body.saved .mus,body.saved .three,body.saved .cases,body.saved .duo,body.saved .obs,body.saved .tracks,body.saved .facts,body.saved .path,body.saved .further,body.saved .slots,body.saved .credits2,body.saved .srcp ol,body.saved .ed{border-top-color:var(--ink)}
+body.saved .brow .bar{background:var(--tint)}
+body.saved .brow .bar i{background:var(--mute)}
 body.saved .brow.hi .bar i{background:var(--acc)}
-body.saved .theory .scapes{background:#0d0c10}
-body.saved .night{background:linear-gradient(180deg,#08070b 0,#07040d 230px,#07040d calc(100% - 230px),#08070b 100%)}
-body.saved .mplay{color:#0b0b0b}
-body.saved .glowframe{box-shadow:inset 0 0 90px 10px rgba(255,200,61,.22),inset 0 0 220px 30px rgba(255,61,154,.12)}
-body.saved .cover h1,body.saved .chead h2,body.saved .chead h2 .bt{color:#fff}
-body.saved .quote p{color:#fff}
+body.saved .theory{background:var(--tint)}
+body.saved .theory .scapes{background:var(--paper)}
+body.saved .night{background:linear-gradient(180deg,var(--bg) 0,#07040d 230px,#07040d calc(100% - 230px),var(--bg) 100%)}
+body.saved .mplay{color:var(--bg)}
+body.saved .cover h1,body.saved .chead h2,body.saved .chead h2 .bt,body.saved .quote p{color:var(--ink)}
 body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
 <link rel="stylesheet" href="js/songbg.css?v=3">
@@ -1310,9 +1316,9 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
  ['DarkVeil','迷幻暗紗',{color:'#c2185b',speed:.8,mouseInteraction:true,brightness:1}],
  ['Aurora','結界極光',{colorStops:['#ffc83d','#ff3d9a','#3de0ff'],amplitude:1.1,blend:.55,height:.5,layers:2,mouseInteraction:true}]];
 const mount=$('sbm');let shown=-1,on=false,swapT=0;
-const render=i=>{if(!window.SongBG||i<0)return;const f=FX[i%FX.length];if(i===shown)return;shown=i;mount.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{try{SongBG.show(mount,f[0],f[2])}catch(e){}mount.classList.remove('swap')},on?450:0);const st=$('dst');if(st)st.textContent='正在播放・背景：'+f[1];};
+const theme=i=>{document.body.dataset.song=i;requestAnimationFrame(()=>{document.documentElement.style.background=getComputedStyle(document.body).getPropertyValue('--bg')})};const render=i=>{if(!window.SongBG||i<0)return;const f=FX[i%FX.length];if(on){document.body.classList.add('swapping');clearTimeout(window.__swT);window.__swT=setTimeout(()=>document.body.classList.remove('swapping'),1000);theme(i%FX.length);}if(i===shown)return;shown=i;mount.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{try{SongBG.show(mount,f[0],f[2])}catch(e){}mount.classList.remove('swap')},on?450:0);const st=$('dst');if(st)st.textContent='正在播放・背景：'+f[1];};
 addEventListener('kpdh-track',e=>{if(on)render(e.detail)});
-addEventListener('kpdh-music',e=>{on=!!e.detail;if(on)render(window.__songIdx??0);else{setTimeout(()=>{if(!on&&window.SongBG){SongBG.clear();shown=-1;}},1800)}});
+addEventListener('kpdh-music',e=>{on=!!e.detail;if(on)render(window.__songIdx??0);else{setTimeout(()=>{if(!on){document.documentElement.style.background='';delete document.body.dataset.song;if(window.SongBG){SongBG.clear();shown=-1;}}},1800)}});
 }
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
