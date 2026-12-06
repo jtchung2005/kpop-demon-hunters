@@ -994,8 +994,9 @@ body.saved[data-song="0"] .songbg .sbm>*{opacity:.6}
 #intro{position:fixed;inset:0;z-index:10000;background:#000;cursor:pointer;transition:opacity .9s ease}
 #intro>div{position:absolute;inset:0}
 #intro span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:500 12px/1 'Noto Sans TC',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.45);z-index:2}
-#intro::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 60% 100%,#fff 0,#fff8dc 35%,#ffe7a0 100%);opacity:1;clip-path:circle(0% at 60% 100%);transition:clip-path .6s cubic-bezier(.55,0,.25,1)}
-#intro.flash::after{clip-path:circle(150% at 60% 100%)}
+#intro::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 60% 100%,#fff 0,#fff8dc 35%,#ffe7a0 100%);opacity:1;--r:0%;-webkit-mask-image:radial-gradient(circle at 60% 100%,#000 calc(var(--r) - 35%),transparent var(--r));mask-image:radial-gradient(circle at 60% 100%,#000 calc(var(--r) - 35%),transparent var(--r));transition:--r .7s cubic-bezier(.55,0,.25,1)}
+@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
+#intro.flash::after{--r:190%}
 #intro.flash span{opacity:0}
 #intro.out{opacity:0;pointer-events:none}
 html.intro-on body{overflow:hidden}
@@ -1345,7 +1346,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
 
 /* ---- one React Bits background per song ---- */
 {const FX=[
- ['GoldRush','金色光速・雷射光流',{hyper:{curve:'gentle',speed:1,lanes:3,density:1,glow:1.2,tailColors:['#ffc83d','#ff9d00','#ffe08a'],headColors:['#fff3c4','#ffd35c','#ff6fae'],poleColors:['#ffc83d'],roadColor:'#1d1406',lineColor:'#ffc83d',background:'#140d03',theme:'dark',interactive:false}}],
+ ['GoldRush','金色光速',{hyper:{curve:'gentle',speed:1,lanes:3,density:1,glow:1.2,tailColors:['#ffc83d','#ff9d00','#ffe08a'],headColors:['#fff3c4','#ffd35c','#ff6fae'],poleColors:['#ffc83d'],roadColor:'#1d1406',lineColor:'#ffc83d',background:'#140d03',theme:'dark',interactive:false}}],
  ['Lightning','桃紅閃電',{color:'#ff3d9a',intensity:.3,glow:.3,thickness:.6,flicker:.2,speed:.6,mouseInteraction:true,clickStrike:true}],
  ['DotGrid','汽水點陣',{dotSize:7,gap:24,baseColor:'#8fdff2',activeColor:'#ff3d9a',proximity:150,shockRadius:260,shockStrength:5,glow:.6}],
  ['PrismaticBurst','稜鏡光芒',{colors:['#ff3d9a','#ffc83d','#3de0ff'],animationType:'rotate3d',intensity:2,speed:.5,mouseInteraction:true,clickBurst:true}],
