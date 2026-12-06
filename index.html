@@ -1076,6 +1076,32 @@ body.saved{--x3d:color-mix(in srgb,var(--acc) 60%,#000)}
 .chead h2,.chead h2 .bt{text-shadow:1px 1px 0 var(--x3d),2px 2px 0 var(--x3d)!important}
 @media(max-width:600px){.cover h1,.cover h1 .bt{text-shadow:1px 1px 0 var(--x3d),2px 2px 0 var(--x3d)!important}.chead h2,.chead h2 .bt{text-shadow:1px 1px 0 var(--x3d),2px 2px 0 var(--x3d)!important}}
 </style>
+<style>
+/* Halloween ranking: flip cards with full-bleed photos */
+#rank.rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border-top:0;padding-top:4px}
+#rank.rank li{border:0;perspective:1000px}
+#rank.rank li:hover{transform:none}
+#rank .fc{display:block!important;width:100%;padding:0!important;aspect-ratio:3/4;min-height:0;background:none!important;border:0;cursor:pointer}
+#rank .fc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+#rank .fc[aria-pressed=true] .fc-in{transform:rotateY(180deg)}
+#rank .fc:not([aria-pressed=true]):hover .fc-in{transform:rotateY(-10deg)}
+#rank .fc-f,#rank .fc-b{position:absolute;inset:0;border-radius:14px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#rank .fc-f{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff}
+#rank .fc-f .no{font:900 clamp(40px,5vw,64px)/1 'Chiron GoRound TC',sans-serif;color:#fff}
+#rank .fc-f .q{font:700 22px/1 'Chiron GoRound TC',sans-serif;opacity:.85}
+#rank .fc-f .h{font-size:13px;letter-spacing:.1em;color:#fff;opacity:.85}
+#rank .fc-b{transform:rotateY(180deg);background:#111}
+#rank .rimg{position:absolute;inset:0;width:auto;height:auto;min-width:0;border-radius:0;opacity:1;transform:none}
+#rank .rimg .ph{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto!important;margin:0;background:#222}
+#rank .rimg .ph img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 25%}
+#rank .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+#rank .cap .no{font:900 22px/1 'Chiron GoRound TC',sans-serif;color:#ffc83d}
+#rank .cap .nm{font:700 18px/1.2 'Chiron GoRound TC',sans-serif;color:#fff;letter-spacing:0}
+#rank .cap small{grid-column:1/-1;font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:4px}
+@media(max-width:760px){#rank.rank{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){#rank.rank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#rank .fc-in{transition:none}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1128,8 +1154,8 @@ const media=[["音樂影片","〈Golden〉官方 MV","Netflix Tudum 官方影片
 $('media').innerHTML=media.map(m=>`<li><a href="${m[3]}" target="_blank" rel="noopener"><span class="ty">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]}</small></span><span class="go">前往 →</span></a></li>`).join('');
 
 const rank=["Rumi","Zoey","Mira","Jinu","Baby Saja"];
-$('rank').innerHTML=rank.map((r,i)=>`<li><button aria-pressed="false" data-r="${r}"><span class="no">${i+1}</span><span class="nm">＿＿＿</span><span class="rimg" aria-hidden="true"><span data-slot="rank-${r.toLowerCase().replace(/\s+/g,'')}|${r} 角色圖（萬聖節變裝排行）|1/1|core"></span></span><span class="h">點選揭曉</span></button></li>`).join('');
-const rv=b=>{b.setAttribute('aria-pressed','true');b.querySelector('.nm').textContent=b.dataset.r;b.querySelector('.h').textContent='';};
+$('rank').innerHTML=rank.map((r,i)=>{const k='rank-'+r.toLowerCase().replace(/\s+/g,'');const X=(typeof IMGS!=='undefined'&&IMGS[k])||null;return `<li><button class="fc" aria-pressed="false" data-r="${r}" aria-label="第 ${i+1} 名，點選揭曉"><span class="fc-in"><span class="fc-f"><span class="no">${i+1}</span><span class="q">?</span><span class="h">點選翻牌</span></span><span class="fc-b"><span class="rimg" aria-hidden="true"><span data-slot="${k}|${r} 角色扮演|3/4|core"></span></span><span class="cap"><span class="no">${i+1}</span><span class="nm">${r}</span>${X?`<small>圖：${esc(X[2])}／${esc(X[3])}</small>`:''}</span></span></span></button></li>`}).join('');
+const rv=b=>{b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','第 '+b.querySelector('.no').textContent+' 名：'+b.dataset.r);};
 $('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>rv(b));
 $('rall').onclick=()=>$('rank').querySelectorAll('button').forEach(rv);
 
