@@ -3,496 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>獵魔女團互動導覽</title>
+<title>全球流行文化｜獵魔女團專題</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning guide, warm and inviting, interactive
-   IDEA a concert tour guidebook: three stops on a dotted route, each opening into a chapter
-   PICTURE hero route with three round chapter stops on a golden dotted path
-   COLOUR the film's stage palette, fixed in both themes: violet night, neon magenta, Golden gold, honmoon cyan
-   TYPE Noto Serif TC 900 display + Noto Sans TC
-   LAYOUT sticky menu, hero route full width, chapters as scroll sections with cards; image slots framed throughout */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#000;--paper:#0b0b0b;--ink:#f0f0f0;--mute:#9b9b9b;--gold:#ffc83d;--mag:#ff3d9a;--teal:#3de0ff;--line:#2b2b2b;--soft:#121212}
-.ph{position:relative;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:0}
-.ph .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;gap:2px;line-height:1.5}
-.ph .in b{font-size:13px;color:var(--gold);font-family:ui-monospace,monospace}
-.ph .in span{font-size:14px;color:var(--ink)}
-.ph .in i{display:none}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* VOICE long-form news feature, calm and rational
+   IDEA a newspaper's digital special report: cover, chapters, pull quotes, captioned figures, margin notes
+   PICTURE the film's key visual as the cover image; diagrams and charts drawn in newsroom style
+   COLOUR off-white paper, black and dark-grey ink, one dark red accent, deep purple used sparingly
+   TYPE Noto Serif TC for headlines and quotes, Noto Sans TC for body and labels
+   LAYOUT 680px reading column with a margin column for notes on wide screens; figures break wider */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#faf8f4;--paper:#fff;--ink:#161616;--ink2:#3d3d3d;--mute:#777;--rule:#d9d4cb;--acc:#8b1e2d;--acc2:#4a2b6b;--tint:#f2eee6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
-h3{font-size:19px;line-height:1.5;margin:0 0 6px}
-a{color:var(--mag)}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.wrap{max-width:1120px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink2);font:17px/1.9 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;color:var(--ink);margin:0;text-wrap:balance}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+a:hover{border-bottom-color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.label{font:700 12px/1.4 "Noto Sans TC",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.col{max-width:680px;margin:0 auto;padding:0 20px}
+.wide{max-width:1080px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .in{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:18px;height:58px}
-.nav b{font-family:"Noto Serif TC",serif;font-size:17px;white-space:nowrap}
-.nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.nav .links a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:0;white-space:nowrap}
-.nav .links a.on{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
-.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold);width:0}
-@media(max-width:640px){.nav b{display:none}.nav .links{margin-left:0}}
+.mast{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.mast .in{max-width:1080px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:20px}
+.mast .brand{font:700 16px "Noto Serif TC",serif;color:var(--ink);border:0;white-space:nowrap}
+.mast nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mast nav a{border:0;color:var(--ink2);font-size:14px;padding:6px 12px;white-space:nowrap}
+.mast nav a.on{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
+@media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<nav class="nav" aria-label="導覽選單"><div class="in"><b>獵魔女團互動導覽</b><div class="links" id="links"><a href="#home">首頁</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#src">資料來源</a></div></div><div class="prog" id="prog"></div></nav>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">封面</a><a href="#ch1">一、文化製作</a><a href="#ch2">二、跨媒介傳播</a><a href="#ch3">三、商品化與粉絲</a><a href="#src">資料來源</a></nav></div><div class="prog" id="prog"></div></header>
 
 <style>
-#home{padding-bottom:24px}
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(34px,5vw,54px)}
-.hero h1 span{display:block;font-size:.42em;color:var(--mute);font-weight:700;margin-top:10px;font-family:"Noto Sans TC",sans-serif}
-.hero p{font-size:18px;margin:18px 0 0;max-width:30em}
-.route{position:relative;aspect-ratio:1.25/1}
-.route svg{position:absolute;inset:0;width:100%;height:100%}
-.stop{position:absolute;transform:translate(-50%,-50%);width:clamp(104px,15vw,150px);aspect-ratio:1;border-radius:50%;background:var(--bg);border:2px solid var(--c);display:grid;place-content:center;text-align:center;padding:10px;transition:transform .25s}
-.stop:hover{transform:translate(-50%,-50%) scale(1.06)}
-.stop small{display:block;font-size:13px;color:var(--c);font-weight:700}
-.stop strong{font-family:"Noto Serif TC",serif;font-size:clamp(15px,1.8vw,19px);line-height:1.35}
-.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.cover{padding:56px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:22px}
+.tags span:not(:first-child){color:var(--mute)}
+.cover h1{font-size:clamp(34px,5.4vw,62px);font-weight:900;line-height:1.22;letter-spacing:.01em;max-width:15em}
+.dek{font:500 clamp(18px,2vw,22px)/1.7 "Noto Serif TC",serif;color:var(--ink2);margin:22px 0 0;max-width:34em}
+.byline{font-size:13.5px;color:var(--mute);margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 18px}
+.fig{margin:44px 0}
+.fig.bleed{margin:40px 0 0}
+.fig.bleed .ph{aspect-ratio:auto!important;height:min(70vh,680px)}
+.ph{position:relative;overflow:hidden;background:#ebe6dd;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;font-size:13px;color:var(--mute)}
+.ph .in b{font:12px ui-monospace,monospace}
+figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;padding-left:12px;border-left:2px solid var(--rule)}
+.lede p{font-size:18px;line-height:2}
+.lede p:first-child::first-letter{font:900 3.4em/1 "Noto Serif TC",serif;float:left;margin:.08em .12em 0 0;color:var(--acc)}
 </style>
-<section class="kv" data-page="home"><div data-slot="hero-keyvisual|主視覺：電影官方海報或小組自製封面|16/9"></div><div class="kvt"><p class="eyebrow">An Interactive Guide</p><h1>《KPop 獵魔女團》<span>一部動畫電影的全球化</span></h1></div></section>
-<header class="band" id="home" data-page="home"><div class="wrap hero">
-<div>
-<p>Sony 動畫製作、Netflix 發行、韓裔導演執筆的韓國故事，成了 Netflix 史上觀看次數最高的電影。本網頁分三部分整理：文化製作、跨媒介傳播、商品化與粉絲參與。</p>
-<p class="hint">點圓點看各部分內容，或用上方選單切換。</p>
+<section data-page="home" class="cover">
+<div class="wide">
+<div class="tags label"><span>Special Report</span><span>Culture</span><span>Globalization</span></div>
+<h1>美國製造的韓流：一部好萊塢動畫，如何成為全球最大的韓國故事</h1>
+<p class="dek">《KPop 獵魔女團》的文化製作、跨媒介傳播與商品化，以及它所揭示的全球流行文化權力關係。</p>
+<div class="byline"><span>全球流行文化期末專題</span><span>資料整理至 2026 年 12 月 6 日</span></div>
 </div>
-<div class="route" id="route"><svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true"><path d="M60 330 C150 330 120 170 210 170 S330 260 360 170 S420 50 470 60" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
-<button class="stop" style="left:18%;top:78%;--c:var(--teal)" data-ch="0"><small>第一站</small><strong>文化製作</strong></button>
-<button class="stop" style="left:50%;top:44%;--c:var(--mag)" data-ch="1"><small>第二站</small><strong>跨媒介傳播</strong></button>
-<button class="stop" style="left:82%;top:22%;--c:var(--gold)" data-ch="2"><small>第三站</small><strong>商品化與粉絲參與</strong></button>
+<figure class="fig bleed"><div data-slot="hero-keyvisual|主視覺：電影官方海報或小組自製封面|16/9|core"></div><div class="wide"><figcaption data-cap="hero-keyvisual"></figcaption></div></figure>
+</section>
+
+<style>
+.home2{padding:48px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:48px 0 10px}
+.stats div{padding:18px 16px 18px 0;line-height:1.5}
+.stats div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.stats b{display:block;font:700 clamp(26px,3vw,36px)/1.2 "Noto Serif TC",serif;color:var(--ink);white-space:nowrap}
+.stats span{font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--rule)}}
+.note{font-size:13px;color:var(--mute)}
+.toc{margin:64px 0 0;border-top:2px solid var(--ink)}
+.toc h2{font-size:15px;font-family:"Noto Sans TC",sans-serif;letter-spacing:.16em;padding:14px 0;color:var(--ink)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:8px 24px;padding:24px 0;border-top:1px solid var(--rule);align-items:baseline}
+.toc .n{font:900 34px/1 "Noto Serif TC",serif;color:var(--acc)}
+.toc h3{font-size:clamp(20px,2.2vw,26px);line-height:1.45}
+.toc h3 a{color:var(--ink);border:0}
+.toc h3 a:hover{color:var(--acc)}
+.toc p{margin:6px 0 0;font-size:15.5px}
+.toc .more{font-size:14px;color:var(--acc);border-bottom:1px solid currentColor;white-space:nowrap}
+.toc ul{grid-column:2/-1;margin:0;padding-left:1.2em;font-size:14.5px;color:var(--ink2)}
+@media(max-width:640px){.toc li{grid-template-columns:3em minmax(0,1fr)}.toc .more{grid-column:2}}
+</style>
+<section data-page="home" class="home2"><div class="col lede reveal">
+<p>Sony 動畫製作、Netflix 發行、韓裔導演執筆的韓國故事，成了 Netflix 史上觀看次數最高的電影。電影的符號來自韓國，資金來自日本 Sony，版權屬於美國 Netflix，主創團隊則是在北美長大的韓裔創作者。</p>
+<p>它證明的是韓流打破了西方文化霸權，還是西方媒體產業透過吸收亞洲文化，更鞏固了自身的全球影響力？本專題分三部分整理：文化製作、跨媒介傳播、商品化與粉絲參與。</p>
 </div>
+<div class="wide">
+<div class="stats reveal" id="stats"></div>
+<p class="note">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料來源：Netflix、Billboard。</p>
+<nav class="toc reveal" aria-label="本期專題"><h2>本期專題</h2><ol id="toc"></ol></nav>
+</div></section>
+
+<style>
+.chead{padding:64px 0 8px}
+.chead .label{display:block;margin-bottom:16px}
+.chead h2{font-size:clamp(30px,4.4vw,50px);font-weight:900;line-height:1.28;max-width:16em}
+.chead .dek{max-width:32em}
+.grid{display:grid;grid-template-columns:minmax(0,680px) 240px;gap:56px;justify-content:center;max-width:1080px;margin:0 auto;padding:0 20px}
+.grid>aside{font-size:14px;line-height:1.8;color:var(--ink2)}
+.grid>aside .sticky{position:sticky;top:88px;border-top:2px solid var(--acc2);padding-top:12px}
+.grid>aside h4{font:700 13px "Noto Sans TC",sans-serif;letter-spacing:.14em;color:var(--acc2);margin:0 0 8px}
+.grid>aside ul{margin:0;padding-left:1.1em}
+.grid>aside li{margin-bottom:10px}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,680px)}.grid>aside .sticky{position:static;margin:24px 0 0;background:var(--tint);padding:16px 18px;border-top:2px solid var(--acc2)}}
+.body h3{font-size:24px;line-height:1.5;margin:56px 0 14px}
+.body p{margin:0 0 1.3em}
+.quote{margin:52px 0;padding:0;border:0}
+.quote p{font:700 clamp(22px,2.8vw,30px)/1.6 "Noto Serif TC",serif;color:var(--ink);margin:0}
+.quote p::before{content:"「";color:var(--acc)}
+.quote p::after{content:"」";color:var(--acc)}
+.quote cite{display:block;font:normal 13.5px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:12px}
+.quote cite::before{content:"— "}
+.ed{border-top:1px solid var(--ink);margin:56px 0 0;padding-top:14px}
+.ed h4{font:700 13px "Noto Sans TC",sans-serif;letter-spacing:.14em;color:var(--ink);margin:0 0 4px}
+.ed ol{margin:6px 0 0;padding-left:1.3em;font-size:15.5px}
+</style>
+
+<!-- ============ CHAPTER 1 ============ -->
+<header data-page="ch1" class="chead"><div class="wide">
+<span class="label">第一章｜文化製作</span>
+<h2>韓國的符號、美日的資本，與離散的創作者</h2>
+<p class="dek">故事素材來自韓國，製作公司是日本 Sony 旗下的美國動畫公司，版權屬於 Netflix，主創是在北美長大的韓裔創作者。</p>
 </div></header>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:0;overflow:hidden}
-.stats div{background:var(--paper);padding:16px 18px;line-height:1.5}
-.stats b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(26px,3vw,34px);color:var(--gold);white-space:nowrap}
-.stats span{font-size:14px;color:var(--mute)}
+.credits{border-top:2px solid var(--ink);margin:8px 0 0}
+.credit{border-bottom:1px solid var(--rule)}
+.credit>button{width:100%;display:grid;grid-template-columns:8.5em minmax(0,1fr) 1.5em;gap:16px;align-items:baseline;text-align:left;padding:16px 0;min-height:44px}
+.credit .r{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.credit .nm{font:700 19px/1.4 "Noto Serif TC",serif;color:var(--ink)}
+.credit .pm{color:var(--acc);font-size:18px;transition:transform .3s}
+.credit>button[aria-expanded=true] .pm{transform:rotate(45deg)}
+.credit .more{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:0 0 18px;font-size:15.5px}
+.credit .more .ph{aspect-ratio:1}
+.credit .more.noimg{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.credit>button{grid-template-columns:minmax(0,1fr) 1.5em}.credit .r{grid-column:1/-1}.credit .more{grid-template-columns:minmax(0,1fr)}.credit .more>div:first-child{max-width:160px}}
+.elems{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:8px}
+@media(max-width:720px){.elems{grid-template-columns:minmax(0,1fr)}}
+.elist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.elist button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);min-height:52px;color:var(--ink2);transition:color .25s}
+.elist button svg{width:36px;height:36px}
+.elist button span{font:700 17px "Noto Serif TC",serif}
+.elist button[aria-pressed=true]{color:var(--acc)}
+.edet{margin-top:16px;font-size:15.5px}
+.edet .tg{font-size:12.5px;letter-spacing:.1em;color:var(--acc2);font-weight:700}
+.flow{margin:12px 0 0;border-top:2px solid var(--ink)}
+.flow .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;padding:22px 0 8px}
+.flow .node{padding:0 14px 0 0;position:relative}
+.flow .node+.node{padding-left:22px}
+.flow .node+.node::before{content:"→";position:absolute;left:0;top:2px;color:var(--acc);font-weight:700}
+.flow .node b{display:block;font:700 16.5px/1.45 "Noto Serif TC",serif;color:var(--ink)}
+.flow .node span{display:block;font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:4px}
+.flow .money{border-top:1px dashed var(--rule);padding:14px 0 0;font-size:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.flow .money div{border-left:2px solid var(--acc2);padding-left:10px;line-height:1.7}
+.flow .money b{color:var(--acc2);font-size:12.5px;letter-spacing:.1em;display:block}
+@media(max-width:760px){.flow .row{grid-template-columns:minmax(0,1fr);gap:14px}.flow .node+.node{padding-left:0;padding-top:20px}.flow .node+.node::before{content:"↓";top:-4px}.flow .money{grid-template-columns:minmax(0,1fr)}}
+.scapes{border-top:2px solid var(--ink)}
+.stabs{display:flex;flex-wrap:wrap;gap:4px 22px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.stabs button{font-size:15px;color:var(--mute);padding:8px 0;min-height:44px;transition:color .25s,box-shadow .25s}
+.stabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.spanel{display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1fr);gap:12px;align-items:baseline;padding:20px 0 6px}
+.spanel small{display:block;font-size:12.5px;letter-spacing:.12em;color:var(--mute)}
+.spanel .v{font:700 18px/1.6 "Noto Serif TC",serif;color:var(--ink)}
+.spanel .ar{color:var(--acc);font-weight:700;text-align:center}
+@media(max-width:560px){.spanel{grid-template-columns:minmax(0,1fr)}.spanel .ar{text-align:left;transform:rotate(90deg);width:1em}}
 </style>
-<section class="band" style="padding-top:0" data-page="home"><div class="wrap"><div class="stats" id="stats"></div><p class="hint">Netflix 的「觀看次數」＝總觀看時數÷片長，不等於觀看人數。資料整理至 2026 年 12 月。</p></div></section>
+<section data-page="ch1" class="grid body">
+<div>
+<p class="reveal">Maggie Kang 是韓裔加拿大人，五歲從韓國移民。她以韓國巫俗為靈感，主角以歌舞驅魔的設定，來自巫堂（mudang）在 gut 儀式中以音樂驅趕惡靈的傳統（<a href="https://au.variety.com/2025/tv/global/kpop-demon-hunters-creator-maggie-kang-favorite-character-28035/" target="_blank" rel="noopener">Variety</a>）。她也刻意不為外國觀眾多做解釋（<a href="https://news.pts.org.tw/article/769028" target="_blank" rel="noopener">公視新聞</a>）。</p>
 
-<style>
-.ch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:8px}
-.ch-head h2{font-size:clamp(28px,3.6vw,40px)}
-.num{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:0;padding:2px 12px}
-.intro{max-width:44em;font-size:18px}
-.theory{background:var(--soft);border-radius:0;padding:18px 20px;margin:28px 0}
-.theory h3{color:var(--c)}
-.theory ul{margin:0;padding-left:1.2em}
-.view{border-left:3px solid var(--c);padding:4px 0 4px 18px;margin-top:20px}
-.view ol{margin:6px 0 0;padding-left:1.3em}
-.sub{font-family:"Noto Serif TC",serif;font-size:24px;margin:40px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:18px;text-align:left;line-height:1.7}
-.flip{min-height:190px;position:relative}
-.flip .back{display:none}
-.flip[aria-pressed=true] .front{display:none}
-.flip[aria-pressed=true] .back{display:block}
-.flip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
-.role{font-size:13px;font-weight:700;color:var(--c)}
-.card .more{font-size:13px;color:var(--mute);margin-top:8px;display:block}
-.small{font-size:14px;color:var(--mute)}
-</style>
-<section class="band" id="ch1" data-page="ch1" style="--c:var(--teal)"><div class="wrap">
-<p class="eyebrow">Chapter I · Cultural Production</p><div class="ch-head"><span class="num">第一站</span><h2>文化製作</h2></div>
-<p class="intro">故事素材來自韓國，製作公司是日本 Sony 旗下的美國動畫公司，版權屬於 Netflix，主創是在北美長大的韓裔創作者。</p>
+<blockquote class="quote reveal"><p>我想呈現韓國文化原本的樣子。</p><cite>導演 Maggie Kang，2025 年 8 月 22 日首爾記者會（<a href="https://www.khan.co.kr/en/article/202508251736297" target="_blank" rel="noopener">京鄉新聞</a>）</cite></blockquote>
 
-<h3 class="sub">幕後團隊</h3>
-<div class="cards" id="team"></div>
+<h3 class="reveal">幕後是一支跨國團隊</h3>
+<p class="reveal">製作、發行、創作與音樂分屬不同國家的公司與創作者。點選姓名展開背景。</p>
+<div class="credits reveal" id="team"></div>
 
-<h3 class="sub">片中的韓國文化元素</h3>
-<style>
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tile{aspect-ratio:1;border-radius:0;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:8px;gap:2px}
-.tile svg{width:64%;height:auto}
-.tile span{font-size:14px;font-weight:700;line-height:1.3}
-.tile[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
-.detail{background:var(--paper);border-left:5px solid var(--teal);border-radius:0;padding:16px 20px;margin-top:14px;min-height:120px}
-.detail .tag{display:inline-block;font-size:13px;background:var(--soft);border-radius:0;padding:1px 10px;margin-top:6px}
-</style>
-<div class="gal" id="gal" role="group" aria-label="文化元素"></div>
-<div class="detail" id="galdet" aria-live="polite"></div>
+<h3 class="reveal">銀幕上的韓國：六個文化元素</h3>
+<div class="elems reveal">
+<figure class="fig" style="margin:0"><div id="eimg"></div><figcaption id="ecap"></figcaption></figure>
+<div><ul class="elist" id="gal"></ul><div class="edet" id="galdet" aria-live="polite"></div></div>
+</div>
 
-<h3 class="sub">Appadurai 的五種全球流動</h3>
-<style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{border:1.5px solid var(--line);background:var(--paper);border-radius:0;padding:8px 16px;font-size:15px;min-height:44px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.flowbox{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:10px;margin-top:14px}
-.flowbox>div{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:14px 16px;min-height:96px}
-.flowbox .ar{text-align:center;font-size:26px;color:var(--teal);font-weight:700}
-.flowbox small{display:block;font-size:13px;color:var(--mute);font-weight:700}
-@media(max-width:560px){.flowbox{grid-template-columns:minmax(0,1fr)}.flowbox .ar{transform:rotate(90deg)}}
-</style>
-<div class="tabs" id="sctabs" role="tablist"></div>
-<div class="flowbox" id="scbox" aria-live="polite"></div>
-<p class="small" id="scnote"></p>
+<h3 class="reveal">誰製作、誰發行、誰獲利</h3>
+<p class="reveal">Sony 在 2021 年疫情期間把直上串流的片約交給 Netflix，Netflix 負擔製作費並支付每部上限約 2,000 萬美元的酬金；IP 主導權因此落在 Netflix（<a href="https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/" target="_blank" rel="noopener">Fortune</a>）。韓國媒體隨即自問「為什麼韓國做不出來」，指向本國動畫產業的預算與發行能力不足（<a href="https://cm.asiae.co.kr/en/article/2025090308111419635" target="_blank" rel="noopener">Asia Economy</a>）。</p>
+<figure class="fig reveal" style="margin-top:20px"><div class="flow">
+<div class="row">
+<div class="node"><b>韓國文化素材</b><span>巫俗、民畫、K-pop 偶像文化</span></div>
+<div class="node"><b>韓裔創作團隊</b><span>Maggie Kang、EJAE 與韓國音樂製作人</span></div>
+<div class="node"><b>Sony Pictures Animation</b><span>製作動畫</span></div>
+<div class="node"><b>Netflix</b><span>全球發行，持有 IP</span></div>
+<div class="node"><b>全球觀眾</b><span>觀看、翻唱、變裝、購買周邊</span></div>
+</div>
+<div class="money">
+<div><b>酬金</b>Netflix 付給 Sony 每部上限約 2,000 萬美元</div>
+<div><b>授權</b>Netflix 授權 Mattel、Hasbro 生產玩具</div>
+<div><b>回流</b>觀光與博物館周邊消費回到韓國</div>
+</div></div><figcaption>產業關係圖。資料來源：Fortune、Netflix、Asia Economy；繪圖：本專題。</figcaption></figure>
 
-<div class="theory"><h3>課堂理論</h3><ul>
+<h3 class="reveal">Appadurai 的五種全球流動</h3>
+<p class="reveal">五種「景觀」的流向並不一致：文化符號是韓國的，資本屬於美日企業，創作者則是離散社群。點選切換。</p>
+<div class="scapes reveal"><div class="stabs" id="sctabs" role="tablist"></div><div class="spanel" id="scbox" aria-live="polite"></div><p class="note" id="scnote" style="margin:0 0 4px"></p></div>
+
+<div class="ed reveal"><h4>小組觀點</h4><p class="note" style="margin:0">待小組撰寫，參考問題：</p><ol><li>本片是「韓流打破西方霸權」，還是「西方平台收編韓流」？或兩者皆是？</li><li>導演的離散身分，讓本片的文化再現和《花木蘭》有什麼不同？</li></ol></div>
+</div>
+<aside><div class="sticky"><h4>課堂理論</h4><ul>
 <li><b>文化帝國主義（W2）</b>：即使韓國文化受歡迎，掌握製作、發行與收益的仍是美國平台嗎？</li>
 <li><b>逆向文化流動（W2）</b>：韓國流行文化反過來影響好萊塢的文化生產。</li>
 <li><b>文化混雜與文化再現（W2、W4）</b>：對照《花木蘭》，同樣是美國產業製作的亞洲題材，本片由韓裔團隊主導。</li>
 <li><b>好萊塢產業、OTT 與 Netflix（W3、W6）</b>：Sony 在疫情期間把片約交給 Netflix，IP 主導權歸 Netflix。</li>
-</ul></div>
-<div class="view"><h3>小組觀點</h3><p class="small" style="margin:0">待小組撰寫，參考問題：</p><ol><li>本片是「韓流打破西方霸權」，還是「西方平台收編韓流」？或兩者皆是？</li><li>導演的離散身分，讓本片的文化再現和《花木蘭》有什麼不同？</li></ol></div>
-</div></section>
+</ul></div></aside>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<header data-page="ch2" class="chead"><div class="wide">
+<span class="label">第二章｜跨媒介傳播</span>
+<h2>虛構女團，如何登上真實的排行榜</h2>
+<p class="dek">片中的女團 HUNTR/X 並不存在，主題曲〈Golden〉卻和真人歌手一起競爭排行榜，拿下葛萊美與奧斯卡。</p>
+</div></header>
 
 <style>
-#ch2{background:var(--soft)}
-#ch2 .theory{background:var(--paper)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.chart{background:var(--paper);border-radius:0;padding:18px 20px}
-.brow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:10px 0;font-size:15px;line-height:1.4}
-.brow .bar{height:28px;background:var(--soft);border-radius:0;overflow:hidden}
-.brow .bar i{display:block;height:100%;background:var(--mute);border-radius:0;transition:width .8s}
-.brow.hi .bar i{background:var(--mag)}
-.brow b{text-align:right;white-space:nowrap}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.tl button{width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:0;padding:10px 14px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;min-height:44px;line-height:1.6}
-.tl time{font-weight:700;color:var(--mag);white-space:nowrap}
-.tl .d{display:none;grid-column:1/-1;font-size:15px;color:var(--mute)}
-.tl button[aria-expanded=true]{border-color:var(--mag)}
-.tl button[aria-expanded=true] .d{display:block}
-.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:14px}
-.media a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:16px 18px;line-height:1.6}
-.media a:hover{border-color:var(--mag)}
-.media .ty{font-size:13px;font-weight:700;color:var(--mag)}
-.play{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mag);color:var(--bg);margin-bottom:8px}
+.scrolly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;max-width:1080px;margin:40px auto 0;padding:0 20px}
+.scrolly .stick{position:sticky;top:96px;align-self:start;border-top:2px solid var(--ink);padding-top:18px}
+.scrolly .stick .d{font:900 clamp(36px,5vw,60px)/1.1 "Noto Serif TC",serif;color:var(--acc);transition:opacity .4s}
+.scrolly .stick .t{font:700 20px/1.5 "Noto Serif TC",serif;color:var(--ink);margin-top:10px;transition:opacity .4s}
+.scrolly .stick .bar{height:3px;background:var(--rule);margin-top:22px}
+.scrolly .stick .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:46vh;padding:6px 0 40px;opacity:.32;transition:opacity .5s}
+.steps li.on{opacity:1}
+.steps time{font-size:13px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+.steps h4{font:700 21px/1.5 "Noto Serif TC",serif;color:var(--ink);margin:4px 0 6px}
+.steps p{margin:0;font-size:16px}
+@media(max-width:820px){.scrolly{grid-template-columns:minmax(0,1fr);gap:0}.scrolly .stick{position:sticky;top:56px;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--rule)}.scrolly .stick .d{font-size:30px}.scrolly .stick .t{font-size:16px;margin-top:4px}.scrolly .stick .bar{margin-top:10px}.steps li{min-height:auto;padding:22px 0;border-bottom:1px solid var(--rule)}}
+.chart{border-top:2px solid var(--ink);padding-top:14px}
+.chart h4{font:700 18px/1.5 "Noto Serif TC",serif;color:var(--ink);margin:0 0 14px}
+.brow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;margin:8px 0;font-size:14.5px;line-height:1.4}
+.brow .bar{height:20px;background:var(--tint)}
+.brow .bar i{display:block;height:100%;width:0;background:#9a948a;transition:width .9s ease}
+.brow.hi .bar i{background:var(--acc)}
+.brow.hi span,.brow.hi b{color:var(--acc);font-weight:700}
+.brow b{text-align:right;white-space:nowrap;font-weight:500}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.watch{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.watch a{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.watch .ty{font-size:12.5px;letter-spacing:.12em;color:var(--mute);font-weight:700}
+.watch b{font:700 17px "Noto Serif TC",serif;color:var(--ink);display:block}
+.watch small{font-size:14px;color:var(--mute)}
+.watch .go{color:var(--acc);font-size:14px;white-space:nowrap}
+.watch a:hover b{color:var(--acc)}
+@media(max-width:560px){.watch a{grid-template-columns:minmax(0,1fr) auto}.watch .ty{grid-column:1/-1}}
 </style>
-<section class="band" id="ch2" data-page="ch2" style="--c:var(--mag)"><div class="wrap">
-<p class="eyebrow">Chapter II · Transmedia</p><div class="ch-head"><span class="num">第二站</span><h2>跨媒介傳播</h2></div>
-<p class="intro">片中的女團 HUNTR/X 並不存在，主題曲〈Golden〉卻和真人歌手一起競爭排行榜，拿下葛萊美與奧斯卡。編劇 Hannah McMechan 說，除了一支預告片幾乎沒有行銷，作品是靠 TikTok 粉絲剪輯紅起來的。</p>
-<div class="two" style="margin-top:28px">
-<div class="chart"><h3>K-pop 相關歌曲在 Billboard Hot 100 的冠軍週數</h3><div id="bars"></div><p class="small" style="margin:8px 0 0">〈Golden〉是首支登頂 Hot 100 的 K-pop 女團歌曲；BTS 其他單週冠軍未列出。來源：Billboard、Netflix 一週年數據。</p></div>
-<div><h3>時間軸</h3><ol class="tl" id="tl"></ol></div>
+<section data-page="ch2" class="scrolly" aria-label="時間軸">
+<div class="stick" aria-hidden="true"><div class="d" id="sd"></div><div class="t" id="st"></div><div class="bar"><i id="sb"></i></div></div>
+<ol class="steps" id="tl"></ol>
+</section>
+<section data-page="ch2" class="grid body" style="margin-top:24px">
+<div>
+<p class="reveal">行銷幾乎缺席。編劇 Hannah McMechan 表示，作品是靠 TikTok 上的粉絲剪輯紅起來的（<a href="https://au.variety.com/2026/film/news/variety-adobe-sundance-panel-storytelling-audience-engagement-32294/" target="_blank" rel="noopener">Variety</a>）。</p>
+<blockquote class="quote reveal"><p>除了一支預告片，真的沒有其他行銷。</p><cite>編劇 Hannah McMechan，2026 年日舞影展座談（<a href="https://au.variety.com/2026/film/news/variety-adobe-sundance-panel-storytelling-audience-engagement-32294/" target="_blank" rel="noopener">Variety</a>）</cite></blockquote>
+<figure class="fig chart reveal"><h4>〈Golden〉的冠軍週數，在 K-pop 相關歌曲中僅次於 BTS〈Butter〉</h4><div id="bars"></div><figcaption>K-pop 相關歌曲在 Billboard Hot 100 的冠軍週數；BTS 其他單週冠軍未列出。資料來源：Billboard、Netflix 一週年數據。</figcaption></figure>
+<div class="pair reveal">
+<figure class="fig" style="margin:0"><div data-slot="ch2-mv|〈Golden〉官方 MV 截圖|16/9|core"></div><figcaption data-cap="ch2-mv"></figcaption></figure>
+<figure class="fig" style="margin:0"><div data-slot="ch2-billboard|Billboard Hot 100 榜單截圖|16/9|core"></div><figcaption data-cap="ch2-billboard"></figcaption></figure>
 </div>
-<h3 class="sub">影音</h3>
-<p class="small" style="margin-top:-6px">網頁無法內嵌外部影片，點卡片會在新分頁開啟官方頁面。</p>
-<div class="two" style="margin-bottom:14px"><div data-slot="ch2-mv|〈Golden〉官方 MV 截圖|16/9"></div><div data-slot="ch2-billboard|Billboard Hot 100 榜單截圖|16/9"></div></div>
-<div class="media" id="media"></div>
-<div class="theory"><h3>課堂理論</h3><ul>
+<h3 class="reveal">延伸觀看</h3>
+<p class="reveal note">連結會在新分頁開啟官方頁面。</p>
+<ul class="watch reveal" id="media"></ul>
+<div class="ed reveal"><h4>小組觀點</h4><p class="note" style="margin:0">待小組撰寫，參考問題：</p><ol><li>有多少人是先聽到〈Golden〉才去看電影？可以用 Google Trends 或小訪談驗證。</li><li>虛構偶像進入真實排行榜，和真人偶像的宣傳方式有什麼不同？</li></ol></div>
+</div>
+<aside><div class="sticky"><h4>課堂理論</h4><ul>
 <li><b>品牌化與跨媒介（W5）</b>：歌曲、MV、歡唱場次與頒獎演出，讓同一個 IP 不斷接觸新受眾。</li>
 <li><b>媒體混合 Media Mix（W9）</b>：借用日本動漫產業的概念，作品透過音樂、遊戲、商品互相帶動。</li>
-</ul></div>
-<div class="view"><h3>小組觀點</h3><ol><li>有多少人是先聽到〈Golden〉才去看電影？可以用 Google Trends 或小訪談驗證。</li><li>虛構偶像進入真實排行榜，和真人偶像的宣傳方式有什麼不同？</li></ol></div>
-</div></section>
+</ul></div></aside>
+</section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<header data-page="ch3" class="chead"><div class="wide">
+<span class="label">第三章｜商品化與粉絲參與</span>
+<h2>從螢幕走進日常：變裝、玩具與翻唱</h2>
+<p class="dek">角色被做成萬聖節服裝、玩具，也出現在大量翻唱影片中。K-pop 原本以青少年為主要受眾，這部動畫讓兒童與家庭也成為消費者；韓國的博物館與觀光業同時受惠。</p>
+</div></header>
 
 <style>
-.rank{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.rank button{border:1px solid var(--line);background:var(--paper);border-radius:0;padding:10px 14px;min-width:7.5em;min-height:56px;text-align:left;line-height:1.4}
-.rank button b{display:block;font-size:13px;color:var(--gold)}
-.rank button[aria-pressed=true]{border-style:solid;background:var(--gold);color:var(--bg)}
-.rank button[aria-pressed=true] b{color:var(--bg)}
-.toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:0;overflow:hidden;margin:6px 0 14px}
-.toggle button{border:0;background:var(--paper);padding:8px 18px;min-height:44px}
-.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.big{font-family:"Noto Serif TC",serif;font-size:clamp(38px,5vw,56px);color:var(--gold);line-height:1.1}
-.fans .card a{font-size:14px}
+.rank{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);counter-reset:r}
+.rank li{border-bottom:1px solid var(--rule)}
+.rank button{width:100%;display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:12px 0;text-align:left;min-height:48px}
+.rank .no{font:900 24px "Noto Serif TC",serif;color:var(--acc)}
+.rank .nm{font:700 19px "Noto Serif TC",serif;color:var(--ink);transition:opacity .4s}
+.rank button[aria-pressed=false] .nm{color:var(--mute);letter-spacing:.3em}
+.rank .h{font-size:13px;color:var(--mute)}
+.txtbtn{font-size:14px;color:var(--acc);border-bottom:1px solid currentColor;margin-top:12px;min-height:36px}
+.mus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:2px solid var(--ink);padding-top:16px}
+@media(max-width:640px){.mus{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{padding:8px 18px;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font:900 clamp(40px,5vw,60px)/1.1 "Noto Serif TC",serif;color:var(--ink);margin:18px 0 4px;transition:opacity .3s}
+.cmp .brow{grid-template-columns:5em minmax(0,1fr) 7em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:16px}
+.three .k{font-size:12.5px;letter-spacing:.12em;color:var(--mute);font-weight:700}
+.three h4{font:700 18px/1.5 "Noto Serif TC",serif;color:var(--ink);margin:6px 0}
+.three p{font-size:15px;margin:0}
+.three>div+div{border-left:1px solid var(--rule);padding-left:24px}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.three>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}}
+.cases{border-top:2px solid var(--ink)}
+.case{display:grid;grid-template-columns:7em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.case.has{grid-template-columns:7em minmax(0,1fr) 180px}
+.case .k{font-size:12.5px;letter-spacing:.12em;color:var(--mute);font-weight:700;padding-top:4px}
+.case h4{font:700 18px/1.5 "Noto Serif TC",serif;color:var(--ink);margin:0 0 4px}
+.case p{margin:0 0 4px;font-size:15.5px}
+.case .src{font-size:13.5px}
+@media(max-width:640px){.case,.case.has{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
-<section class="band" id="ch3" data-page="ch3" style="--c:var(--gold)"><div class="wrap">
-<p class="eyebrow">Chapter III · Fans &amp; Merchandise</p><div class="ch-head"><span class="num">第三站</span><h2>商品化與粉絲參與</h2></div>
-<p class="intro">角色被做成萬聖節服裝、玩具，也出現在大量翻唱影片中。K-pop 原本以青少年為主要受眾，這部動畫讓兒童與家庭也成為消費者；韓國的博物館與觀光業同時受惠。</p>
-<div class="two" style="margin-top:28px">
-<div class="chart"><h3>2025 美國萬聖節熱門變裝前五名</h3><div class="rank" id="rank"></div><p class="small" style="margin:0">Google Frightgeist 搜尋資料，範圍為美國；兒童變裝榜第一名也是 Rumi。</p></div>
-<div class="chart"><h3>首爾國立中央博物館周邊：平均客單價</h3><div class="toggle" id="tog"><button aria-pressed="true" data-k="0">上映前</button><button aria-pressed="false" data-k="1">上映後</button></div><div class="big" id="bigv">29,800 韓元</div><p class="small" id="bign" style="margin:6px 0 0">片中老虎與喜鵲讓博物館的「喜鵲老虎」徽章爆紅。來源：農協銀行交易分析。</p></div>
+<section data-page="ch3" class="grid body">
+<div>
+<h3 class="reveal" style="margin-top:8px">萬聖節：前五名都是同一部電影</h3>
+<p class="reveal">依 Google 的萬聖節搜尋趨勢榜 Frightgeist，2025 年美國熱門變裝前五名全是本片角色。點選逐一揭曉。</p>
+<div class="reveal"><ol class="rank" id="rank"></ol><button class="txtbtn" id="rall">全部揭曉</button><p class="note">Google Frightgeist 搜尋資料，範圍為美國；兒童變裝榜第一名也是 Rumi（<a href="https://www.fox9.com/news/here-hottest-halloween-costumes-2025-according-google" target="_blank" rel="noopener">Fox 9</a>）。</p></div>
+<figure class="fig reveal"><div data-slot="ch3-costume|萬聖節或角色扮演變裝照片|3/2|core"></div><figcaption data-cap="ch3-costume"></figcaption></figure>
+
+<h3 class="reveal">一個 IP，兩家玩具大廠</h3>
+<p class="reveal">Netflix 在 2025 年 10 月 21 日宣布，Mattel 與 Hasbro 同時成為全球共同主授權商（<a href="https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro" target="_blank" rel="noopener">Netflix 公告</a>）。</p>
+<div class="three reveal" id="merch"></div>
+<figure class="fig reveal"><div data-slot="ch3-merch|官方授權玩具或周邊商品照片|21/9|core"></div><figcaption data-cap="ch3-merch"></figcaption></figure>
+
+<h3 class="reveal">熱潮回流首爾</h3>
+<p class="reveal">片中老虎與喜鵲讓首爾國立中央博物館的「喜鵲老虎」徽章爆紅。</p>
+<div class="mus reveal">
+<div><span class="label" style="color:var(--mute)">周邊商店平均客單價</span><br><div class="seg" id="tog" style="margin-top:12px"><button aria-pressed="true" data-k="0">上映前</button><button aria-pressed="false" data-k="1">上映後</button></div><div class="big" id="bigv">29,800 韓元</div><p class="note" id="bign">上映前的平均客單價。來源：農協銀行交易分析。</p>
+<div class="cmp" id="rows"></div></div>
+<figure class="fig" style="margin:0"><div data-slot="ch3-museum|國立中央博物館周邊商店或喜鵲老虎徽章|4/3|core"></div><figcaption data-cap="ch3-museum"></figcaption></figure>
 </div>
-<div class="two" style="margin-top:14px"><div data-slot="ch3-costume|萬聖節或角色扮演變裝照片|4/3"></div><div data-slot="ch3-museum|國立中央博物館周邊商店或喜鵲老虎徽章|4/3"></div></div>
-<h3 class="sub">授權商品</h3>
-<div data-slot="ch3-merch|官方授權玩具或周邊商品照片|21/9" style="margin-bottom:14px"></div>
-<div class="cards" id="merch"></div>
-<h3 class="sub">粉絲創作案例</h3>
-<div class="cards fans" id="fans"></div>
-<div class="theory"><h3>課堂理論</h3><ul>
+<p class="note" style="margin-top:12px">資料來源：農協銀行交易分析（<a href="https://cm.asiae.co.kr/en/article/2025102114332731553" target="_blank" rel="noopener">Asia Economy</a>）；<a href="https://www.asiae.co.kr/en/article/2025092417421890281" target="_blank" rel="noopener">Asia Economy</a>；<a href="https://www.koreatimes.co.kr/lifestyle/arts-theater/20260113/after-65-mil-visitors-whats-next-for-national-museum-of-korea?amp=1" target="_blank" rel="noopener">Korea Times</a>。</p>
+
+<h3 class="reveal">粉絲創作：翻唱、翻跳與挑戰</h3>
+<div class="cases reveal" id="fans"></div>
+
+<div class="ed reveal"><h4>小組觀點</h4><p class="note" style="margin:0">待小組撰寫，參考問題：</p><ol><li>兒童模仿角色，是在接觸韓國文化，還是只在消費一個美國品牌？</li><li>粉絲的剪輯與翻唱替平台省下行銷費，這些「免費勞動」的價值歸誰？</li></ol></div>
+</div>
+<aside><div class="sticky"><h4>課堂理論</h4><ul>
 <li><b>品牌化與文化商品化（W5）</b>：參照戴芃儀（2023）的《冰雪奇緣》研究，動畫、女性角色、歌曲與周邊共同形成品牌。</li>
 <li><b>角色化（W9）</b>：角色脫離故事，獨立存在於玩具、服裝與聯名商品。</li>
 <li><b>接收研究（W2）</b>：兒童與粉絲透過模仿、翻唱、變裝主動重新詮釋作品，而不只是被動消費。</li>
-</ul></div>
-<div class="view"><h3>小組觀點</h3><ol><li>兒童模仿角色，是在接觸韓國文化，還是只在消費一個美國品牌？</li><li>粉絲的剪輯與翻唱替平台省下行銷費，這些「免費勞動」的價值歸誰？</li></ol></div>
-</div></section>
+</ul></div></aside>
+</section>
 
+<!-- ============ SOURCES ============ -->
 <style>
-#quiz{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#quiz h2{color:var(--ink)}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:8px 20px;list-style:none;padding:0;font-size:14.5px;line-height:1.6}
-.slots code{color:var(--gold);font-size:13px}
-.qbox{max-width:720px;margin:20px auto 0;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:0;padding:clamp(18px,3vw,30px)}
-.qbox .qn{font-size:14px;color:var(--mute);font-weight:700}
-.qbox h3{font-size:21px;margin:4px 0 14px}
-.opts{display:grid;gap:10px}
-.opts button{border:1.5px solid var(--line);background:var(--paper);border-radius:0;padding:12px 16px;text-align:left;min-height:48px}
-.opts button.ok{border-color:#2e8b57;background:color-mix(in srgb,#2e8b57 18%,var(--paper))}
-.opts button.no{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 14%,var(--paper))}
-.fb{min-height:3.4em;margin:12px 0 0;font-size:15.5px}
-.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.qnav button{border:0;background:var(--gold);color:#1b1410;border-radius:0;padding:10px 22px;font-weight:700;min-height:44px}
-.qnav button:disabled{opacity:.4;cursor:default}
+.srcp{padding-bottom:24px}
+.srcp ol{columns:2 22em;column-gap:40px;padding-left:1.4em;font-size:14.5px;line-height:1.8;border-top:2px solid var(--ink);padding-top:16px}
+.srcp li{break-inside:avoid;margin-bottom:6px}
+.slots{list-style:none;padding:16px 0 0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:8px 28px;font-size:14px;line-height:1.6;border-top:2px solid var(--ink)}
+.slots code{font-size:12.5px;color:var(--acc)}
 </style>
-
-
-<style>
-#src ol{columns:2 22em;column-gap:32px;padding-left:1.3em;font-size:15px}
-#src li{break-inside:avoid;margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--mute)}
-.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:color-mix(in srgb,#000 45%,transparent);padding:16px}
-.modal.open{display:grid}
-.mbox{background:var(--bg);border-radius:0;max-width:520px;width:100%;padding:26px;position:relative;border-top:6px solid var(--c)}
-.mbox h2{font-size:28px}
-.mbox ul{padding-left:1.2em;margin:12px 0 18px}
-.mclose{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;width:44px;height:44px}
-.go{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:0;padding:10px 22px;font-weight:700}
-</style>
-<section class="band" id="imgs" data-page="src"><div class="wrap">
-<p class="eyebrow">Image List</p><h2>圖片清單</h2>
-<p class="small">網頁目前預留以下圖片位置。請把圖片依檔名命名（JPG），並記下每張圖的來源，之後一起放進網頁。</p>
+<header data-page="src" class="chead"><div class="wide"><span class="label">References</span><h2>資料來源與圖片清單</h2></div></header>
+<section data-page="src" class="srcp"><div class="wide">
+<h3 style="font-size:20px;margin:24px 0 10px">資料來源</h3><ol id="srcs"></ol>
+<h3 style="font-size:20px;margin:48px 0 6px">圖片清單</h3>
+<p class="note">網頁預留以下圖片位置，目前暫用官方宣傳圖。請把圖片依檔名命名（JPG）放進 img 資料夾，並記下每張圖的來源。</p>
 <ul class="slots" id="slotlist"></ul>
 </div></section>
-<section class="band" id="src" data-page="src"><div class="wrap">
-<p class="eyebrow">References</p><h2>資料來源</h2>
-<ol id="srcs"></ol>
-</div></section>
-<footer>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日・圖片來源：Netflix／Sony Pictures Animation 官方宣傳圖，僅供課堂報告使用</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"><button class="mclose" id="mclose" aria-label="關閉">×</button><div id="mcont"></div></div></div>
 
 <style>
-/* minimal override: black, one accent, rules instead of boxes */
-:root,:root[data-theme=light],:root[data-theme=dark]{--paper:#000;--soft:#000;--mag:#ffc83d;--teal:#ffc83d;--gold:#ffc83d;--line:#262626;--mute:#8a8a8a}
-h1,h2,.sub,.big,.stats b,.stop strong,.nav b{font-family:"Noto Sans TC",system-ui,sans-serif!important;font-weight:700;letter-spacing:-.01em}
-.hero h1{font-size:clamp(34px,5vw,56px)}
-.stats{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0}
-.stats div{background:none;padding:20px 0}
-.stats b{color:var(--ink);font-weight:500}
-.card,.chart,.detail,.qbox,.media a,.flowbox>div,.tl button,.tabs button,.opts button,.rank button,.toggle,.toggle button,.tile{background:none!important;border:0!important;border-radius:0}
-.card,.media a{border-top:1px solid var(--line)!important;padding:16px 0}
-.chart,.qbox{padding:0}
-.detail{border-left:1px solid var(--gold)!important;padding:4px 0 4px 18px}
-.tl button{border-bottom:1px solid var(--line)!important;padding:12px 0}
-.tl button[aria-expanded=true] time,.tl time{color:var(--gold)}
-.tabs button{padding:6px 0;margin-right:16px;color:var(--mute);min-height:40px}
-.tabs button[aria-selected=true]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)}
-.flowbox>div{border-top:1px solid var(--line)!important;padding:12px 0}
-.tile{color:var(--mute)}
-.tile svg{opacity:.85}
-.tile[aria-pressed=true]{color:var(--gold)!important;box-shadow:inset 0 -2px 0 var(--gold)}
-.flip[aria-pressed=true]{box-shadow:none}
-.flip[aria-pressed=true] .role{color:var(--gold)}
-.role,.media .ty,.unit,.num{color:var(--mute)!important}
-.num{border:0;padding:0;font-size:14px}
-.theory{background:none!important;border-top:1px solid var(--line);padding:20px 0 0;margin:40px 0 0}
-.theory h3,.view h3{color:var(--mute);font-size:14px;font-weight:500}
-.view{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
-#ch2{background:none}
-.ph{background:#0a0a0a;border:1px solid var(--line)}
-.ph .in b{color:var(--mute)}
-.stop{background:#000;border:1px solid var(--line)!important}
-.stop:hover{border-color:var(--gold)!important}
-.stop small{color:var(--mute)}
-.rank button{border-bottom:1px solid var(--line)!important;min-width:6em;padding:8px 0;margin-right:12px}
-.rank button b{color:var(--mute)!important}
-.rank button[aria-pressed=true]{color:var(--gold)!important}
-.toggle button{padding:6px 0;margin-right:16px;color:var(--mute)}
-.toggle button[aria-pressed=true]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)}
-.brow .bar{background:#141414}
-.brow .bar i{background:#555}
-.brow.hi .bar i{background:var(--gold)}
-.opts button{border-bottom:1px solid var(--line)!important;padding:12px 0}
-.opts button.ok{color:var(--gold)}
-.opts button.no{color:var(--mute);text-decoration:line-through}
-.qnav button{background:none;color:var(--gold);border:1px solid var(--gold);border-radius:0}
-.go{background:none;color:var(--gold);border:1px solid var(--gold)}
-.mbox{background:#000;border:1px solid var(--line);border-top:2px solid var(--gold)}
-.tag{background:none;padding:0;color:var(--mute)}
-.band{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
+.pager{max-width:1080px;margin:72px auto 0;padding:24px 20px 56px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
+.pager a{border:0;color:var(--ink2);display:block;max-width:48%}
+.pager a small{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--mute)}
+.pager a b{font:700 18px/1.5 "Noto Serif TC",serif;color:var(--ink)}
+.pager a:hover b{color:var(--acc)}
+.pager .nx{text-align:right;margin-left:auto}
+footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
-<style>
-/* refined type scale: small body, generous leading, italic serif eyebrows */
-body{font-size:15px;line-height:1.85;letter-spacing:.03em;color:#d2d2d2}
-h1,h2,h3,.stats b,.big,b,strong{color:#f5f5f5}
-.hero h1{font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.35}
-.hero h1 span{font-size:15px;font-weight:400;color:var(--mute);margin-top:12px;letter-spacing:.08em}
-.hero p,.intro{font-size:15px;line-height:1.95;color:#bdbdbd;max-width:36em}
-.hint,.small{font-size:13px;line-height:1.8}
-.ch-head{display:block}
-.ch-head h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:.04em}
-.ch-head .num{display:none}
-.eyebrow{display:flex;align-items:center;gap:12px;font:italic 500 12.5px/1.4 "Playfair Display",Georgia,serif;letter-spacing:.14em;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
-.eyebrow::after{content:"";width:48px;height:1px;background:color-mix(in srgb,var(--gold) 60%,transparent)}
-h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:.04em}
-.sub{font-size:17px;font-weight:600;letter-spacing:.05em;margin:56px 0 16px}
-h3{font-size:16px;font-weight:600;letter-spacing:.04em}
-.stats b{font-size:clamp(24px,2.6vw,30px);font-weight:300;letter-spacing:.02em}
-.stats span{font-size:13px}
-.big{font-size:clamp(30px,3.6vw,40px);font-weight:300}
-.card p,.media .small,.detail p{font-size:14.5px;color:#bdbdbd}
-.theory ul,.view ol,.tl,.flowbox,.brow,#src ol{font-size:14px}
-.nav .links a{font-size:13.5px;letter-spacing:.06em;font-weight:400}
-.nav b{font-size:15px;font-weight:500;letter-spacing:.06em}
-.stop strong{font-size:15px;font-weight:500;letter-spacing:.06em}
-.stop small{font:italic 500 11.5px "Playfair Display",Georgia,serif;letter-spacing:.12em}
-.qbox h3{font-size:18px}
-.opts button,.tabs button,.toggle button,.rank button{font-size:14.5px}
-footer{font-size:12.5px;letter-spacing:.08em}
-</style>
-<style>
-/* pill buttons: hairline outline, filled gold when selected */
-.pill,.tabs button,.toggle button,.rank button,.qnav button,.go,#rall,.opts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 24px!important;margin:0!important;border:1px solid #3a3a3a!important;border-radius:999px!important;background:transparent!important;color:#d2d2d2!important;font-size:14.5px;letter-spacing:.05em;line-height:1.4;box-shadow:none!important;transition:color .26s,background-color .26s,border-color .26s,box-shadow .26s;text-decoration:none}
-.tabs button:hover,.toggle button:hover,.rank button:hover,.qnav button:hover:not(:disabled),.go:hover,.opts button:hover{border-color:var(--gold)!important;color:var(--gold)!important}
-.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true],.qnav button,.go{background:var(--gold)!important;border-color:var(--gold)!important;color:#0b0b0b!important;box-shadow:0 3px 12px rgba(255,200,61,.18)!important}
-.qnav button:hover:not(:disabled),.go:hover{background:transparent!important}
-.qnav button:disabled{opacity:.35}
-.tabs,.rank{display:flex;flex-wrap:wrap;gap:10px}
-.toggle{display:inline-flex;gap:10px;border:0!important}
-.rank button{flex-direction:column;align-items:flex-start;min-width:7.5em;border-radius:22px!important;padding:10px 20px!important}
-.rank button b{font-size:12px;font-weight:400;color:inherit!important;opacity:.7}
-.rank button[aria-pressed=true] b{color:#0b0b0b!important}
-.opts{gap:10px}
-.opts button{justify-content:flex-start;text-align:left;border-radius:24px!important;padding:12px 22px!important}
-.opts button.ok{border-color:var(--gold)!important;color:var(--gold)!important;background:rgba(255,200,61,.08)!important}
-.opts button.no{text-decoration:line-through;opacity:.6}
-.nav .links a{border-radius:999px;padding:6px 14px;transition:color .26s,background-color .26s}
-.nav .links a.on{box-shadow:none;background:var(--gold);color:#0b0b0b}
-.media a{position:relative;padding-right:0}
-.media a::after{content:"前往 →";display:inline-flex;margin-top:12px;padding:6px 16px;border:1px solid #3a3a3a;border-radius:999px;font-size:13px;color:#d2d2d2;transition:border-color .26s,color .26s}
-.media a:hover::after{border-color:var(--gold);color:var(--gold)}
-.mclose{border-radius:50%!important;border:1px solid #3a3a3a!important;width:40px;height:40px;font-size:20px;line-height:1}
-.stop{transition:border-color .26s,transform .26s}
-</style>
-<style>
-/* paged views */
-[hidden]{display:none!important}
-html{scroll-behavior:auto}
-.prog{transition:width .26s}
-.pager{padding-top:8px!important;padding-bottom:56px!important}
-.pg{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:28px}
-.pgn{font:italic 500 13px "Playfair Display",Georgia,serif;letter-spacing:.14em;color:var(--mute)}
-.pg .pill{display:inline-flex;align-items:center;min-height:44px;padding:11px 24px;border:1px solid #3a3a3a;border-radius:999px;color:#d2d2d2;text-decoration:none;font-size:14.5px;letter-spacing:.05em;transition:color .26s,background-color .26s,border-color .26s}
-.pg .pill:hover{border-color:var(--gold);color:var(--gold)}
-.pg .pnext{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
-.pg .pnext:hover{background:transparent}
-#home{min-height:auto}
-@media(max-width:520px){.pgn{display:none}.pg .pill{padding:10px 18px;font-size:13.5px}}
-</style>
-<style>
-/* glass: dim colour glows behind frosted panels */
-body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 82% 12%,rgba(255,61,154,.22),transparent 60%),radial-gradient(36vw 36vw at 8% 38%,rgba(61,224,255,.14),transparent 60%),radial-gradient(42vw 42vw at 60% 92%,rgba(255,200,61,.16),transparent 60%);filter:blur(40px)}
-body{background:#000}
-.card,.chart,.qbox,.media a,.flowbox>div,.detail,.stats,.tile,.theory,.view{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)!important}
-.card,.media a{padding:20px 22px!important}
-.chart,.qbox{padding:22px 24px!important}
-.detail{padding:18px 22px!important;border-left:1px solid rgba(255,200,61,.45)!important}
-.flowbox>div{padding:14px 18px!important}
-.theory,.view{padding:20px 24px!important}
-.stats{overflow:hidden}
-.stats div{padding:20px 22px!important}
-.tile{border-radius:16px!important}
-.tile[aria-pressed=true]{background:rgba(255,200,61,.12)!important;border-color:rgba(255,200,61,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
-.flip[aria-pressed=true]{border-color:rgba(255,200,61,.45)!important}
-.ph{border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
-.nav{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
-.stop{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.4)}
-.tabs button,.toggle button,.rank button,.opts button,#rall,.pg .pill:not(.pnext),.media a::after{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true]{background:var(--gold)!important;border-color:var(--gold)!important}
-.modal{background:rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.mbox{background:rgba(20,20,20,.6)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
-.brow .bar{background:rgba(255,255,255,.06)!important;border-radius:999px}
-.brow .bar i{border-radius:999px}
-#quiz{border:0}
-</style>
-<style>
-/* full-bleed key visual */
-.kv{position:relative;margin:0}
-.kv .ph{aspect-ratio:auto!important;height:min(78vh,720px);min-height:380px;border:0!important;border-radius:0!important;background:#050505!important;box-shadow:none!important}
-.kv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 100%);pointer-events:none}
-.kvt{position:absolute;left:0;right:0;bottom:0;z-index:1;max-width:1120px;margin:0 auto;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
-.kvt h1{font-size:clamp(32px,4.6vw,56px);font-weight:600;line-height:1.25;color:#fff}
-.kvt h1 span{display:block;font-size:15px;font-weight:400;color:#cfcfcf;margin-top:12px;letter-spacing:.1em}
-#home{padding-top:clamp(36px,5vw,64px)}
-</style>
-<style>
-/* glass buttons */
-.tabs button,.toggle button,.rank button,.opts button,#rall,.qnav button,.go,.pg .pill,.media a::after,.mclose,.nav .links a.on{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.02) 100%)!important;border:1px solid rgba(255,255,255,.18)!important;color:#ececec!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 6px 18px rgba(0,0,0,.35)!important;transition:background .26s,border-color .26s,color .26s,box-shadow .26s,transform .26s}
-.tabs button:hover,.toggle button:hover,.rank button:hover,.opts button:hover,#rall:hover,.pg .pill:hover,.go:hover,.media a:hover::after{border-color:rgba(255,255,255,.34)!important;color:#fff!important;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.45)!important}
-.tabs button[aria-selected=true],.toggle button[aria-pressed=true],.rank button[aria-pressed=true],.pg .pnext,.go,.nav .links a.on{background:linear-gradient(180deg,rgba(255,200,61,.38) 0%,rgba(255,200,61,.14) 55%,rgba(255,200,61,.08) 100%)!important;border-color:rgba(255,200,61,.55)!important;color:#ffe3a1!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.45),0 0 24px rgba(255,200,61,.18),0 6px 18px rgba(0,0,0,.35)!important}
-.rank button[aria-pressed=true] b{color:#ffe3a1!important}
-.opts button.ok{border-color:rgba(255,200,61,.55)!important;color:#ffe3a1!important}
-.stop{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 30px rgba(0,0,0,.45)!important}
-.stop:hover{border-color:rgba(255,200,61,.55)!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.45),0 0 28px rgba(255,200,61,.2)!important}
-@media (prefers-reduced-motion:reduce){.tabs button:hover,.toggle button:hover,.rank button:hover,.pg .pill:hover{transform:none}}
-</style>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片來源：Netflix／Sony Pictures Animation 官方宣傳圖，僅供課堂報告使用</span></footer>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><i>▣</i><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;el.querySelector('img').onerror=function(){if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/default.jpg';};});
+const PROMO='暫用圖片：Netflix／Sony Pictures Animation 官方宣傳圖。預定放置：';
+const setCap=(n,t)=>document.querySelectorAll(`[data-cap="${n}"]`).forEach(c=>c.textContent=t);
+const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r,kind]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;const img=el.querySelector('img');setCap(n,d);
+img.onerror=function(){if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/default.jpg';setCap(n,PROMO+d);};});
+
 const stats=[["3.25 億+","上線前 91 天觀看次數"],["52 週","連續留在全球電影 Top 10"],["8 週","〈Golden〉Hot 100 冠軍"],["150 億+","原聲帶全球串流次數"],["2 座","奧斯卡獎"]];
 $('stats').innerHTML=stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
-const chapters=[{n:"第一站",t:"文化製作",c:"var(--teal)",id:"ch1",d:"誰在說韓國的故事？認識跨國幕後團隊與片中的韓國文化元素。",s:["幕後團隊互動圖卡","六種韓國文化元素","五種全球流動切換","課堂理論：文化帝國主義、逆向流動、文化混雜"]},{n:"第二站",t:"跨媒介傳播",c:"var(--mag)",id:"ch2",d:"虛構女團如何走進真實的音樂市場與頒獎典禮。",s:["Hot 100 冠軍週數比較","可展開的里程碑時間軸","官方影音連結","課堂理論：品牌化、Media Mix"]},{n:"第三站",t:"商品化與粉絲參與",c:"var(--gold)",id:"ch3",d:"角色變成變裝、玩具與翻唱，也把觀光客帶回韓國。",s:["萬聖節變裝排行揭曉","博物館周邊前後比較","授權商品與粉絲創作案例","課堂理論：商品化、角色化、接收研究"]}];
-const modal=$('modal');let last=null;
-const openM=i=>{const c=chapters[i];last=document.activeElement;$('mbox').style.setProperty('--c',c.c);$('mcont').innerHTML=`<p class="small" style="margin:0;color:${c.c};font-weight:700">${c.n}</p><h2 id="mt">${c.t}</h2><p>${c.d}</p><ul>${c.s.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="#${c.id}" id="mgo">前往</a>`;modal.classList.add('open');$('mclose').focus();$('mgo').onclick=()=>closeM();};
-const closeM=()=>{modal.classList.remove('open');last&&last.focus();};
-document.querySelectorAll('.stop').forEach(b=>b.onclick=()=>openM(+b.dataset.ch));
-$('mclose').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+const chapters=[{t:"韓國的符號、美日的資本，與離散的創作者",id:"ch1",k:"文化製作",d:"誰在說韓國的故事？認識跨國幕後團隊與片中的韓國文化元素。",s:["幕後團隊","六種韓國文化元素","產業關係圖與五種全球流動","課堂理論：文化帝國主義、逆向流動、文化混雜"]},{t:"虛構女團，如何登上真實的排行榜",id:"ch2",k:"跨媒介傳播",d:"虛構女團如何走進真實的音樂市場與頒獎典禮。",s:["從上線到奧斯卡的時間軸","Hot 100 冠軍週數比較","官方影音連結","課堂理論：品牌化、Media Mix"]},{t:"從螢幕走進日常：變裝、玩具與翻唱",id:"ch3",k:"商品化與粉絲參與",d:"角色變成變裝、玩具與翻唱，也把觀光客帶回韓國。",s:["萬聖節變裝排行","授權商品","博物館周邊前後比較","粉絲創作案例","課堂理論：商品化、角色化、接收研究"]}];
+$('toc').innerHTML=chapters.map((c,i)=>`<li><span class="n">0${i+1}</span><div><span class="label" style="color:var(--mute)">${c.k}</span><h3><a href="#${c.id}">${c.t}</a></h3><p>${c.d}</p></div><button class="more" aria-expanded="false" aria-controls="tocs${i}">本章內容</button><ul id="tocs${i}" hidden>${c.s.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
+$('toc').querySelectorAll('.more').forEach(b=>b.onclick=()=>{const u=$(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);u.hidden=o;b.textContent=o?'本章內容':'收合';});
 
-const team=[["導演、編劇","Maggie Kang","韓裔加拿大人，五歲從韓國移民。以韓國巫俗為靈感，想「真實呈現韓國文化」，並刻意不對外國觀眾多做解釋。","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/","CTV"],["共同導演","Chris Appelhans","美國導演，與 Kang 共同執導並一起站上奧斯卡頒獎台。","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091","Good Morning America"],["製作公司","Sony Pictures Animation","日本 Sony 旗下的美國動畫公司。2021 年疫情期間把片約交給 Netflix，每部酬金上限約 2,000 萬美元。","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/","Fortune"],["發行與 IP","Netflix","全球發行並持有 IP，主導續集、周邊與玩具授權。","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro","Netflix"],["音樂","EJAE 與韓國製作人","〈Golden〉由 EJAE、Mark Sonnenblick 與 THEBLACKLABEL 的韓國製作人等共同創作；EJAE 曾是 K-pop 練習生。","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html","AP"]];
-const tid=["kang","appelhans","sony","netflix","music"];
-$('team').innerHTML=team.map((t,i)=>`<button class="card flip" aria-pressed="false" style="--c:var(--teal)"><div class="front"><div data-slot="ch1-team-${tid[i]}|${t[1]} 照片或標誌|4/3" style="margin-bottom:10px"></div><span class="role">${t[0]}</span><h3>${t[1]}</h3><span class="more">點擊翻面</span></div><div class="back"><span class="role">${t[1]}</span><p style="margin:4px 0 6px">${t[2]}</p><span class="more">來源：${t[4]}</span></div></button>`).join('');
-$('team').querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'));
+const team=[["導演、編劇","Maggie Kang","韓裔加拿大人，五歲從韓國移民。以韓國巫俗為靈感，想「真實呈現韓國文化」，並刻意不對外國觀眾多做解釋。","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/","CTV","kang"],["共同導演","Chris Appelhans","美國導演，與 Kang 共同執導並一起站上奧斯卡頒獎台。","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091","Good Morning America","appelhans"],["製作公司","Sony Pictures Animation","日本 Sony 旗下的美國動畫公司。2021 年疫情期間把片約交給 Netflix，每部酬金上限約 2,000 萬美元。","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/","Fortune","sony"],["發行與 IP","Netflix","全球發行並持有 IP，主導續集、周邊與玩具授權。","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro","Netflix","netflix"],["音樂","EJAE 與韓國製作人","〈Golden〉由 EJAE、Mark Sonnenblick 與 THEBLACKLABEL 的韓國製作人等共同創作；EJAE 曾是 K-pop 練習生。","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html","AP","music"]];
+$('team').innerHTML=team.map((t,i)=>`<div class="credit"><button aria-expanded="false" aria-controls="cr${i}"><span class="r">${t[0]}</span><span class="nm">${t[1]}</span><span class="pm" aria-hidden="true">+</span></button><div class="more" id="cr${i}" hidden><div data-opt><div data-slot="ch1-team-${t[5]}|${t[1]} 照片或標誌|1/1|opt"></div></div><div><p style="margin:0 0 6px">${t[2]}</p><a href="${t[3]}" target="_blank" rel="noopener">來源：${t[4]}</a></div></div></div>`).join('');
+$('team').querySelectorAll('.credit>button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);$(b.getAttribute('aria-controls')).hidden=o;});
 
-const ic={drum:'<svg viewBox="0 0 64 64"><ellipse cx="14" cy="32" rx="8" ry="16" fill="var(--mag)"/><ellipse cx="50" cy="32" rx="8" ry="16" fill="var(--mag)"/><path d="M14 16 Q32 26 50 16 V48 Q32 38 14 48Z" fill="var(--gold)"/><path d="M14 16 L50 48 M14 48 L50 16" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/></svg>',bird:'<svg viewBox="0 0 64 64"><path d="M6 50 Q30 40 58 46" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="9" fill="var(--ink)"/><circle cx="44" cy="25" r="7" fill="var(--ink)"/><path d="M50 24 L58 26 L50 28Z" fill="var(--gold)"/><path d="M20 32 L4 26 L18 38Z" fill="var(--teal)"/><path d="M26 30 Q32 36 40 32" stroke="#fff" stroke-width="3" fill="none"/><circle cx="46" cy="24" r="1.6" fill="#fff"/></svg>',hat:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="28" ry="7" fill="var(--ink)"/><path d="M20 42 L23 18 Q32 14 41 18 L44 42Z" fill="var(--ink)"/><ellipse cx="32" cy="42" rx="28" ry="7" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M22 44 Q20 56 26 60 M42 44 Q44 56 38 60" stroke="var(--mag)" stroke-width="2" fill="none"/></svg>',tower:'<svg viewBox="0 0 64 64"><path d="M2 60 Q20 34 32 44 Q46 32 62 60Z" fill="var(--teal)"/><rect x="30" y="10" width="4" height="34" fill="var(--ink)"/><rect x="26" y="20" width="12" height="8" rx="2" fill="var(--mag)"/><path d="M32 4 V10" stroke="var(--ink)" stroke-width="2"/></svg>',bowl:'<svg viewBox="0 0 64 64"><path d="M8 30 H56 Q54 54 32 54 Q10 54 8 30Z" fill="var(--mag)"/><path d="M12 30 Q20 22 28 30 Q36 22 44 30 Q50 24 54 30" stroke="var(--gold)" stroke-width="4" fill="none"/><path d="M40 6 L30 32 M48 8 L36 32" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>',stick:'<svg viewBox="0 0 64 64"><rect x="28" y="30" width="8" height="30" rx="3" fill="var(--ink)"/><circle cx="32" cy="20" r="16" fill="var(--gold)" opacity=".35"/><circle cx="32" cy="20" r="11" fill="var(--gold)"/><path d="M14 6 L18 10 M50 6 L46 10 M8 22 H13 M51 22 H56" stroke="var(--mag)" stroke-width="2.5" stroke-linecap="round"/></svg>'};
+const ic={drum:'<ellipse cx="9" cy="18" rx="5" ry="10"/><ellipse cx="27" cy="18" rx="5" ry="10"/><path d="M9 8 Q18 13 27 8 M9 28 Q18 23 27 28"/>',bird:'<path d="M3 29 Q18 23 33 27"/><path d="M11 20 Q10 12 18 11 Q25 10 26 16 Q26 21 20 23 Q14 24 11 20Z"/><path d="M26 14 L31 13 L26 17 M11 20 L3 23 L6 17"/>',hat:'<ellipse cx="18" cy="24" rx="15" ry="3.5"/><path d="M12 24 L13.5 12 Q18 10 22.5 12 L24 24"/>',tower:'<path d="M2 32 Q10 22 18 26 Q26 20 34 32"/><path d="M18 26 V6 M15 11 H21 V15 H15Z"/>',bowl:'<path d="M6 18 H30 Q29 30 18 30 Q7 30 6 18Z"/><path d="M24 4 L18 18 M28 5 L21 18"/>',stick:'<path d="M18 33 V18"/><circle cx="18" cy="11" r="7"/>'};
 const gal=[["drum","巫堂儀式","主角以歌舞驅魔的設定，來自韓國巫堂（mudang）在 gut 儀式中以音樂驅趕惡靈的傳統。","導演訪談（Variety）","W2 文化混雜"],["bird","鵲虎圖","片中的老虎與喜鵲取材自朝鮮民畫「鵲虎圖」，也帶動博物館的喜鵲老虎周邊熱賣。","Korea.net 導演專訪","W4 文化再現"],["hat","笠帽與陰間使者","反派男團穿改良韓服、戴傳統笠帽（gat），原型是韓國民間信仰中的陰間使者。","TVBS 報導","W4 文化再現"],["tower","首爾地景","北村、南山塔等首爾景點入鏡，觀眾因此到韓國朝聖，帶動觀光。","Korea Times 觀光報導","W2 逆向文化流動"],["bowl","韓國飲食","角色吃泡麵、紫菜包飯，導演說片中的日常飲食細節都盡量真實呈現。","CTV 導演訪談","W2 文化再現"],["stick","應援文化","簽名會、應援棒與應援旗幟等韓流粉絲文化在片中重現，被美國粉絲稱為寫給韓流粉絲的情書。","TVBS 報導","W2 接收研究"]];
-const showG=i=>{$('gal').querySelectorAll('.tile').forEach((t,j)=>t.setAttribute('aria-pressed',i===j));const g=gal[i];$('galdet').innerHTML=`<div class="two" style="gap:18px;align-items:center"><div data-slot="ch1-culture-${i+1}|${g[1]}：真實照片或片中畫面截圖|4/3"></div><div><h3>${g[1]}</h3><p style="margin:0">${g[2]}</p><span class="tag">${g[4]}</span> <span class="small">來源：${g[3]}</span></div></div>`;slots($('galdet'));};
-$('gal').innerHTML=gal.map((g,i)=>`<button class="tile" aria-pressed="false">${ic[g[0]]}<span>${g[1]}</span></button>`).join('');
-$('gal').querySelectorAll('.tile').forEach((t,i)=>t.onclick=()=>showG(i));showG(0);
+$('gal').innerHTML=gal.map(g=>`<li><button aria-pressed="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[g[0]]}</svg><span>${g[1]}</span></button></li>`).join('');
+const showG=i=>{$('gal').querySelectorAll('button').forEach((t,j)=>t.setAttribute('aria-pressed',i===j));const g=gal[i];$('eimg').innerHTML=`<div data-slot="ch1-culture-${i+1}|${g[1]}：真實照片或片中畫面截圖|4/3|core"></div>`;$('ecap').dataset.cap=`ch1-culture-${i+1}`;slots($('eimg'));$('galdet').innerHTML=`<span class="tg">${g[4]}</span><p style="margin:4px 0 6px">${g[2]}</p><span class="note">來源：${g[3]}</span>`;};
+$('gal').querySelectorAll('button').forEach((t,i)=>t.onclick=()=>showG(i));showG(0);
 
 const sc=[["族群景觀","韓國出身的創作者與歌手","在北美創作韓國故事，作品再把觀光客帶回首爾","人的流動是雙向的"],["媒體景觀","Netflix 全球發行","TikTok 剪輯、翻唱與舞蹈讓作品擴散到各國","粉絲成為主要宣傳管道"],["科技景觀","Sony 的動畫技術","串流推薦算法與「觀看次數」的計算方式決定排行","平台的計算方式定義了「成功」"],["金融景觀","日資 Sony 出資製作","美國 Netflix 持有 IP，周邊與續集利潤流向美日企業","文化是韓國的，錢不是"],["意識形態景觀","「接納不完美自己」的普世訊息","韓國政府把作品納入「文化強國」論述","同一部片被不同立場收編"]];
-const showS=i=>{$('sctabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));const s=sc[i];$('scbox').innerHTML=`<div><small>起點</small>${s[1]}</div><div class="ar">→</div><div><small>流向</small>${s[2]}</div>`;$('scnote').textContent='重點：'+s[3];};
 $('sctabs').innerHTML=sc.map(s=>`<button role="tab" aria-selected="false">${s[0]}</button>`).join('');
+const showS=i=>{$('sctabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));const s=sc[i];$('scbox').innerHTML=`<div><small>起點</small><div class="v">${s[1]}</div></div><div class="ar">→</div><div><small>流向</small><div class="v">${s[2]}</div></div>`;$('scnote').textContent='重點：'+s[3];};
 $('sctabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showS(i));showS(3);
 
-const bars=[["BTS〈Butter〉",10,0],["HUNTR/X〈Golden〉",8,1],["BTS〈Dynamite〉",3,0],["柾國〈Seven〉",1,0]];
-$('bars').innerHTML=bars.map(b=>`<div class="brow${b[2]?' hi':''}"><span>${b[0]}</span><div class="bar"><i style="width:0" data-w="${b[1]*10}%"></i></div><b>${b[1]} 週</b></div>`).join('');
-const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w);bo.disconnect();}}),{threshold:.3});bo.observe($('bars'));
-
 const tl=[["2025.06.20","Netflix 全球上線","上線時沒有大規模院線宣傳，靠口碑與 TikTok 擴散。"],["2025.08.16","〈Golden〉登上 Hot 100 冠軍","HUNTR/X 成為首個登頂 Hot 100 的 K-pop 女團，也是動畫角色團體冠軍週數最長的紀錄。"],["2025.08 下旬","歡唱版進戲院","在北美約 1,700 家戲院上映，週末票房約 1,920 萬美元，Netflix 電影首次拿下美國週末票房冠軍。"],["2025.08.26","Netflix 史上最多觀看電影","2.36 億次觀看，超越《紅色通緝令》。"],["2025.10.21","玩具授權","Mattel 與 Hasbro 同時成為全球共同主授權商。"],["2026 年初","橫掃頒獎季","金球獎、評論家選擇獎雙料；〈Golden〉獲葛萊美最佳影視歌曲。"],["2026.03.15","奧斯卡兩座","最佳動畫長片與最佳原創歌曲；〈Golden〉成為首支獲奧斯卡的 K-pop 歌曲。"],["2026.06","上線一週年","連續 52 週留在 Netflix 全球電影 Top 10。"]];
-$('tl').innerHTML=tl.map(t=>`<li><button aria-expanded="false"><time>${t[0]}</time><span>${t[1]}</span><span class="d">${t[2]}</span></button></li>`).join('');
-$('tl').querySelectorAll('button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'));
+$('tl').innerHTML=tl.map((t,i)=>`<li data-i="${i}"><time>${t[0]}</time><h4>${t[1]}</h4><p>${t[2]}</p></li>`).join('');
+const setStep=i=>{$('tl').querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i));$('sd').textContent=tl[i][0];$('st').textContent=tl[i][1];$('sb').style.width=((i+1)/tl.length*100)+'%';};
+setStep(0);
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+$('tl').querySelectorAll('li').forEach(l=>so.observe(l));
+
+const bars=[["BTS〈Butter〉",10,0],["HUNTR/X〈Golden〉",8,1],["BTS〈Dynamite〉",3,0],["柾國〈Seven〉",1,0]];
+$('bars').innerHTML=bars.map(b=>`<div class="brow${b[2]?' hi':''}"><span>${b[0]}</span><div class="bar"><i data-w="${b[1]*10}%"></i></div><b>${b[1]} 週</b></div>`).join('');
+const grow=el=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w);o.disconnect();}}),{threshold:.3}).observe(el);
+grow($('bars'));
 
 const media=[["音樂影片","〈Golden〉官方 MV","Netflix Tudum 官方影片頁","https://www.netflix.com/tudum/videos/kpop-demon-hunters-golden-music-video"],["幕後","〈Golden〉誕生故事","詞曲作者與導演談這首歌的創作（2026.02）","https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history"],["原聲帶","完整歌單與創作者介紹","Netflix Tudum 原聲帶專頁","https://www.netflix.com/tudum/articles/kpop-demon-hunters-soundtrack"],["數據","一週年官方數據","觀看、音樂、遊戲與商品的總整理","https://about.netflix.com/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary"]];
-$('media').innerHTML=media.map(m=>`<a href="${m[3]}" target="_blank" rel="noopener"><span class="ty">${m[0]}</span><h3>${m[1]}</h3><span class="small">${m[2]}</span></a>`).join('');
+$('media').innerHTML=media.map(m=>`<li><a href="${m[3]}" target="_blank" rel="noopener"><span class="ty">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]}</small></span><span class="go">前往 →</span></a></li>`).join('');
 
 const rank=["Rumi","Zoey","Mira","Jinu","Baby Saja"];
-$('rank').innerHTML=rank.map((r,i)=>`<button aria-pressed="false" data-r="${r}"><b>第 ${i+1} 名</b><span>？</span></button>`).join('')+`<button id="rall"><b>一次揭曉</b>全部翻開</button>`;
-const rv=b=>{b.setAttribute('aria-pressed','true');b.querySelector('span').textContent=b.dataset.r;};
-$('rank').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rv(b));
-$('rall').onclick=()=>$('rank').querySelectorAll('[data-r]').forEach(rv);
+$('rank').innerHTML=rank.map((r,i)=>`<li><button aria-pressed="false" data-r="${r}"><span class="no">${i+1}</span><span class="nm">＿＿＿</span><span class="h">點選揭曉</span></button></li>`).join('');
+const rv=b=>{b.setAttribute('aria-pressed','true');b.querySelector('.nm').textContent=b.dataset.r;b.querySelector('.h').textContent='';};
+$('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>rv(b));
+$('rall').onclick=()=>$('rank').querySelectorAll('button').forEach(rv);
 
 const tv=[["29,800 韓元","上映前的平均客單價。來源：農協銀行交易分析。"],["41,200 韓元","上映後成長 38%。另據報導，2025 年 8 月周邊營收約為前一年同期 2.5 倍，全年營收創 400 億韓元紀錄。"]];
+$('rows').innerHTML=[["上映前",29800,"29,800 韓元",0],["上映後",41200,"41,200 韓元",1]].map(r=>`<div class="brow${r[3]?' hi':''}"><span>${r[0]}</span><div class="bar"><i data-w="${(r[1]/45000*100).toFixed(1)}%"></i></div><b>${r[2]}</b></div>`).join('');
+grow($('rows'));
 $('tog').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$('tog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bigv').textContent=tv[k][0];$('bign').textContent=tv[k][1];});
 
 const merch=[["Mattel","娃娃、可動人偶、配件","芭比的製造商，負責角色娃娃與可動人偶。"],["Hasbro","絨毛玩具、兒童電子產品、角色扮演","首發商品是《地產大亨》卡牌版聯名，並與 Nerf、Furby 等品牌聯名。"],["兩家共同授權","2026 年春季上市","兩大競爭對手共享同一 IP，業界少見，反映 Netflix 預期的周邊需求。"]];
-$('merch').innerHTML=merch.map(m=>`<div class="card" style="--c:var(--gold)"><span class="role">${m[0]}</span><h3>${m[1]}</h3><p style="margin:0;font-size:15.5px">${m[2]}</p></div>`).join('');
+$('merch').innerHTML=merch.map(m=>`<div><span class="k">${m[0]}</span><h4>${m[1]}</h4><p>${m[2]}</p></div>`).join('');
 
 const fans=[["翻唱","朴多慧〈Golden〉","韓國 YouTuber 的現場翻唱版本，觀看數突破 1,000 萬。","https://kbizoom.com/?p=865788","Kbizoom"],["偶像舞蹈","車銀優〈Soda Pop〉","韓國偶像在見面會跳片中男團的歌，帶動更多偶像翻跳。","https://www.koreatimes.co.kr/amp/entertainment/k-pop/20250720/why-are-k-pop-stars-obsessed-with-netflix-animation-kpop-demon-hunters","Korea Times"],["跨國擴散","SB19〈Soda Pop〉","菲律賓男團在 TikTok 上傳舞蹈影片，熱潮擴散到其他亞洲流行樂壇。","https://www.gmanetwork.com/news/lifestyle/content/950999/sb19-soda-pop-saja-boys-kpop-demon-hunters/story","GMA"],["挑戰的代價","〈Golden〉高音挑戰","高音挑戰流行，韓國醫師提醒可能傷害聲帶。","https://www.koreatimes.co.kr/amp/southkorea/health/20250903/kpop-demon-hunters-sparks-warning-amid-dangerous-vocal-challenges","Korea Times"]];
-$('fans').innerHTML=fans.map((f,i)=>`<div class="card" style="--c:var(--gold)"><div data-slot="ch3-fan-${i+1}|${f[1]} 影片截圖|16/9" style="margin-bottom:10px"></div><span class="role">${f[0]}</span><h3>${f[1]}</h3><p style="margin:0 0 6px;font-size:15.5px">${f[2]}</p><a href="${f[3]}" target="_blank" rel="noopener">來源：${f[4]}</a></div>`).join('');
+$('fans').innerHTML=fans.map((f,i)=>`<div class="case has"><span class="k">${f[0]}</span><div><h4>${f[1]}</h4><p>${f[2]}</p><a class="src" href="${f[3]}" target="_blank" rel="noopener">來源：${f[4]}</a></div><div data-opt><div data-slot="ch3-fan-${i+1}|${f[1]} 影片截圖|16/9|opt"></div></div></div>`).join('');
 
-
-
-const src=[["Netflix：一週年數據","https://about.netflix.com/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary"],["Netflix：Mattel、Hasbro 授權公告","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro"],["Netflix Tudum：〈Golden〉官方 MV","https://www.netflix.com/tudum/videos/kpop-demon-hunters-golden-music-video"],["Netflix Tudum：〈Golden〉誕生故事","https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history"],["Billboard：〈Golden〉Hot 100 冠軍分析","https://www.billboard.com/lists/huntrx-golden-hot-100-number-one-fifth-week/"],["Variety：成為 Netflix 最多觀看電影","https://au.variety.com/2025/film/news/kpop-demon-hunters-netflix-most-watched-movie-history-26899/"],["Anime News Network：3 億觀看與歡唱版票房","https://www.animenewsnetwork.com/interest/2025-09-19/kpop-demon-hunters-becomes-1st-netflix-title-to-surpass-300-million-views/.228970"],["Good Morning America：奧斯卡雙獎","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091"],["AP：〈Golden〉獲奧斯卡最佳原創歌曲","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html"],["Variety：Maggie Kang 談巫俗靈感","https://au.variety.com/2025/tv/global/kpop-demon-hunters-creator-maggie-kang-favorite-character-28035/"],["CTV：導演談羞恥、身分與飲食","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/"],["Korea.net：導演專訪（鵲虎圖）","https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=276709"],["TVBS：片中的韓國元素與應援文化","https://news.tvbs.com.tw/focus/2946513"],["Korea Times：重塑韓國觀光地圖","https://www.koreatimes.co.kr/lifestyle/travel-food/20250831/global-popularity-of-kpop-demon-hunters-reshapes-koreas-tourism-map"],["Variety：編劇談 TikTok 粉絲剪輯","https://au.variety.com/2026/film/news/variety-adobe-sundance-panel-storytelling-audience-engagement-32294/"],["Fortune：Sony 賣斷版權","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/"],["Variety：Mattel、Hasbro 共同授權","https://au.variety.com/2025/film/news/kpop-demon-hunters-toys-games-merch-netflix-mattel-hasbro-29183"],["Fox 9：Google 萬聖節變裝榜","https://www.fox9.com/news/here-hottest-halloween-costumes-2025-according-google"],["Asia Economy：農協銀行交易分析","https://cm.asiae.co.kr/en/article/2025102114332731553"],["Asia Economy：博物館周邊營收 2.5 倍","https://www.asiae.co.kr/en/article/2025092417421890281"],["Korea Times：博物館 2025 周邊營收","https://www.koreatimes.co.kr/lifestyle/arts-theater/20260113/after-65-mil-visitors-whats-next-for-national-museum-of-korea?amp=1"],["Kbizoom：朴多慧翻唱觀看數","https://kbizoom.com/?p=865788"],["Korea Times：偶像為何迷上本片","https://www.koreatimes.co.kr/amp/entertainment/k-pop/20250720/why-are-k-pop-stars-obsessed-with-netflix-animation-kpop-demon-hunters"],["GMA：SB19 翻跳〈Soda Pop〉","https://www.gmanetwork.com/news/lifestyle/content/950999/sb19-soda-pop-saja-boys-kpop-demon-hunters/story"],["Korea Times：高音挑戰與聲帶風險","https://www.koreatimes.co.kr/amp/southkorea/health/20250903/kpop-demon-hunters-sparks-warning-amid-dangerous-vocal-challenges"]];
+const src=[["Netflix：一週年數據","https://about.netflix.com/news/kpop-demon-hunters-by-the-numbers-one-year-anniversary"],["Netflix：Mattel、Hasbro 授權公告","https://about.netflix.com/news/netflix-kpop-demon-hunters-forge-master-toy-partnership-with-mattel-and-hasbro"],["Netflix Tudum：〈Golden〉官方 MV","https://www.netflix.com/tudum/videos/kpop-demon-hunters-golden-music-video"],["Netflix Tudum：〈Golden〉誕生故事","https://www.netflix.com/tudum/features/kpop-demon-hunters-golden-oral-history"],["Billboard：〈Golden〉Hot 100 冠軍分析","https://www.billboard.com/lists/huntrx-golden-hot-100-number-one-fifth-week/"],["Variety：成為 Netflix 最多觀看電影","https://au.variety.com/2025/film/news/kpop-demon-hunters-netflix-most-watched-movie-history-26899/"],["Anime News Network：3 億觀看與歡唱版票房","https://www.animenewsnetwork.com/interest/2025-09-19/kpop-demon-hunters-becomes-1st-netflix-title-to-surpass-300-million-views/.228970"],["Good Morning America：奧斯卡雙獎","https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091"],["AP：〈Golden〉獲奧斯卡最佳原創歌曲","https://www.aol.com/articles/sinners-wins-oscar-best-original-014102941.html"],["Variety：Maggie Kang 談巫俗靈感","https://au.variety.com/2025/tv/global/kpop-demon-hunters-creator-maggie-kang-favorite-character-28035/"],["京鄉新聞：導演首爾記者會","https://www.khan.co.kr/en/article/202508251736297"],["公視新聞：導演談不刻意解釋","https://news.pts.org.tw/article/769028"],["CTV：導演談羞恥、身分與飲食","https://www.ctvnews.ca/entertainment/article/korean-canadian-director-says-netflix-hit-kpop-demon-hunters-explores-shame-identity-and-food/"],["Korea.net：導演專訪（鵲虎圖）","https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=276709"],["TVBS：片中的韓國元素與應援文化","https://news.tvbs.com.tw/focus/2946513"],["Korea Times：重塑韓國觀光地圖","https://www.koreatimes.co.kr/lifestyle/travel-food/20250831/global-popularity-of-kpop-demon-hunters-reshapes-koreas-tourism-map"],["Variety：編劇談 TikTok 粉絲剪輯","https://au.variety.com/2026/film/news/variety-adobe-sundance-panel-storytelling-audience-engagement-32294/"],["Fortune：Sony 賣斷版權","https://fortune.com/2025/08/27/kpop-demon-hunters-sony-netflix-rights-deal/"],["Asia Economy：韓國今天做不出來","https://cm.asiae.co.kr/en/article/2025090308111419635"],["Variety：Mattel、Hasbro 共同授權","https://au.variety.com/2025/film/news/kpop-demon-hunters-toys-games-merch-netflix-mattel-hasbro-29183"],["Fox 9：Google 萬聖節變裝榜","https://www.fox9.com/news/here-hottest-halloween-costumes-2025-according-google"],["Asia Economy：農協銀行交易分析","https://cm.asiae.co.kr/en/article/2025102114332731553"],["Asia Economy：博物館周邊營收 2.5 倍","https://www.asiae.co.kr/en/article/2025092417421890281"],["Korea Times：博物館 2025 周邊營收","https://www.koreatimes.co.kr/lifestyle/arts-theater/20260113/after-65-mil-visitors-whats-next-for-national-museum-of-korea?amp=1"],["Kbizoom：朴多慧翻唱觀看數","https://kbizoom.com/?p=865788"],["Korea Times：偶像為何迷上本片","https://www.koreatimes.co.kr/amp/entertainment/k-pop/20250720/why-are-k-pop-stars-obsessed-with-netflix-animation-kpop-demon-hunters"],["GMA：SB19 翻跳〈Soda Pop〉","https://www.gmanetwork.com/news/lifestyle/content/950999/sb19-soda-pop-saja-boys-kpop-demon-hunters/story"],["Korea Times：高音挑戰與聲帶風險","https://www.koreatimes.co.kr/amp/southkorea/health/20250903/kpop-demon-hunters-sparks-warning-amid-dangerous-vocal-challenges"]];
 $('srcs').innerHTML=src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 
 slots(document);
@@ -500,10 +459,14 @@ const all=[...document.querySelectorAll('[data-slot]')].map(e=>e.dataset.slot.sp
 for(let i=2;i<=6;i++)all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
 all.sort((a,b)=>a[0].localeCompare(b[0]));
 $('slotlist').innerHTML=all.map(s=>`<li><code>img/${esc(s[0])}.jpg</code><br>${esc(s[1])}</li>`).join('');
-const order=[["home","首頁"],["ch1","文化製作"],["ch2","跨媒介傳播"],["ch3","商品化與粉絲參與"],["src","資料來源"]];
+
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+const order=[["home","封面"],["ch1","第一章｜文化製作"],["ch2","第二章｜跨媒介傳播"],["ch3","第三章｜商品化與粉絲參與"],["src","資料來源"]];
 const links=[...$('links').querySelectorAll('a')];
-order.forEach(([k],i)=>{const els=[...document.querySelectorAll(`[data-page="${k}"]`)];const lastEl=els[els.length-1];const pv=order[i-1],nx=order[i+1];const d=document.createElement('nav');d.className='pager band';d.dataset.page=k;d.setAttribute('aria-label','換頁');d.innerHTML=`<div class="wrap pg">${pv?`<a class="pill" href="#${pv[0]}">← ${pv[1]}</a>`:'<span></span>'}<span class="pgn">${i+1} / ${order.length}</span>${nx?`<a class="pill pnext" href="#${nx[0]}">${nx[1]} →</a>`:'<span></span>'}</div>`;lastEl.after(d);});
-const route=()=>{let k=(location.hash||'#home').slice(1);if(!order.some(o=>o[0]===k))k='home';document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==k);links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('prog').style.width=((order.findIndex(o=>o[0]===k)+1)/order.length*100)+'%';window.scrollTo(0,0);document.title=(k==='home'?'':order.find(o=>o[0]===k)[1]+'｜')+'獵魔女團互動導覽';};
+order.forEach(([k],i)=>{const els=[...document.querySelectorAll(`[data-page="${k}"]`)];const pv=order[i-1],nx=order[i+1];const d=document.createElement('nav');d.className='pager';d.dataset.page=k;d.setAttribute('aria-label','換頁');d.innerHTML=`${pv?`<a href="#${pv[0]}"><small>← 上一頁</small><b>${pv[1]}</b></a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>下一頁 →</small><b>${nx[1]}</b></a>`:''}`;els[els.length-1].after(d);});
+const route=()=>{let k=(location.hash||'#home').slice(1);if(!order.some(o=>o[0]===k))k='home';document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==k);links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('prog').style.width=((order.findIndex(o=>o[0]===k)+1)/order.length*100)+'%';window.scrollTo(0,0);document.title=(k==='home'?'':order.find(o=>o[0]===k)[1]+'｜')+'全球流行文化';};
 addEventListener('hashchange',route);route();
 }
 </script>
