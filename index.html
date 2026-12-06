@@ -1377,7 +1377,7 @@ document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.targe
 
 /* Golden glitter: gold stars that twinkle in place (no drifting) */
 {const c=document.getElementById('glit');if(c){const x=c.getContext('2d');let W=0,H=0,P=[],raf=0;const dpr=Math.min(devicePixelRatio||1,2);
-const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/14000);P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,p:Math.random()*6.28,s:.8+Math.random()*2.2,h:Math.random()<.25,g:NOTES[Math.floor(Math.random()*4)]}))};
+const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/32000);P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,p:Math.random()*6.28,s:.8+Math.random()*2.2,h:Math.random()<.25,g:NOTES[Math.floor(Math.random()*4)]}))};
 const NOTES=['♪','♫','♬','♩'];const star=(px,py,r,a,hot,g)=>{x.globalAlpha=a;x.fillStyle=hot?'#fff6d0':'#ffc83d';x.shadowColor='rgba(255,200,61,.9)';x.shadowBlur=r*4;x.font=`${Math.round(r*7)}px 'Noto Sans TC',sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(g,px,py);x.shadowBlur=0};
 const tick=t=>{x.clearRect(0,0,W,H);const k=t/1000;for(const q of P){const a=Math.max(0,Math.sin(k*q.s+q.p));if(a>.05)star(q.x,q.y,q.r*(.6+a*.4),a*a,q.h,q.g)}raf=requestAnimationFrame(tick)};
 const on=()=>document.body.classList.contains('saved')&&document.body.dataset.song==='0';
