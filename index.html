@@ -1333,7 +1333,7 @@ const spawn=()=>({x:Math.random()*innerWidth,y:innerHeight+10+Math.random()*inne
 let mlast=0;const mtick=now=>{const dt=mlast?Math.min(.05,(now-mlast)/1000):.016;mlast=now;mx.clearRect(0,0,innerWidth,innerHeight);
 for(const m of motes){m.y-=m.v*dt;m.w+=dt*1.5;const x=m.x+Math.sin(m.w)*14;const a=Math.max(0,Math.min(1,m.y/innerHeight*1.4));mx.beginPath();mx.fillStyle=`rgba(${m.c},${(.35+.5*a).toFixed(2)})`;mx.shadowColor=`rgba(${m.c},.9)`;mx.shadowBlur=10;mx.arc(x,m.y,m.r,0,Math.PI*2);mx.fill();if(m.y<-20&&saved)Object.assign(m,spawn());}
 mx.shadowBlur=0;motes=motes.filter(m=>m.y>-20);if(motes.length){mraf=requestAnimationFrame(mtick)}else{mraf=0;mlast=0}};
-const ring=()=>{if(reduce)return;const d=$('dock');const r=d&&!d.hidden?d.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const el=document.createElement('div');el.className='honmoon-ring';el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';document.body.append(el);setTimeout(()=>el.remove(),1900);};
+const ring=()=>{return;const d=$('dock');const r=d&&!d.hidden?d.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const el=document.createElement('div');el.className='honmoon-ring';el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';document.body.append(el);setTimeout(()=>el.remove(),1900);};
 const tween=(to)=>{window.__heroMusic&&window.__heroMusic(to>0)};
 addEventListener('kpdh-music',e=>{const on=!!e.detail;clearTimeout(offT);
 const swap=()=>{document.body.classList.add('swapping');clearTimeout(window.__swT);window.__swT=setTimeout(()=>document.body.classList.remove('swapping'),1000)};if(on&&!saved){saved=true;swap();document.body.classList.add('saved');ring();tween(1,1800);}
