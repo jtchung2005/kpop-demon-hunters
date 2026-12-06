@@ -1455,7 +1455,7 @@ const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
 
 /* opening Laser Flow, then reveal the site */
-{const el=document.getElementById('intro');if(el&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
+{const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
 const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};
 el.addEventListener('click',end);setTimeout(end,3000);}else if(el){el.remove()}}
@@ -1465,7 +1465,7 @@ el.addEventListener('click',end);setTimeout(end,3000);}else if(el){el.remove()}}
 if(h&&!seen){let t=0;const hide=()=>{h.classList.remove('on');clearTimeout(t);setTimeout(()=>h.hidden=true,450);try{sessionStorage.setItem('kpdh-mhint','1')}catch(e){}};
 const show=()=>{const d=document.getElementById('dock');if(!d||d.hidden)return;const r=d.getBoundingClientRect();h.style.setProperty('--dockh',(innerHeight-r.top)+'px');if(innerWidth>600)h.style.right=Math.max(12,innerWidth-r.right)+'px';if(d.classList.contains('min')&&!window.__kpdhMuted){h.querySelector('span').textContent='背景正在播放〈Golden〉。不想聽的話，點右下角的播放鍵就能暫停；按 ⤢ 展開播放器，還可以按 ✕ 關閉音樂。';h.classList.add('mini')}h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'));t=setTimeout(hide,9000)};
 h.querySelector('button').onclick=hide;addEventListener('kpdh-muted',()=>{h.querySelector('span').textContent='手機會先靜音播放〈Golden〉。點畫面任一處就會開啟聲音；不想聽的話，可以在播放器暫停或關閉。';h.classList.remove('mini')});addEventListener('kpdh-unmuted',hide);document.getElementById('dclose')?.addEventListener('click',hide);
-setTimeout(show,document.getElementById('intro')?4200:1200);}}
+setTimeout(show,document.getElementById('intro')&&!document.getElementById('intro').classList.contains('out')&&document.documentElement.classList.contains('intro-on')?4200:1200);}}
 
 /* hero: Netflix official trailer, muted loop in the background; button opens it with sound */
 {const ID='AzCAwdp1uIQ';const CAP='背景影片：Netflix 官方預告片〈KPop Demon Hunters | Official Trailer〉（靜音播放，按「觀看預告片」可開聲音看完整版）。移動滑鼠會拖出流體色彩，點擊會浮現本專題的關鍵字（SplashCursor 改編自 React Bits）。';
