@@ -461,7 +461,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <header data-page="music" class="chead"><div class="wide">
 <span class="label">Soundtrack</span>
 <h2>原聲帶：聽見 HUNTR/X</h2>
-<p class="dek">電影原聲帶中的歌曲，在片中各自承擔角色塑造與劇情推進的功能。點選任一首開始播放，播放器會固定在畫面下方，切換到其他頁面時音樂會繼續播放。就像電影裡以歌聲守護世界，音樂響起時，整個網站也會被點亮。</p>
+<p class="dek">電影原聲帶中的歌曲，在片中各自承擔角色塑造與劇情推進的功能。點選任一首開始播放，播放器會固定在畫面下方，切換到其他頁面時音樂會繼續播放。</p>
 </div></header>
 <section data-page="music" class="col body musicp">
 <div class="mtools"><button class="mplay" id="playall">▶ 全部播放</button><span class="note">共 7 首・官方歌詞影片</span></div>
@@ -1393,7 +1393,7 @@ else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classL
  ['DarkVeil','迷幻暗紗',{color:'#c2185b',speed:.8,mouseInteraction:true,brightness:1}],
  ['Aurora','結界極光',{colorStops:['#ffc83d','#ff3d9a','#3de0ff'],amplitude:1.1,blend:.55,height:.5,layers:2,mouseInteraction:true}]];
 const mount=$('sbm');let shown=-1,on=false,swapT=0;
-const theme=i=>{document.body.dataset.song=i;requestAnimationFrame(()=>{document.documentElement.style.background=getComputedStyle(document.body).getPropertyValue('--bg')})};const render=i=>{if(!window.SongBG||i<0)return;const f=FX[i%FX.length];if(on){document.body.classList.add('swapping');clearTimeout(window.__swT);window.__swT=setTimeout(()=>document.body.classList.remove('swapping'),1000);theme(i%FX.length);}if(i===shown)return;shown=i;mount.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{try{SongBG.show(mount,f[0],f[2])}catch(e){}mount.classList.remove('swap')},on?450:0);const st=$('dst');if(st)st.textContent='正在播放・背景：'+f[1];};
+const theme=i=>{document.body.dataset.song=i;requestAnimationFrame(()=>{document.documentElement.style.background=getComputedStyle(document.body).getPropertyValue('--bg')})};const render=i=>{if(!window.SongBG||i<0)return;const f=FX[i%FX.length];if(on){document.body.classList.add('swapping');clearTimeout(window.__swT);window.__swT=setTimeout(()=>document.body.classList.remove('swapping'),1000);theme(i%FX.length);}if(i===shown)return;shown=i;mount.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{try{SongBG.show(mount,f[0],f[2])}catch(e){}mount.classList.remove('swap')},on?450:0);const st=$('dst');if(st)st.textContent='正在播放';};
 addEventListener('kpdh-track',e=>{if(on)render(e.detail)});
 addEventListener('kpdh-music',e=>{on=!!e.detail;if(on)render(window.__songIdx??0);else{setTimeout(()=>{if(!on){document.documentElement.style.background='';delete document.body.dataset.song;if(window.SongBG){SongBG.clear();shown=-1;}}},1800)}});
 }
