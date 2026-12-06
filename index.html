@@ -679,6 +679,48 @@ html,body{cursor:url(img/cursor.png) 8 12,auto}
 a,button,[role=tab],.ccard,label{cursor:url(img/cursor-hover.png) 9 14,pointer!important}
 @media (hover:none){html,body,a,button{cursor:auto}}
 </style>
+<style>
+/* roomier padding */
+.col,.wide{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.grid{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.scrolly{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.mast .in{padding:0 clamp(20px,5vw,48px)}
+.pager,footer{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.chead{padding-top:clamp(64px,9vw,112px);padding-bottom:48px}
+.home2{padding-top:72px}
+.stats div{padding:24px 20px!important}
+.stats div:first-child{padding-left:20px!important}
+.toc li{padding:28px 20px}
+.obs{padding:20px 0 4px}
+.obs dl>div{padding:14px 16px}
+.theory{padding:36px clamp(22px,4vw,40px)!important}
+.theory .scapes{padding:8px 22px 14px}
+.ed{padding-top:22px}
+.callout{padding:10px 0 10px 22px}
+.flow .row{padding:26px 0 14px}
+.flow .node{padding-right:18px}
+.flow .money{padding-top:18px;gap:20px}
+.three>div{padding:18px 20px!important}
+.three>div+div{padding-left:20px!important}
+.duo>div{padding:20px 24px 14px!important}
+.case,.case.has{padding:22px 16px}
+.watch a{padding:16px 12px}
+.rank button{padding:14px 12px}
+.elist button{padding:12px 12px}
+.facts li{padding:16px 16px 16px 36px}
+.facts li::before{left:14px;top:28px}
+.chart{padding-top:20px}
+.further>div,.credits2>div{padding:12px 14px}
+.ccard{padding:0 0 8px}
+.ccard .k,.ccard b,.ccard span.d,.ccard .src{padding:0 4px}
+.steps li{padding-left:4px;padding-right:4px}
+.mus{padding-top:22px;gap:36px}
+.edet{padding:4px 12px 0}
+.spanel{padding:24px 0 10px}
+.body .quote{margin:64px 0}
+.fig{margin:56px 0}
+@media(max-width:600px){.toc li{padding:22px 12px}.theory{padding:26px 18px!important}.case,.case.has{padding:18px 10px}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
