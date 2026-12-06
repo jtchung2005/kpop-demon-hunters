@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
 @media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav></div><div class="prog" id="prog"></div></header>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav><button class="sfx" id="sfx" aria-pressed="true" aria-label="網站音效">音效 開</button></div><div class="prog" id="prog"></div></header>
 
 <style>
 .cover{padding:56px 0 0}
@@ -71,7 +71,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <p class="dek">《KPop 獵魔女團》如何成為全球流行文化現象？</p>
 <div class="byline"><span>全球流行文化期末專題</span><span>資料整理至 2026 年 12 月 6 日</span></div>
 </div>
-<figure class="fig bleed"><div data-slot="hero-keyvisual|主視覺：電影官方海報或小組自製封面|16/9|core"></div><div class="wide"><figcaption data-cap="hero-keyvisual"></figcaption></div></figure>
+<figure class="fig bleed"><div data-slot="hero-keyvisual|主視覺：電影官方海報或小組自製封面|16/9|silk"></div><div class="wide"><figcaption data-cap="hero-keyvisual"></figcaption></div></figure>
 </section>
 
 <style>
@@ -507,7 +507,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
 <div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><a href="#music" class="dlist" aria-label="歌單">歌單</a><button id="dclose" aria-label="關閉播放器">✕</button></div>
 </div>
-<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（MIT + Commons Clause）</span></footer>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、Silk、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
 /* text-stream pieces from the group's script */
@@ -831,6 +831,17 @@ body.has-dock{padding-bottom:120px}
 .mast nav{mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 @media(min-width:1100px){.mast nav{mask-image:none;-webkit-mask-image:none}}
 </style>
+<style>
+/* silk hero + sound toggle */
+.ph.silkon{background:#2a0614!important}
+.ph.silkon .in{display:none}
+.ph .silk-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sfx{flex:none;margin-left:10px;font-size:13px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink2);transition:border-color .25s,color .25s}
+.sfx:hover{border-color:var(--acc);color:var(--acc)}
+.sfx[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+</style>
+<script src="js/silk.js"></script>
+<script src="js/sound.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -838,7 +849,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PROMO='圖片待補，預定放置：';
 const setCap=(n,t)=>document.querySelectorAll(`[data-cap="${n}"]`).forEach(c=>c.textContent=t);
 const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r,kind]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;const img=el.querySelector('img');setCap(n,d);
-img.onerror=function(){if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/placeholder.jpg';setCap(n,PROMO+d);};});
+img.onerror=function(){if(kind==='silk'){this.remove();el.classList.add('silkon');setCap(n,'互動背景：移動滑鼠撫過絲綢，點擊會泛起漣漪；網站的音效也會讓絲綢隨聲音波動。（Silk 背景改編自 React Bits）');return;}if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/placeholder.jpg';setCap(n,PROMO+d);};});
 
 const stats=[["3.25 億+","上線前 91 天觀看次數"],["52 週","連續留在全球電影 Top 10"],["8 週","〈Golden〉Hot 100 冠軍"],["150 億+","原聲帶全球串流次數"],["2 座","奧斯卡獎"]];
 $('stats').innerHTML=stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
@@ -1113,6 +1124,29 @@ $('playall').onclick=()=>go(0);
 $('dprev').onclick=()=>go(cur-1);$('dnext').onclick=()=>go(cur+1);
 $('dplay').onclick=()=>{if(!ready)return;playing?player.pauseVideo():player.playVideo()};
 $('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dock.hidden=true;document.body.classList.remove('has-dock');ui()};
+}
+
+/* ---- Silk hero (React Bits) + Sound Lab sounds driving it ---- */
+{let silk=null;const SB={speed:4,scale:1,color:'#c2185b',sheenColor:'#ffc83d',noiseIntensity:1.2,rotation:0,sheen:.6,depth:.5,glow:.35,ripple:1,wave:1,variation:0,mouseInteraction:true,interactionStrength:1,clickRipple:true,intro:true,fade:0,lightMode:false,paused:false};
+const tryMount=()=>{const host=document.querySelector('.fig.bleed .ph.silkon');if(!host||silk||!window.SilkLib)return;silk={...SB};SilkLib.mountSilk(host,silk);};
+new MutationObserver(tryMount).observe(document.querySelector('.fig.bleed'),{subtree:true,attributes:true,attributeFilter:['class']});tryMount();
+const R=window.RBSound;let on=true;try{on=localStorage.getItem('kpdh-sfx')!=='off'}catch(e){}
+const btn=$('sfx');const setOn=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'音效 開':'音效 關';R&&R.setSoundMuted(!v);try{localStorage.setItem('kpdh-sfx',v?'on':'off')}catch(e){}};setOn(on);
+btn.addEventListener('click',e=>{e.stopPropagation();setOn(!on);if(on)play('glint')});
+let loop=0,until=0;const buf=new Uint8Array(256);
+const react=()=>{loop=0;const an=R&&R.getAnalyser&&R.getAnalyser();if(!an||!silk)return;an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d}const lvl=Math.min(1,Math.sqrt(sum/buf.length)*6);
+silk.glow=SB.glow+lvl*1.4;silk.sheen=SB.sheen+lvl*1.2;silk.speed=SB.speed+lvl*10;silk.interactionStrength=1+lvl*2;
+if(lvl>.35&&Math.random()<.25&&silk.__pulse)silk.__pulse(.2+Math.random()*.6,.25+Math.random()*.5);silk.__wakeNow&&silk.__wakeNow();
+if(performance.now()<until)loop=requestAnimationFrame(react);else{Object.assign(silk,{glow:SB.glow,sheen:SB.sheen,speed:SB.speed,interactionStrength:1});silk.__wakeNow&&silk.__wakeNow();}};
+const play=n=>{if(!R||!on||!R.sounds[n])return;R.playSound(R.sounds[n],{volume:-4}).catch(()=>{});until=performance.now()+1600;if(!loop)loop=requestAnimationFrame(react);};
+if(R)['tink','swish','flick','glint','silk','aurora'].forEach(n=>R.preloadSound(R.sounds[n]));
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target;if(t.closest('#sfx'))return;
+if(t.closest('.fig.bleed .ph.silkon'))return play('silk');
+if(t.closest('#tracks button,#playall'))return play('aurora');
+if(t.closest('#cprev,#cnext,#dprev,#dnext'))return play('flick');
+if(t.closest('.rank button,#rall,.stabs button,.elist button,.seg button,.toc .more'))return play('glint');
+if(t.closest('a,button'))return play('tink');},{passive:true});
+addEventListener('hashchange',()=>play('swish'));
 }
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
