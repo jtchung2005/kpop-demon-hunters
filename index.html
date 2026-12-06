@@ -985,7 +985,7 @@ body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
 <style>
 .ph.silkon{overflow:hidden}
-.kw{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 12px rgba(0,0,0,.9),0 0 28px rgba(0,0,0,.7);animation:kwPop 2.8s cubic-bezier(.2,.8,.2,1) forwards}
+.kw{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 12px rgba(0,0,0,.9),0 0 28px rgba(0,0,0,.7);animation:kwPop 4.6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes kwPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.8);filter:blur(6px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.kw{animation:none;opacity:1}}
 </style>
@@ -1060,6 +1060,14 @@ html.intro-on body{overflow:hidden}
 figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 <style>.prog,#prog{display:none!important}</style>
+<style>
+.kw{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.kw b{font:inherit}
+.kw small{display:block;white-space:normal;width:15em;padding-left:14px;border-left:2px solid #ff3d9a;font:600 15px/1.6 'Noto Sans TC',sans-serif;letter-spacing:.02em;color:#fff}
+.kw.left{flex-direction:row-reverse}
+.kw.left small{padding-left:0;padding-right:14px;border-left:0;border-right:2px solid #ff3d9a;text-align:right}
+@media(max-width:600px){.kw{flex-direction:column!important;gap:6px}.kw small{width:13em;font-size:13px;padding:0!important;border:0!important;text-align:center!important}}
+</style>
 <link rel="stylesheet" href="js/songbg.css?v=9">
 <script src="js/songbg.js?v=9" defer></script>
 <script src="js/sound.js?v=9"></script>
@@ -1441,9 +1449,9 @@ addEventListener('hashchange',route);route();
 }
 
 /* hero: click shows a keyword from the report */
-{const KW=['文化混雜','文化帝國主義','媒體景觀','族群景觀','科技景觀','資本景觀','意識形態景觀','跨媒介傳播','參與式文化','文化商品化','巫堂儀式','韓流','翻唱','粉絲','Netflix','Sony','Golden','HUNTR/X','Saja Boys','偶像'];
+{const KW=[["文化混雜", "韓國巫俗、民畫與 K-pop，被美國動畫產業重新組合成新的流行文化。"], ["文化帝國主義", "韓國文化受歡迎，但製作、發行與收益仍可能掌握在美國平台手中。"], ["媒體景觀", "影像透過 Netflix、TikTok 等跨國平台流動，各地觀眾各自重新詮釋。"], ["族群景觀", "韓國出身的創作者在北美說韓國故事，作品又把觀光客帶回首爾。"], ["科技景觀", "串流推薦算法與觀看次數的算法，定義了什麼叫「成功」。"], ["資本景觀", "日資 Sony 出資製作、美國 Netflix 持有 IP：文化是韓國的，錢不是。"], ["意識形態景觀", "「接納不完美的自己」的普世訊息，也被納入韓國的「文化強國」論述。"], ["跨媒介傳播", "同一個故事從電影延伸到音樂串流、MV、短影音與粉絲翻唱。"], ["參與式文化", "觀眾不只觀看，也透過分享、討論與二次創作參與文化的形成。"], ["文化商品化", "角色、歌曲與視覺設計被包裝成玩具、周邊與聯名商品。"], ["巫堂儀式", "以歌舞驅魔的設定，來自巫堂在 gut 儀式中以音樂驅趕惡靈的傳統。"], ["韓流", "片中重現簽名會、應援棒等韓流粉絲文化，被稱為寫給粉絲的情書。"], ["翻唱", "朴多慧的〈Golden〉翻唱破千萬觀看，車銀優、SB19 也翻跳〈Soda Pop〉。"], ["粉絲", "粉絲既是消費者，也是內容的再生產者，成為主要的宣傳管道。"], ["Netflix", "負責全球發行並持有 IP，主導續集、周邊與玩具授權。"], ["Sony", "Sony Pictures Animation 製作動畫，疫情期間把片約交給 Netflix。"], ["Golden", "HUNTR/X 的主打歌，登上 Billboard Hot 100 冠軍。"], ["HUNTR/X", "片中虛構的女團，歌曲卻走進真實世界的排行榜。"], ["Saja Boys", "反派男團，穿改良韓服、戴笠帽，原型是陰間使者。"], ["偶像", "主角以 K-pop 偶像身分活動，同時肩負獵魔的秘密任務。"]];
 let order=[],k=0;const next=()=>{if(k>=order.length){order=KW.slice().sort(()=>Math.random()-.5);k=0}return order[k++]};
-document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,90),r.width-90),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';t.textContent=next();t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),3200);},{passive:true});}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const pad=Math.min(250,r.width/2),x=Math.min(Math.max(e.clientX-r.left,pad),r.width-pad),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';const w=next();t.innerHTML='<b></b><small></small>';t.querySelector('b').textContent=w[0];t.querySelector('small').textContent=w[1];if(x>r.width*.55)t.classList.add('left');t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),5000);},{passive:true});}
 
 /* Golden glitter: gold stars that twinkle in place (no drifting) */
 {const c=document.getElementById('glit');if(c){const x=c.getContext('2d');let W=0,H=0,P=[],raf=0;const dpr=Math.min(devicePixelRatio||1,2);
