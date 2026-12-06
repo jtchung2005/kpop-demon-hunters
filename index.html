@@ -515,7 +515,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 <ol class="tracks dtracks" id="dtracks"></ol>
 <a class="dmore" href="#music">前往原聲帶頁 →</a>
 </aside>
-<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、GradientBlinds、LightRays、Lightning、DotGrid、PrismaticBurst、Threads、DarkVeil、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效與音效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（Aurora、SplashCursor、LightRays、Lightning、DotGrid、PrismaticBurst、Threads、DarkVeil、ClickSpark、Sound Lab；MIT + Commons Clause）</span></footer>
 
 <style>
 /* text-stream pieces from the group's script */
@@ -970,21 +970,22 @@ body.saved .cover h1,body.saved .chead h2,body.saved .chead h2 .bt,body.saved .q
 body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
 <style>
+.fig.bleed .ph.silkon{background:#0b0710}
 /* no edge glow, no haze */
 .glowframe{display:none!important}
 .songbg .veil,body.saved .songbg .veil{display:none!important}
 </style>
-<link rel="stylesheet" href="js/songbg.css?v=3">
-<script src="js/songbg.js?v=3" defer></script>
-<script src="js/sound.js?v=3"></script>
+<link rel="stylesheet" href="js/songbg.css?v=4">
+<script src="js/songbg.js?v=4" defer></script>
+<script src="js/sound.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PROMO='圖片待補，預定放置：';
 const setCap=(n,t)=>document.querySelectorAll(`[data-cap="${n}"]`).forEach(c=>c.textContent=t);
-const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r,kind]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;const img=el.querySelector('img');setCap(n,d);if(kind==='silk'){el.classList.add('silkon');img.loading='eager';setCap(n,'互動背景：移動滑鼠，聚光會跟著你；點擊會泛起波紋；網站的音效也會讓百葉隨聲音發亮。（GradientBlinds 改編自 React Bits）');img.onload=()=>setCap(n,d);}
-img.onerror=function(){if(kind==='silk'){this.remove();el.classList.add('silkon');setCap(n,'互動背景：移動滑鼠，聚光會跟著你；點擊會泛起波紋；網站的音效也會讓百葉隨聲音發亮。（GradientBlinds 改編自 React Bits）');return;}if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/placeholder.jpg';setCap(n,PROMO+d);};});
+const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r,kind]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;const img=el.querySelector('img');setCap(n,d);if(kind==='silk'){el.classList.add('silkon');img.loading='eager';setCap(n,'互動背景：移動滑鼠，會拖出流體墨色；點擊會濺開一團色彩；網站的音效也會讓色彩更亮。（SplashCursor 改編自 React Bits）');img.onload=()=>setCap(n,d);}
+img.onerror=function(){if(kind==='silk'){this.remove();el.classList.add('silkon');setCap(n,'互動背景：移動滑鼠，會拖出流體墨色；點擊會濺開一團色彩；網站的音效也會讓色彩更亮。（SplashCursor 改編自 React Bits）');return;}if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/placeholder.jpg';setCap(n,PROMO+d);};});
 
 const stats=[["3.25 億+","上線前 91 天觀看次數"],["52 週","連續留在全球電影 Top 10"],["8 週","〈Golden〉Hot 100 冠軍"],["150 億+","原聲帶全球串流次數"],["2 座","奧斯卡獎"]];
 $('stats').innerHTML=stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
@@ -1272,9 +1273,9 @@ $('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dispatchEvent
 }
 
 /* ---- Silk hero (React Bits) + Sound Lab sounds driving it ---- */
-{const BASE={gradientColors:['#c2185b','#ff3d9a','#ffc83d'],angle:20,noise:.25,blindCount:14,spotlightRadius:.55,spotlightSoftness:1,spotlightOpacity:1,mouseDampening:.15,distortAmount:0,shineDirection:'left',shine:.4,glow:.3,gradientSpeed:.3,speed:.6,clickEffect:'ripple',idle:'drift',intro:true};
-const GOLD=['#e8a400','#ffc83d','#ff6fae'];let host=null,cur={...BASE},snd=0,mus=0,rt=0;
-const draw=()=>{rt=0;if(!host||!window.SongBG||!SongBG.showIn)return;const p={...BASE,gradientColors:mus?GOLD:BASE.gradientColors,glow:BASE.glow+snd*1.2+mus*.5,shine:BASE.shine+snd*1+mus*.4,speed:BASE.speed+snd*2+mus*.6,gradientSpeed:BASE.gradientSpeed+mus*.4};SongBG.showIn(host,'GradientBlinds',p);};
+{const BASE={colors:['#ff3d9a','#c2185b','#ffc83d'],intensity:1,size:1,force:1,swirl:1,trail:1,glow:1,quality:'medium',clickSplash:true,intro:true,contained:true,theme:'dark'};
+const GOLD=['#ffc83d','#ff6fae','#ffe08a'];let host=null,snd=0,mus=0,rt=0;
+const draw=()=>{rt=0;if(!host||!window.SongBG||!SongBG.showIn)return;SongBG.showIn(host,'SplashCursor',{...BASE,colors:mus?GOLD:BASE.colors,intensity:BASE.intensity+snd*.8+mus*.3,glow:BASE.glow+snd*.6+mus*.3});};
 const req=()=>{if(!rt)rt=requestAnimationFrame(draw)};
 const tryMount=()=>{if(host)return;const h=document.querySelector('.fig.bleed .ph.silkon');if(!h||!window.SongBG||!SongBG.showIn)return;host=document.createElement('div');h.prepend(host);draw();};
 addEventListener('load',tryMount);tryMount();setTimeout(tryMount,1500);
