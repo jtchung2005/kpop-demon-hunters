@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
 @media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#src">延伸閱讀</a></nav></div><div class="prog" id="prog"></div></header>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav></div><div class="prog" id="prog"></div></header>
 
 <style>
 .cover{padding:56px 0 0}
@@ -457,6 +457,18 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <p class="reveal">《KPop 獵魔女團》的成功，讓我們重新思考這個問題。或許，這正是觀察當代全球流行文化時，最值得深入探討的問題。</p>
 </section>
 
+<!-- ============ MUSIC ============ -->
+<header data-page="music" class="chead"><div class="wide">
+<span class="label">Soundtrack</span>
+<h2>原聲帶：聽見 HUNTR/X</h2>
+<p class="dek">電影原聲帶中的歌曲，在片中各自承擔角色塑造與劇情推進的功能。點選任一首開始播放，播放器會固定在畫面下方，切換到其他頁面時音樂會繼續播放。</p>
+</div></header>
+<section data-page="music" class="col body musicp">
+<div class="mtools"><button class="mplay" id="playall">▶ 全部播放</button><span class="note">共 7 首・官方歌詞影片</span></div>
+<ol class="tracks" id="tracks"></ol>
+<p class="note">影片來源：Sony Pictures Animation、Netflix 官方 YouTube 頻道。手機在螢幕關閉後是否能繼續播放，取決於 YouTube 的規定。想聽完整專輯可前往 <a href="https://music.apple.com/us/album/1820264137" target="_blank" rel="noopener">Apple Music</a>。</p>
+</section>
+
 <!-- ============ SOURCES ============ -->
 <style>
 .srcp{padding-bottom:24px}
@@ -490,6 +502,11 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .pager .nx{text-align:right;margin-left:auto}
 footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
+<div class="dock" id="dock" hidden aria-label="音樂播放器">
+<div class="dv"><div id="ytp"></div></div>
+<div class="di"><small id="dst">正在播放</small><b id="dt"></b><span id="da"></span></div>
+<div class="dc"><button id="dprev" aria-label="上一首">⏮</button><button id="dplay" aria-label="暫停">❚❚</button><button id="dnext" aria-label="下一首">⏭</button><a href="#music" class="dlist" aria-label="歌單">歌單</a><button id="dclose" aria-label="關閉播放器">✕</button></div>
+</div>
 <footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代・滑鼠游標插圖：@mochi.1333・特效改編自 <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>（MIT + Commons Clause）</span></footer>
 
 <style>
@@ -771,6 +788,43 @@ a,button,[role=tab],.ccard,label{cursor:url(img/cursor-hover.png) 9 14,pointer!i
 [hidden] .bt{animation:none}
 @keyframes btIn{60%{opacity:.6;filter:blur(4px);transform:translateY(3px)}to{opacity:1;filter:blur(0);transform:none}}
 </style>
+<style>
+/* music page + persistent player */
+.musicp{padding-bottom:24px}
+.mtools{display:flex;align-items:center;gap:18px;margin:8px 0 18px}
+.mplay{background:var(--acc);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;letter-spacing:.06em;transition:transform .25s,background-color .25s}
+.mplay:hover{transform:scale(1.05);background:#a0134b}
+.tracks{list-style:none;margin:0 0 28px;padding:0;border-top:2px solid var(--ink)}
+.tracks li{border-bottom:1px solid var(--rule)}
+.tracks button{width:100%;display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;padding:16px 14px;min-height:64px;transition:background-color .25s,transform .3s}
+.tracks button:hover{background:var(--tint);transform:scale(1.02)}
+.tracks .no{font:700 20px "Noto Serif TC",serif;color:var(--mute)}
+.tracks b{display:block;font:700 19px/1.4 "Noto Serif TC",serif;color:var(--ink)}
+.tracks small{display:block;font-size:14.5px;color:var(--mute);margin-top:2px}
+.tracks .pi{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;color:var(--acc);font-size:13px;transition:background-color .25s,color .25s}
+.tracks button:hover .pi{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tracks li.on b,.tracks li.on .no{color:var(--acc)}
+.eq{display:none;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:var(--acc);animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.tracks li.on.playing .no{display:none}.tracks li.on.playing .eq{display:flex}
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;width:min(760px,calc(100% - 24px));display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.16)}
+.dv{width:128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.dv iframe{width:100%;height:100%;display:block}
+.di{line-height:1.45;min-width:0}
+.di small{display:block;font-size:12px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+.di b{display:block;font:700 16px "Noto Serif TC",serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc{display:flex;align-items:center;gap:4px}
+.dc button,.dc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--ink);border:0;transition:background-color .25s,color .25s}
+.dc button:hover,.dc a:hover{background:var(--tint);color:var(--acc)}
+.dc #dplay{background:var(--ink);color:#fff;width:44px;height:44px}
+.dc #dplay:hover{background:var(--acc);color:#fff}
+.dc .dlist{width:auto;padding:0 12px;border-radius:999px;font-size:13px}
+body.has-dock{padding-bottom:120px}
+@media(max-width:600px){.dock{grid-template-columns:88px minmax(0,1fr);bottom:8px}.dv{width:88px}.dc{grid-column:1/-1;justify-content:space-between}.dc .dlist{display:none}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1038,6 +1092,22 @@ if(!reduce)document.querySelectorAll('.cover h1,.chead h2').forEach(blur);
 const cu=el=>{const m=el.textContent.match(/^([\d.,]+)(.*)$/);if(!m||reduce)return;const target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,suf=m[2];let st=0;const run=now=>{st=st||now;const t=Math.min(1,(now-st)/1600),e=1-Math.pow(1-t,4);el.textContent=(target*e).toFixed(dec)+suf;if(t<1)requestAnimationFrame(run)};el.textContent=(0).toFixed(dec)+suf;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();requestAnimationFrame(run)}},{threshold:.4}).observe(el)};
 document.querySelectorAll('#stats b').forEach(cu);
 }
+
+/* ---- soundtrack player (YouTube IFrame API) ---- */
+{const tracks=[["yebNIHKAC4A","Golden","HUNTR/X（EJAE、Audrey Nuna、REI AMI）"],["QGsevnbItdU","How It's Done","HUNTR/X"],["983bBbJx0Mk","Soda Pop","Saja Boys"],["l8Dr7vzMSVE","Takedown","feat. TWICE 定延、志效、彩瑛"],["fjOeJssZX_Q","Free","Rumi 與 Jinu"],["fGyTN5UjnL4","Your Idol","Saja Boys"],["Qz7-Pa3QFQI","What It Sounds Like","HUNTR/X"]];
+const ol=$('tracks');ol.innerHTML=tracks.map((t,i)=>`<li><button data-i="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pi" aria-hidden="true">▶</span></button></li>`).join('');
+let player=null,cur=-1,ready=false,pending=null,playing=false;
+const dock=$('dock');
+const ui=()=>{ol.querySelectorAll('li').forEach((l,j)=>{l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
+const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
+const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui()},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
+const go=i=>{cur=(i+tracks.length)%tracks.length;dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
+ol.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){playing?player.pauseVideo():player.playVideo();return;}go(i)});
+$('playall').onclick=()=>go(0);
+$('dprev').onclick=()=>go(cur-1);$('dnext').onclick=()=>go(cur+1);
+$('dplay').onclick=()=>{if(!ready)return;playing?player.pauseVideo():player.playVideo()};
+$('dclose').onclick=()=>{if(ready)player.stopVideo();playing=false;dock.hidden=true;document.body.classList.remove('has-dock');ui()};
+}
 slots(document);
 const all=[...new Map([...document.querySelectorAll('[data-slot]')].map(e=>{const v=e.dataset.slot.split('|');return [v[0],v]})).values()];
 for(let i=2;i<=6;i++)if(!all.some(a=>a[0]===`ch1-culture-${i}`))all.push([`ch1-culture-${i}`,gal[i-1][1]+'：真實照片或片中畫面截圖']);
@@ -1047,7 +1117,7 @@ $('slotlist').innerHTML=all.map(s=>`<li><code>img/${esc(s[0])}.jpg</code><br>${e
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
-const order=[["home","簡介"],["ch1","01｜文化製作"],["ch2","02｜跨媒介傳播"],["ch3","03｜商品化與粉絲參與"],["end","結語"],["src","延伸閱讀"]];
+const order=[["home","簡介"],["ch1","01｜文化製作"],["ch2","02｜跨媒介傳播"],["ch3","03｜商品化與粉絲參與"],["end","結語"],["music","原聲帶"],["src","延伸閱讀"]];
 const links=[...$('links').querySelectorAll('a')];
 order.forEach(([k],i)=>{const els=[...document.querySelectorAll(`[data-page="${k}"]`)];const pv=order[i-1],nx=order[i+1];const d=document.createElement('nav');d.className='pager';d.dataset.page=k;d.setAttribute('aria-label','換頁');d.innerHTML=`${pv?`<a href="#${pv[0]}"><small>← 上一頁</small><b>${pv[1]}</b></a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>下一頁 →</small><b>${nx[1]}</b></a>`:''}`;els[els.length-1].after(d);});
 const route=()=>{let k=(location.hash||'#home').slice(1);if(!order.some(o=>o[0]===k))k='home';document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==k);links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('prog').style.width=((order.findIndex(o=>o[0]===k)+1)/order.length*100)+'%';window.scrollTo(0,0);document.title=(k==='home'?'':order.find(o=>o[0]===k)[1]+'｜')+'全球流行文化';};
