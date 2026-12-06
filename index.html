@@ -858,8 +858,8 @@ body.saved .glowframe{opacity:1;animation:breatheFrame 4s ease-in-out infinite}
 canvas.motes{position:fixed;inset:0;width:100vw;height:100vh;z-index:44;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 body.saved canvas.motes{opacity:1}
 .cover h1,.chead h2,.chead h2 .bt{transition:color 1.2s ease}
-body.saved .cover h1,body.saved .chead h2{background:linear-gradient(100deg,#b8860b 0%,#ffc83d 25%,#ff3d9a 50%,#ffc83d 75%,#b8860b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-body.saved .cover h1 .bt,body.saved .chead h2 .bt{color:transparent;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text}
+
+
 @keyframes shine{to{background-position:-250% 0}}
 .prog{transition:width .4s,box-shadow 1.2s,background-color 1.2s}
 body.saved .prog{background:linear-gradient(90deg,#ffc83d,#ff3d9a);box-shadow:0 0 14px rgba(255,200,61,.8)}
@@ -933,6 +933,35 @@ body.saved .night .magic canvas.aurora{opacity:.8!important}
 <style>
 /* no floating dots */
 canvas.motes,.night .sp{display:none!important}
+</style>
+<style>
+/* dark mode while music plays */
+body.saved{--bg:#08070b;--paper:#111014;--ink:#f3f1f5;--ink2:#d4d0da;--mute:#9e98a8;--rule:#2d2a33;--tint:#17151c;--acc:#ff5c9d;--acc2:#ffc83d;--acc2t:#ffd36b;color:var(--ink2)}
+html:has(body.saved){background:#08070b}
+body.swapping,body.swapping *{transition:background-color .9s ease,color .9s ease,border-color .9s ease,box-shadow .9s ease!important}
+body.saved .songbg{background:#08070b}
+body.saved .songbg .veil{background:linear-gradient(90deg,rgba(8,7,11,.15) 0%,rgba(8,7,11,.82) calc(50% - 420px),rgba(8,7,11,.82) calc(50% + 420px),rgba(8,7,11,.15) 100%)}
+@media(max-width:1000px){body.saved .songbg .veil{background:rgba(8,7,11,.74)}}
+body.saved .mast{background:rgba(8,7,11,.82)!important;border-bottom-color:var(--rule)}
+body.saved .mast .brand,body.saved .mast nav a{color:var(--ink2)}
+body.saved .mast nav a.on{color:var(--acc)}
+body.saved .sfx{border-color:var(--rule);color:var(--ink2)}
+body.saved .ph{background:#1b1920}
+body.saved .dock{background:rgba(17,16,20,.92);border-color:var(--rule)}
+body.saved .dc button,body.saved .dc a{color:var(--ink)}
+body.saved .dc #dplay{background:var(--acc);color:#0b0b0b}
+body.saved .drawer{background:#111014}
+body.saved .seg button[aria-pressed=true]{background:var(--ink);color:#08070b}
+body.saved .stats{border-top-color:var(--ink)}
+body.saved .brow .bar i{background:#5a5662}
+body.saved .brow.hi .bar i{background:var(--acc)}
+body.saved .theory .scapes{background:#0d0c10}
+body.saved .night{background:linear-gradient(180deg,#08070b 0,#07040d 230px,#07040d calc(100% - 230px),#08070b 100%)}
+body.saved .mplay{color:#0b0b0b}
+body.saved .glowframe{box-shadow:inset 0 0 90px 10px rgba(255,200,61,.22),inset 0 0 220px 30px rgba(255,61,154,.12)}
+body.saved .cover h1,body.saved .chead h2,body.saved .chead h2 .bt{color:#fff}
+body.saved .quote p{color:#fff}
+body.saved footer,body.saved .pager{border-top-color:var(--ink)}
 </style>
 <link rel="stylesheet" href="js/songbg.css">
 <script src="js/songbg.js" defer></script>
@@ -1269,8 +1298,8 @@ const lerpHex=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)
 const step=now=>{const t=Math.min(1,(now-t0)/ms),e=t*t*(3-2*t),k=from.k+(to-from.k)*e;S.__k=k;
 S.color=lerpHex(B.color,'#e8a400',k);S.sheenColor=lerpHex(B.sheenColor,'#ffffff',k);B.speed=4+k*6;B.glow=.35+k*.8;B.sheen=.6+k*.9;S.speed=B.speed;S.glow=B.glow;S.sheen=B.sheen;S.__wakeNow&&S.__wakeNow();if(t<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)};
 addEventListener('kpdh-music',e=>{const on=!!e.detail;clearTimeout(offT);
-if(on&&!saved){saved=true;document.body.classList.add('saved');ring();tween(1,1800);}
-else if(!on&&saved){offT=setTimeout(()=>{saved=false;document.body.classList.remove('saved');tween(0,1500);},600);}});
+const swap=()=>{document.body.classList.add('swapping');clearTimeout(window.__swT);window.__swT=setTimeout(()=>document.body.classList.remove('swapping'),1000)};if(on&&!saved){saved=true;swap();document.body.classList.add('saved');ring();tween(1,1800);}
+else if(!on&&saved){offT=setTimeout(()=>{saved=false;swap();document.body.classList.remove('saved');tween(0,1500);},600);}});
 }
 
 /* ---- one React Bits background per song ---- */
