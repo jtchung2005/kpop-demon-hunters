@@ -472,7 +472,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 </div>
 <h3 style="font-size:20px;margin:48px 0 10px">本專題引用資料</h3><ol id="srcs"></ol>
 <h3 style="font-size:20px;margin:48px 0 6px">圖片清單</h3>
-<p class="note">網頁預留以下圖片位置，目前暫用官方宣傳圖。請把圖片依檔名命名（JPG）放進 img 資料夾，並記下每張圖的來源。</p>
+<p class="note">網頁預留以下圖片位置，目前以灰色底圖暫代。請把圖片依檔名命名（JPG）放進 img 資料夾，並記下每張圖的來源。</p>
 <ul class="slots" id="slotlist"></ul>
 <h3 style="font-size:20px;margin:48px 0 10px">製作資訊</h3>
 <dl class="credits2"><div><dt>專題企劃與文字整理</dt><dd>小組成員</dd></div><div><dt>資料整理與視覺設計</dt><dd>小組成員</dd></div><div><dt>網頁互動與製作</dt><dd>小組成員</dd></div></dl>
@@ -487,7 +487,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .pager .nx{text-align:right;margin-left:auto}
 footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
-<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片來源：Netflix／Sony Pictures Animation 官方宣傳圖，僅供課堂報告使用</span></footer>
+<footer><span>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日</span><span>圖片待補，目前以灰色底圖暫代</span></footer>
 
 <style>
 /* text-stream pieces from the group's script */
@@ -537,7 +537,7 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PROMO='暫用圖片：Netflix／Sony Pictures Animation 官方宣傳圖。預定放置：';
+const PROMO='圖片待補，預定放置：';
 const setCap=(n,t)=>document.querySelectorAll(`[data-cap="${n}"]`).forEach(c=>c.textContent=t);
 const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r,kind]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;const img=el.querySelector('img');setCap(n,d);
 img.onerror=function(){if(kind!=='core'){(el.closest('[data-opt]')||el).hidden=true;el.closest('.case')?.classList.remove('has');el.closest('.more')?.classList.add('noimg');return;}if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/default.jpg';setCap(n,PROMO+d);};});
