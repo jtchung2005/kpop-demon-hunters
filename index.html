@@ -264,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);text-align:ce
 <p class="eyebrow">References</p><h2>資料來源</h2>
 <ol id="srcs"></ol>
 </div></section>
-<footer>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日・圖示為自繪，未使用電影劇照與角色圖</footer>
+<footer>全球流行文化期末專題・資料整理至 2026 年 12 月 6 日・圖片來源：Netflix／Sony Pictures Animation 官方宣傳圖，僅供課堂報告使用</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"><button class="mclose" id="mclose" aria-label="關閉">×</button><div id="mcont"></div></div></div>
 
 <style>
@@ -436,7 +436,7 @@ body{background:#000}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><i>▣</i><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;el.querySelector('img').onerror=function(){if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src=`img/${n}.svg`;};});
+const slots=root=>root.querySelectorAll('[data-slot]:not(.ph)').forEach(el=>{const [n,d,r]=el.dataset.slot.split('|');el.classList.add('ph');el.style.aspectRatio=r||'4/3';el.innerHTML=`<div class="in"><i>▣</i><span>${esc(d)}</span><b>img/${esc(n)}.jpg</b></div><img src="img/${esc(n)}.jpg" alt="${esc(d)}" loading="lazy">`;el.querySelector('img').onerror=function(){if(this.dataset.f){this.remove();return;}this.dataset.f=1;this.src='img/default.jpg';};});
 const stats=[["3.25 億+","上線前 91 天觀看次數"],["52 週","連續留在全球電影 Top 10"],["8 週","〈Golden〉Hot 100 冠軍"],["150 億+","原聲帶全球串流次數"],["2 座","奧斯卡獎"]];
 $('stats').innerHTML=stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
