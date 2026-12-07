@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .4s}
 @media(max-width:720px){.mast .brand{display:none}.mast nav{margin-left:-12px}}
 </style>
-<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav><button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button><button class="sfx" id="sfx" aria-pressed="true" aria-label="網站音效">音效 開</button></div><div class="prog" id="prog"></div></header>
+<header class="mast"><div class="in"><a class="brand" href="#home">全球流行文化</a><nav id="links" aria-label="章節"><a href="#home">簡介</a><a href="#ch1">文化製作</a><a href="#ch2">跨媒介傳播</a><a href="#ch3">商品化與粉絲</a><a href="#end">結語</a><a href="#music">原聲帶</a><a href="#src">延伸閱讀</a></nav><button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="links"><svg class="b-open" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="b-close" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button><button class="sfx" id="sfx" aria-pressed="true" aria-label="網站音效">音效 開</button></div><div class="prog" id="prog"></div></header>
 
 <style>
 .cover{padding:56px 0 0}
@@ -1138,7 +1138,11 @@ html.kcur iframe{cursor:auto!important}
 @media(max-width:720px){
 .mast .in{gap:12px}
 .mast .brand{display:block!important;margin-right:auto}
-.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:0 9px;border:1px solid var(--rule);border-radius:999px;background:transparent;order:3}
+.burger{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);-webkit-appearance:none;appearance:none;order:3}
+.burger svg{display:block;width:22px;height:22px}
+.burger .b-close{display:none}
+.burger[aria-expanded=true] .b-open{display:none}
+.burger[aria-expanded=true] .b-close{display:block}
 .burger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}
 .burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded=true] i:nth-child(2){opacity:0}
