@@ -235,6 +235,18 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .art .hint{font-size:13.5px;color:var(--mute);margin:-6px 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .tags span{font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--acc)}
+.cmp{display:flex;gap:12px;margin:28px 0;align-items:flex-start}
+.cmp figure{margin:0;min-width:0}
+.cmp img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
+.cmp figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
+.cmp .scr{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;outline-offset:3px}
+.cmp .scr canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s ease}
+.cmp .scr .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 15px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.12em;white-space:nowrap;pointer-events:none;transition:opacity .3s;animation:scrHint 1.8s ease-in-out infinite}
+.cmp .scr .hint i{font-style:normal;color:#ffc83d}
+.cmp .scr.done{cursor:default}.cmp .scr.go .hint,.cmp .scr.done .hint{opacity:0;animation:none}
+.cmp .scr.done canvas{opacity:0;pointer-events:none}
+@keyframes scrHint{50%{box-shadow:0 0 18px rgba(255,200,61,.45);border-color:rgba(255,200,61,.7)}}
+@media(max-width:520px){.cmp{gap:8px}.cmp figcaption{font-size:12.5px}.cmp .scr .hint{font-size:13px;padding:7px 12px}}
 .af{margin:28px 0}
 .af img,.pair img,.trio img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .af figcaption,.pair figcaption,.trio figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
@@ -431,8 +443,8 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 
 <h3>一、傳統民俗的視覺轉譯</h3>
 <p>電影將許多韓國傳統民俗與民間信仰重新包裝，轉化為奇幻設定與偶像舞台概念。在服飾與藝術原型上，古代獵魔人借鏡韓國傳統民俗歌舞與巫俗意象，保留了寬檐黑帽、五彩珠串與傳統韓服；朝鮮民畫《鵲虎圖》裡的老虎與喜鵲，則被改造成好萊塢動畫標配的動物夥伴。</p>
-<figure class="af reveal"><img src="img/film-1.jpg" alt="左：電影中的古代獵魔人；右：韓國傳統民俗歌舞" loading="lazy"><figcaption>左：電影中的古代獵魔人；右：韓國傳統民俗歌舞的服飾。</figcaption></figure>
-<figure class="af reveal"><img src="img/film-2.jpg" alt="左：電影中的老虎；右：朝鮮民畫鵲虎圖" loading="lazy"><figcaption>左：電影中的老虎夥伴；右：朝鮮民畫《鵲虎圖》。</figcaption></figure>
+<div class="cmp reveal"><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure></div>
+<div class="cmp reveal"><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
 <figure class="af reveal"><img src="img/film-3.jpg" alt="HUNTR/X 的舞台造型與武器" loading="lazy"><figcaption>女主角團 HUNTR/X 的造型與武器。</figcaption></figure>
 <div class="trio reveal">
@@ -440,7 +452,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <figure><img src="img/film-5.jpg" alt="丹青紋樣" loading="lazy"><figcaption>丹青（단청）紋樣</figcaption></figure>
 <figure><img src="img/film-6.jpg" alt="韓服流蘇佩飾" loading="lazy"><figcaption>流蘇（노리개）</figcaption></figure>
 </div>
-<figure class="af reveal"><img src="img/film-7.jpg" alt="左：Saja Boys；右：陰間使者" loading="lazy"><figcaption>左：反派男團 Saja Boys 的黑色韓服長袍與黑笠；右：陰間使者（저승사자）的形象。</figcaption></figure>
+<div class="cmp reveal"><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
 
 <h3>二、日常飲食與空間的美韓文化拼貼</h3>
@@ -1920,6 +1932,26 @@ const on=()=>document.body.classList.contains('saved')&&document.body.dataset.so
 const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(!raf){size();raf=requestAnimationFrame(tick)}}else if(raf){setTimeout(()=>{if(!on()&&raf){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,W,H)}},1100)}};
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
 
+
+/* film comparisons: right image starts under a black mask; a click wipes it away with brush strokes */
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.fillStyle='#0c0b10';x.fillRect(0,0,c.width,c.height);
+ x.globalAlpha=.05;for(let k=0;k<160;k++){x.fillStyle=k%2?'#fff':'#ff3d9a';x.fillRect(Math.random()*c.width,Math.random()*c.height,1.5*d,1.5*d)}x.globalAlpha=1};
+const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+ if(RM){sc.classList.add('done');return}
+ x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.35;const pts=[];
+ for(let r=0;r<rows;r++){const y=(r+.5)*H/rows;const ltr=r%2===0;for(let t=0;t<=1.0001;t+=.02){pts.push([(ltr?t:1-t)*(W+bw)-bw/2,y+Math.sin(t*9+r)*H*.03+(ltr?t:1-t)*H*.06-H*.03])}}
+ const dur=1100,t0=performance.now();let last=0;
+ const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2),n=Math.floor(e*(pts.length-1));
+  for(let k=last;k<=n;k++){const [px,py]=pts[k];for(let j=0;j<6;j++){const rr=bw*(.32+Math.random()*.22);x.beginPath();x.ellipse(px+(Math.random()-.5)*bw*.25,py+(Math.random()-.5)*bw*.5,rr*1.15,rr*.75,(Math.random()-.5)*.6,0,7);x.fill()}
+   for(let j=0;j<3;j++){x.beginPath();x.arc(px+(Math.random()-.5)*bw,py+(Math.random()-.5)*bw*.9,bw*.06*Math.random(),0,7);x.fill()}}
+  last=n+1;if(p<1)requestAnimationFrame(step);else setTimeout(()=>sc.classList.add('done'),150)};
+ requestAnimationFrame(step)};
+const all=[...document.querySelectorAll('.cmp .scr')];
+const init=sc=>{const img=sc.querySelector('img');const go=()=>{if(!sc.classList.contains('go'))paint(sc)};if(img.complete)go();else img.addEventListener('load',go,{once:true});};
+all.forEach(sc=>{init(sc);sc.addEventListener('click',()=>wipe(sc));sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wipe(sc)}})});
+addEventListener('resize',()=>all.forEach(sc=>{if(!sc.classList.contains('go'))paint(sc)}));
+addEventListener('hashchange',()=>setTimeout(()=>all.forEach(sc=>{if(!sc.classList.contains('go'))paint(sc)}),60));}
 /* opening Laser Flow, then reveal the site */
 {const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&INTRO_FX&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
