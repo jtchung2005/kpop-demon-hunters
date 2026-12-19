@@ -2015,16 +2015,16 @@ addEventListener('hashchange',()=>setTimeout(()=>all.forEach(sc=>{if(!sc.classLi
 
 /* find-the-element stage: click a ring on the picture to open its Korean-culture card */
 {const STAGE=[
- {x:24.5,y:19.5,label:'左｜飛刀',title:'飛刀（流蘇化為武器）',ko:'Norigae → Weapon',rows:[['韓國原型','韓服的宮廷佩飾「流蘇（노리개）」：以結繩與流蘇製成。'],['電影中的對應','左邊女生的武器：宮廷佩飾被化為武器。']],imgs:[{src:'img/stg-film-norigae-blade.jpg',cap:'帶有結繩與流蘇的武器',t:'film'},{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
- {x:31.8,y:28.5,label:'左｜衣領',title:'領口鑲邊（깃）',ko:'Git',rows:[['韓國原型','韓服上衣（저고리）領口的鑲邊。'],['電影中的對應','左邊女生的衣領。']],imgs:[{src:'img/stg-ref-git.jpg',cap:'韓服領口',t:'kr'}]},
- {x:54,y:22,label:'中｜衣服',title:'丹青（단청）紋樣',ko:'Dancheong',rows:[['韓國原型','韓國傳統宮殿、寺廟建築上的彩繪紋樣。'],['電影中的對應','中間女生的衣服上的紋樣刺繡。']],imgs:[{src:'img/stg-ref-dancheong.jpg',cap:'丹青彩繪',t:'kr'}]},
- {x:43,y:43,label:'中｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','中間女生的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
- {x:69,y:46,label:'右｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','右邊女生的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]}];
+ {x:24.5,y:19.5,r:6.9,label:'佐伊｜飛刀',title:'飛刀（流蘇化為武器）',ko:'Norigae → Weapon',rows:[['韓國原型','韓服的宮廷佩飾「流蘇（노리개）」：以結繩與流蘇製成。'],['電影中的對應','佐伊的武器：宮廷佩飾被化為武器。']],imgs:[{src:'img/stg-film-norigae-blade.jpg',cap:'帶有結繩與流蘇的武器',t:'film'},{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
+ {x:31.8,y:28.5,r:4.8,label:'佐伊｜衣領',title:'領口鑲邊（깃）',ko:'Git',rows:[['韓國原型','韓服上衣（저고리）領口的鑲邊。'],['電影中的對應','佐伊的衣領。']],imgs:[{src:'img/stg-ref-git.jpg',cap:'韓服領口',t:'kr'}]},
+ {x:51.4,y:22.8,r:7.8,label:'魯米｜衣服',title:'丹青（단청）紋樣',ko:'Dancheong',rows:[['韓國原型','韓國傳統宮殿、寺廟建築上的彩繪紋樣。'],['電影中的對應','魯米衣服上的紋樣刺繡。']],imgs:[{src:'img/stg-ref-dancheong.jpg',cap:'丹青彩繪',t:'kr'}]},
+ {x:43,y:41.7,r:6.6,label:'魯米｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','魯米的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
+ {x:69.3,y:45,r:7.7,label:'米拉｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','米拉的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]}];
 const root=document.getElementById('stg-idol');if(root){const pic=root.querySelector('.stg-pic'),sheet=root.querySelector('.stg-sheet'),tip=root.querySelector('.stg-tip'),tg=root.querySelector('.stg-toggle');
 const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const setPW=()=>pic.style.setProperty('--pw',pic.clientWidth+'px');setPW();if(window.ResizeObserver)new ResizeObserver(setPW).observe(pic);else addEventListener('resize',setPW);
 const EMPTY=sheet.innerHTML;const close=()=>{sheet.classList.remove('open');sheet.innerHTML=EMPTY;pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
-const open=s=>{sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button><div><span class="tag">韓國文化</span><h4>${E(s.title)}</h4><div class="ko">${E(s.ko)}</div><dl>${s.rows.map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl></div><div class="stg-refs">${s.imgs.map(i=>`<figure class="stg-ref"><img src="${i.src}" alt="${E(i.cap)}"><figcaption><span class="tag ${i.t==='film'?'film':''}">${i.t==='film'?'電影畫面':'韓國真實圖片'}</span>${E(i.cap)}</figcaption></figure>`).join('')}</div>`;
+const open=s=>{sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button><div><h4>${E(s.title)}</h4><div class="ko">${E(s.ko)}</div><dl>${s.rows.map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl></div><div class="stg-refs">${s.imgs.map(i=>`<figure class="stg-ref"><img src="${i.src}" alt="${E(i.cap)}"><figcaption>${E(i.cap)}</figcaption></figure>`).join('')}</div>`;
  sheet.classList.add('open');sheet.querySelector('.close').addEventListener('click',close);
  sheet.scrollTop=0;const r=sheet.getBoundingClientRect();if(r.top>innerHeight-120)setTimeout(()=>sheet.scrollIntoView({block:'nearest',behavior:'smooth'}),120)};
 STAGE.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='dot';b.style.left=s.x+'%';b.style.top=s.y+'%';if(s.r)b.style.setProperty('--ring',s.r);b.setAttribute('aria-label',s.label+'：'+s.title);
