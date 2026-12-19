@@ -788,6 +788,69 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 </div>
 <div class="mhint" id="mhint" role="status" hidden><span>背景正在播放〈Golden〉。不想聽的話，可以在下方播放器暫停，或按 ✕ 關閉音樂。</span><button type="button" aria-label="知道了">知道了</button></div>
 <div class="tmodal" id="tmodal" role="dialog" aria-modal="true" aria-label="KPop Demon Hunters 官方預告片" hidden><div class="box"><button class="x" type="button">關閉 ✕</button><div class="slot"></div><p class="src">來源：Netflix 官方 YouTube 頻道〈KPop Demon Hunters | Official Trailer〉・<a href="https://www.youtube.com/watch?v=AzCAwdp1uIQ" target="_blank" rel="noopener">在 YouTube 觀看</a></p></div></div>
+<!-- opening: film logo reveal on black, then a short how-to guide (once per visit; reopen from the home byline) -->
+<style>
+#opening{position:fixed;inset:0;z-index:10001;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,30px);padding:24px;overflow:auto;transition:opacity .7s ease}
+#opening[hidden]{display:none}
+#opening.out{opacity:0;pointer-events:none}
+html.op-on body{overflow:hidden}
+#opening .lg{position:relative;width:min(680px,82vw);aspect-ratio:831/182;flex:none;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+#opening .lg img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:blur(18px) brightness(2.2);transform:scale(1.1);animation:opLogo 2s cubic-bezier(.2,.8,.2,1) .35s forwards}
+#opening .lg .sh{position:absolute;inset:0;-webkit-mask:url(img/logo-kpdh.png) center/100% 100% no-repeat;mask:url(img/logo-kpdh.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,#bdf3ff 52%,transparent 65%) -150% 0/250% 100% no-repeat;animation:opShine 1.3s ease-in-out 2.1s forwards;opacity:.9}
+#opening .lg::after{content:"";position:absolute;left:50%;top:50%;width:120%;height:200%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(120,210,255,.22),transparent 70%);opacity:0;animation:opGlow 2.4s ease 1s forwards;pointer-events:none;z-index:-1}
+#opening .sub{font:500 13px/1.6 "Chiron GoRound TC",sans-serif;letter-spacing:.32em;color:rgba(255,255,255,.7);opacity:0;animation:opUp .9s ease 2.2s forwards;text-align:center}
+#opening .gd{width:min(860px,100%);max-height:0;overflow:hidden;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .7s ease .15s,transform .7s ease .15s,max-height .8s ease}
+#opening.guide .gd{max-height:1400px;overflow:visible;opacity:1;transform:none;pointer-events:auto}
+#opening.guide .lg{transform:scale(.72)}
+#opening .gd h2{font:700 15px/1.4 "Chiron GoRound TC",sans-serif;letter-spacing:.2em;color:#ffc83d;text-align:center;margin:0 0 16px}
+#opening .gd ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#opening .gd li{padding:16px 16px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.75;color:rgba(255,255,255,.82)}
+#opening.guide .gd li{animation:opUp .6s ease backwards}
+#opening.guide .gd li:nth-child(2){animation-delay:.08s}#opening.guide .gd li:nth-child(3){animation-delay:.16s}#opening.guide .gd li:nth-child(4){animation-delay:.24s}
+#opening .gd li b{display:block;font:700 16px/1.4 "Chiron GoRound TC",sans-serif;color:#fff;margin:6px 0 6px}
+#opening .gd li i{font-style:normal;font-size:22px;line-height:1}
+#opening .go{display:block;margin:22px auto 0;padding:12px 30px;border:0;border-radius:99px;background:#ff3d9a;color:#fff;font:700 16px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 24px rgba(255,61,154,.45);transition:transform .2s}
+#opening .go:hover{transform:scale(1.05)}
+#opening .skip{position:absolute;top:16px;right:18px;background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);border-radius:99px;padding:6px 14px;font-size:12.5px;letter-spacing:.1em;cursor:pointer}
+#opening.guide .skip{display:none}
+@keyframes opLogo{to{opacity:1;filter:none;transform:none}}
+@keyframes opShine{to{background-position:150% 0}}
+@keyframes opGlow{50%{opacity:1}to{opacity:.55}}
+@keyframes opUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:860px){#opening .gd ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#opening{justify-content:flex-start;padding-top:56px}#opening .gd ol{grid-template-columns:minmax(0,1fr)}#opening .gd li{padding:12px 14px;font-size:13.5px}#opening .gd li i{float:left;margin:4px 10px 0 0}#opening .gd li b{margin-top:0}#opening.guide .lg{transform:none;width:70vw}}
+@media(prefers-reduced-motion:reduce){#opening *,#opening{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.byline .optour{background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div id="opening" role="dialog" aria-modal="true" aria-label="開場與網站導覽">
+<button class="skip" type="button">略過</button>
+<div class="lg"><img src="img/logo-kpdh.png" alt="KPop Demon Hunters"><span class="sh" aria-hidden="true"></span></div>
+<p class="sub">全球流行文化期末專題</p>
+<div class="gd">
+<h2>怎麼看這個網站</h2>
+<ol>
+<li><i>☰</i><b>五篇文章</b>上方選單依序是電影文本、音樂、發行策略、粉絲商品與整合分析；每頁最下面可以按「下一頁」。手機版點右上角三條線。</li>
+<li><i>✦</i><b>首頁影片</b>在預告片上點一下，會浮現本專題的關鍵字；按「▶ 觀看預告片」可以開聲音看完整版。</li>
+<li><i>♪</i><b>原聲帶</b>點任一首歌開始播放，播放器固定在畫面下方，換頁也會繼續；播歌時網站會換成那首歌的配色。</li>
+<li><i>↻</i><b>互動圖卡</b>文章裡的卡片可以點擊翻面，圖表會在捲動到時出現。右上角「音效」可以關掉點擊音效。</li>
+</ol>
+<button class="go" type="button">開始閱讀</button>
+</div>
+</div>
+<script>
+{const op=document.getElementById('opening');let seen=false;try{seen=sessionStorage.getItem('kpdh-op')==='1'}catch(e){}
+let t1=0;const root=document.documentElement;
+const show=(fresh)=>{op.classList.remove('out','guide');op.hidden=false;root.classList.add('op-on');
+ if(fresh){op.querySelectorAll('.lg img,.lg .sh,.lg,.sub').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''});}
+ clearTimeout(t1);t1=setTimeout(guide,matchMedia('(prefers-reduced-motion: reduce)').matches?200:3300)};
+const guide=()=>{clearTimeout(t1);op.classList.add('guide');op.querySelector('.go').focus({preventScroll:true})};
+const close=()=>{clearTimeout(t1);op.classList.add('out');root.classList.remove('op-on');try{sessionStorage.setItem('kpdh-op','1')}catch(e){}setTimeout(()=>{op.hidden=true},700)};
+op.querySelector('.skip').addEventListener('click',guide);op.querySelector('.go').addEventListener('click',close);
+op.addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(op.hidden||op.classList.contains('out'))return;if(e.key==='Escape')close();else if(e.key==='Enter'&&!op.classList.contains('guide')){e.preventDefault();guide()}});
+const by=document.querySelector('.cover .byline');if(by){const b=document.createElement('button');b.type='button';b.className='optour';b.textContent='重看開場與導覽';b.addEventListener('click',()=>{scrollTo(0,0);show(true)});const s=document.createElement('span');s.append(b);by.append(s)}
+if(/[?&]tour\b/.test(location.search)){show(false);guide()}else if(!seen)show(false);else op.hidden=true;}
+</script>
 <!-- opening effect paused: to restore, uncomment the next line and set INTRO_FX=true -->
 <!-- <div id="intro" aria-hidden="true"><span>點一下略過</span></div> -->
 <div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
