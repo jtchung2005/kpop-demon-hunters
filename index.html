@@ -235,12 +235,14 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .art .hint{font-size:13.5px;color:var(--mute);margin:-6px 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .tags span{font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--acc)}
-.cmp{display:flex;gap:10px;margin:28px 0;align-items:flex-start;padding:16px 16px 10px;border-radius:18px;background:color-mix(in srgb,var(--acc2) 7%,var(--bg))}
+.cmp{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0;align-items:flex-start;padding:16px 16px 10px;border-radius:18px;background:color-mix(in srgb,var(--acc2) 7%,var(--bg))}
 .cmp .scr:focus:not(:focus-visible){outline:none}
 .cmp-arr{flex:none;align-self:stretch;display:flex;align-items:center;color:var(--acc);padding-bottom:36px}
 .cmp figure{margin:0;min-width:0}
 .cmp img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .cmp figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
+.cmp-tip{flex:0 0 100%;margin:0 0 -2px;font:700 14px/1.4 "Chiron GoRound TC",sans-serif;letter-spacing:.08em;color:var(--acc);transition:opacity .4s}
+.cmp:has(.scr.go) .cmp-tip{opacity:0}
 .cmp .scr{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;outline-offset:3px}
 .cmp .scr canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s ease}
 .cmp .scr .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#4a2e14;font:700 17px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.2em;white-space:nowrap;pointer-events:none;text-shadow:0 0 6px rgba(255,250,230,1),0 0 16px rgba(255,236,180,.9);transition:opacity .3s;animation:scrHint 2s ease-in-out infinite}
@@ -471,8 +473,8 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 
 <h3>一、傳統民俗的視覺轉譯</h3>
 <p>電影將許多韓國傳統民俗與民間信仰重新包裝，轉化為奇幻設定與偶像舞台概念。在服飾與藝術原型上，古代獵魔人借鏡韓國傳統民俗歌舞與巫俗意象，保留了寬檐黑帽、五彩珠串與傳統韓服；朝鮮民畫《鵲虎圖》裡的老虎與喜鵲，則被改造成好萊塢動畫標配的動物夥伴。</p>
-<div class="cmp reveal"><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure></div>
-<div class="cmp reveal"><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
+<div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure></div>
+<div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
 <div class="hx reveal">
 <p class="hx-q">找找看：韓國傳統民俗元素出現在哪裡？</p>
@@ -492,7 +494,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 </div>
 <p class="hx-cap">女主角團 HUNTR/X 的造型與武器。把滑鼠移到小圖或人物身上發光的點（手機請點一下），看看它們的對應位置。</p>
 </div>
-<div class="cmp reveal"><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
+<div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
 
 <h3>二、日常飲食與空間的美韓文化拼貼</h3>
@@ -1985,7 +1987,7 @@ const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClient
  const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(110,70,25,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)};
 const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(!sc.querySelector('canvas'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
  if(RM){sc.classList.add('done');return}
- sc.querySelector('.hint')?.remove();x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.6;const pts=[];
+ sc.closest('.cmp').querySelector('.cmp-tip')?.style.setProperty('opacity','0');x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.6;const pts=[];
  for(let r=0;r<rows;r++){const y=(r+.5)*H/rows;const ltr=r%2===0;for(let t=0;t<=1.0001;t+=.02){pts.push([(ltr?t:1-t)*(W+bw)-bw/2,y+Math.sin(t*9+r)*H*.03+(ltr?t:1-t)*H*.06-H*.03])}}
  const dur=1100,t0=performance.now();let last=0;
  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2),n=Math.floor(e*(pts.length-1));
