@@ -262,7 +262,15 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .stg .dot::before{content:"";position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.3);transition:.15s}
 .stg .dot::after{content:"";position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:stgPing 2s infinite}
 .stg .dot:hover::before,.stg .dot.on::before,.stg .dot:focus-visible::before{transform:translate(-50%,-50%) scale(1.2);border-color:var(--acc2)}
-.stg .hide-dots .dot{display:none}
+.stg .dot{opacity:0;transition:opacity .35s}
+.stg .dot.found,.stg .show-all .dot,.stg.editing .dot{opacity:1}
+.stg .dot::after{display:none!important}
+.stg .dot.pop::before{animation:stgFound .6s ease-out}
+@keyframes stgFound{0%{transform:translate(-50%,-50%) scale(.3)}60%{transform:translate(-50%,-50%) scale(1.35)}100%{transform:translate(-50%,-50%) scale(1.2)}}
+.stg-miss{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid rgba(255,255,255,.8);pointer-events:none;animation:stgMiss .5s ease-out forwards;z-index:3}
+@keyframes stgMiss{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.stg-pic{cursor:crosshair}
+.stg-count{font-size:13.5px}
 @keyframes stgPing{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 .stg-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:8px;font:700 13.5px/1.5 "Chiron GoRound TC",sans-serif;white-space:nowrap;transform:translate(-50%,-175%);opacity:0;transition:.15s;z-index:4}
 .stg-tip.show{opacity:1}
@@ -273,7 +281,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .stg-sheet>div:not(.stg-refs):not(.stg-empty){flex:none}
 .stg-empty{height:100%;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;color:var(--mute);font-size:14px;line-height:1.7}
 .stg-empty b{font:700 16px/1.5 "Chiron GoRound TC",sans-serif;color:var(--ink)}
-.stg-empty::before{content:"";width:26px;height:26px;border-radius:50%;border:2.5px solid var(--acc);margin-bottom:6px;animation:stgPing2 2s infinite}
+.stg-empty::before{content:"🔍";font-size:26px;margin-bottom:2px}
 @keyframes stgPing2{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 15%,transparent)}}
 .stg-sheet .close{position:absolute;right:10px;top:10px;border:0;background:var(--tint);color:var(--ink);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;line-height:30px}
 .stg-sheet .close:hover{color:var(--acc)}
@@ -500,10 +508,10 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
 <div class="stg reveal" id="stg-idol">
-<div class="stg-head"><p class="stg-q">找找看：韓國傳統民俗元素出現在哪裡？</p><p class="stg-hint">點選人物身上的小圈圈，右邊會顯示它對應的韓國文化。覺得圈圈擋到服飾，可以按圖片下方的「隱藏亮點」。</p></div>
+<div class="stg-head"><p class="stg-q">找找看：韓國傳統民俗元素出現在哪裡？</p><p class="stg-hint">點選圖中有出現韓國元素之處</p></div>
 <div class="stg-box"><div class="stg-left"><div class="stg-pic"><img class="stg-base" src="img/film-3.jpg" alt="HUNTR/X 三位主角宣傳圖" loading="lazy"><div class="stg-tip"></div></div>
-<div class="stg-legend"><span>圖：HUNTR/X 宣傳劇照（Netflix／Sony Pictures Animation）</span><button type="button" class="stg-toggle">隱藏亮點</button></div><div class="stg-edit"><b>編輯模式：</b>把圈圈拖到正確位置；點一下圈圈選取它，再用下面的滑桿（或在圈圈上滾動滑鼠滾輪）調整大小。全部調好後按「複製座標」，貼給 Claude 即可。<div class="stg-size">選取：<b class="stg-sel">（先點一個圈圈）</b><label>大小 <input type="range" min="1" max="20" step="0.1" value="3.6" disabled> <output>3.6</output></label></div><pre></pre><button type="button" class="stg-copy">複製座標</button> <span class="stg-copied"></span></div></div>
-<div class="stg-sheet" aria-live="polite"><div class="stg-empty"><b>點選左圖人物身上的小圈圈</b><span>這裡會顯示它對應的韓國傳統元素和真實照片。</span></div></div></div>
+<div class="stg-legend"><span>圖：HUNTR/X 宣傳劇照（Netflix／Sony Pictures Animation）</span><button type="button" class="stg-toggle">顯示全部亮點</button></div><div class="stg-edit"><b>編輯模式：</b>把圈圈拖到正確位置；點一下圈圈選取它，再用下面的滑桿（或在圈圈上滾動滑鼠滾輪）調整大小。全部調好後按「複製座標」，貼給 Claude 即可。<div class="stg-size">選取：<b class="stg-sel">（先點一個圈圈）</b><label>大小 <input type="range" min="1" max="20" step="0.1" value="3.6" disabled> <output>3.6</output></label></div><pre></pre><button type="button" class="stg-copy">複製座標</button> <span class="stg-copied"></span></div></div>
+<div class="stg-sheet" aria-live="polite"><div class="stg-empty"><b>找找看流蘇在哪裡？</b><span class="stg-count">已找到 0／6</span></div></div></div>
 </div>
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
@@ -2019,18 +2027,19 @@ addEventListener('hashchange',()=>setTimeout(()=>all.forEach(sc=>{if(!sc.classLi
  {x:31.8,y:28.5,r:4.8,label:'佐伊｜衣領',title:'領口鑲邊（깃）',ko:'Git',rows:[['韓國原型','韓服上衣（저고리）領口的鑲邊。'],['電影中的對應','佐伊的衣領。']],imgs:[{src:'img/stg-ref-git.jpg',cap:'韓服領口',t:'kr'}]},
  {x:51.4,y:22.8,r:7.8,label:'魯米｜衣服',title:'丹青（단청）紋樣',ko:'Dancheong',rows:[['韓國原型','韓國傳統宮殿、寺廟建築上的彩繪紋樣。'],['電影中的對應','魯米衣服上的紋樣刺繡。']],imgs:[{src:'img/stg-ref-dancheong.jpg',cap:'丹青彩繪',t:'kr'}]},
  {x:43,y:41.7,r:6.6,label:'魯米｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','魯米的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
+ {x:67.4,y:26,r:6.5,label:'米拉｜衣服',title:'丹青（단청）紋樣',ko:'Dancheong',rows:[['韓國原型','韓國傳統宮殿、寺廟建築上的彩繪紋樣。'],['電影中的對應','米拉上衣上的紋樣圖案。']],imgs:[{src:'img/stg-ref-dancheong.jpg',cap:'丹青彩繪',t:'kr'}]},
  {x:69.3,y:45,r:7.7,label:'米拉｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','米拉的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]}];
 const root=document.getElementById('stg-idol');if(root){const pic=root.querySelector('.stg-pic'),sheet=root.querySelector('.stg-sheet'),tip=root.querySelector('.stg-tip'),tg=root.querySelector('.stg-toggle');
 const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const setPW=()=>pic.style.setProperty('--pw',pic.clientWidth+'px');setPW();if(window.ResizeObserver)new ResizeObserver(setPW).observe(pic);else addEventListener('resize',setPW);
-const EMPTY=sheet.innerHTML;const close=()=>{sheet.classList.remove('open');sheet.innerHTML=EMPTY;pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
+let EMPTY=sheet.innerHTML;const count=()=>{const n=pic.querySelectorAll('.dot.found').length;EMPTY=EMPTY.replace(/已找到 \d+／\d+|全部找到了！/,n>=STAGE.length?'全部找到了！':`已找到 ${n}／${STAGE.length}`)};const close=()=>{sheet.classList.remove('open');sheet.innerHTML=EMPTY;pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
 const open=s=>{sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button><div><h4>${E(s.title)}</h4><div class="ko">${E(s.ko)}</div><dl>${s.rows.map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl></div><div class="stg-refs">${s.imgs.map(i=>`<figure class="stg-ref"><img src="${i.src}" alt="${E(i.cap)}"><figcaption>${E(i.cap)}</figcaption></figure>`).join('')}</div>`;
  sheet.classList.add('open');sheet.querySelector('.close').addEventListener('click',close);
  sheet.scrollTop=0;const r=sheet.getBoundingClientRect();if(r.top>innerHeight-120)setTimeout(()=>sheet.scrollIntoView({block:'nearest',behavior:'smooth'}),120)};
 STAGE.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='dot';b.style.left=s.x+'%';b.style.top=s.y+'%';if(s.r)b.style.setProperty('--ring',s.r);b.setAttribute('aria-label',s.label+'：'+s.title);
  const showTip=()=>{tip.textContent=s.label;tip.style.left=s.x+'%';tip.style.top=s.y+'%';tip.classList.add('show')};
- b.addEventListener('mouseenter',showTip);b.addEventListener('focus',showTip);b.addEventListener('mouseleave',()=>{if(!b.classList.contains('on'))tip.classList.remove('show')});
- b.addEventListener('click',e=>{e.stopPropagation();if(b.classList.contains('on')){close();return}open(s);showTip();pic.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d===b))});
+ const vis=()=>b.classList.contains('found')||pic.classList.contains('show-all')||root.classList.contains('editing');b.addEventListener('mouseenter',()=>{if(vis())showTip()});b.addEventListener('focus',()=>{if(vis())showTip()});b.addEventListener('mouseleave',()=>{if(!b.classList.contains('on'))tip.classList.remove('show')});
+ b.addEventListener('click',e=>{e.stopPropagation();if(!b.classList.contains('found')){b.classList.add('found','pop');setTimeout(()=>b.classList.remove('pop'),650);count()}else if(b.classList.contains('on')){close();return}open(s);showTip();pic.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d===b))});
  pic.insertBefore(b,tip)});
 /* edit mode (?edit=1): drag rings to reposition, resize the selected ring, then copy the values */
 if(/[?&]edit=1\b/.test(location.search)){root.classList.add('editing');const pre=root.querySelector('.stg-edit pre');const dots=[...pic.querySelectorAll('.dot')];
@@ -2048,7 +2057,8 @@ if(/[?&]edit=1\b/.test(location.search)){root.classList.add('editing');const pre
    STAGE[i].x=+x.toFixed(1);STAGE[i].y=+y.toFixed(1);b.style.left=STAGE[i].x+'%';b.style.top=STAGE[i].y+'%';tip.textContent=`${STAGE[i].label}  x:${STAGE[i].x} y:${STAGE[i].y}`;tip.style.left=b.style.left;tip.style.top=b.style.top;tip.classList.add('show');dump()});
   const up=()=>{on=false;b.classList.remove('drag')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
  root.querySelector('.stg-copy').addEventListener('click',()=>{const t=pre.textContent;const ok=()=>{root.querySelector('.stg-copied').textContent='已複製！'};(navigator.clipboard?navigator.clipboard.writeText(t).then(ok,()=>{}):Promise.resolve());const g=getSelection();const rg=document.createRange();rg.selectNodeContents(pre);g.removeAllRanges();g.addRange(rg);try{document.execCommand('copy');ok()}catch(_){}})}
-tg.addEventListener('click',()=>{const h=pic.classList.toggle('hide-dots');tg.textContent=h?'顯示亮點':'隱藏亮點';tip.classList.remove('show')});
+tg.addEventListener('click',()=>{const on=pic.classList.toggle('show-all');tg.textContent=on?'關閉亮點':'顯示全部亮點';if(!on){pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('found'));count();close()}tip.classList.remove('show')});
+pic.addEventListener('click',e=>{if(e.target.closest('.dot')||root.classList.contains('editing'))return;const r=pic.getBoundingClientRect();const m=document.createElement('span');m.className='stg-miss';m.style.left=(e.clientX-r.left)+'px';m.style.top=(e.clientY-r.top)+'px';pic.append(m);setTimeout(()=>m.remove(),550)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});}}
 /* opening Laser Flow, then reveal the site */
 {const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&INTRO_FX&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
