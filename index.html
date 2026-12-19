@@ -805,9 +805,10 @@ html.op-on body{overflow:hidden}
 @keyframes opGlow{50%{opacity:1}to{opacity:.55}}
 @keyframes opUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* spotlight tour */
-#tour{position:fixed;inset:0;z-index:10000}
+#tour{position:fixed;inset:0;z-index:10000;pointer-events:none}
 #tour[hidden]{display:none}
-#tour .blk{position:absolute;inset:0}
+#tour .blk{position:absolute;inset:0;pointer-events:auto}
+#tour .tip{pointer-events:auto}
 #tour .spot{position:fixed;border-radius:18px;box-shadow:0 0 36px 14px rgba(255,236,190,.38),0 0 0 200vmax rgba(0,0,0,.7);pointer-events:none;animation:tPulse 2.4s ease-in-out infinite}
 #tour .spot.mv{transition:top .45s cubic-bezier(.3,.9,.3,1),left .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1),height .45s cubic-bezier(.3,.9,.3,1)}
 #tour .tip{position:fixed;width:min(340px,calc(100vw - 24px));padding:18px 20px 16px;border-radius:16px;background:#fff;color:#161616;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:opacity .25s}
@@ -841,15 +842,16 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const phone=()=>
 let seen=false;try{seen=sessionStorage.getItem('kpdh-op')==='1'}catch(e){}
 const STEPS=[
  {el:()=>phone()?document.getElementById('burger'):document.getElementById('links'),t:'章節選單',d:()=>phone()?'點這裡打開選單，五篇文章依序是電影文本、音樂、發行策略、粉絲商品與整合分析。':'五篇文章依序是電影文本、音樂、發行策略、粉絲商品與整合分析。每頁最下面也可以按「下一頁」接著讀。'},
- {el:()=>document.querySelector('.fig.bleed'),t:'首頁預告片',d:()=>'在影片上點一下，會浮現本專題的關鍵字；按左下角「▶ 觀看預告片」可以開聲音看完整版。'},
+ {el:()=>document.querySelector('.fig.bleed .ph')||document.querySelector('.fig.bleed'),live:true,pad:0,t:'首頁預告片',d:()=>'現在就試試看：在影片上點一下，會浮現本專題的關鍵字。按左下角「▶ 觀看預告片」可以開聲音看完整版。'},
  {el:()=>document.querySelector('.toc'),t:'文章目錄',d:()=>'不知道從哪裡開始？從這份目錄挑一篇，每篇都有一句話的重點介紹。'},
  {el:()=>phone()?document.getElementById('burger'):document.querySelector('#links a[href="#music"]'),t:'原聲帶',d:()=>(phone()?'選單裡的「原聲帶」':'這裡')+'可以點歌播放。播放器會固定在畫面下方，換頁也會繼續播，網站還會換成那首歌的配色。'},
- {el:()=>document.getElementById('sfx'),t:'音效開關',d:()=>'網站的點擊音效可以在這裡關掉或打開。導覽結束了，按「開始閱讀」進入網站。'}
+ {el:()=>document.getElementById('sfx'),live:true,t:'音效開關',d:()=>'網站的點擊音效可以在這裡關掉或打開。導覽結束了，按「開始閱讀」進入網站。'}
 ];
-let i=0,t1=0;const spot=tr.querySelector('.spot'),tip=tr.querySelector('.tip'),pv=tr.querySelector('.pv'),nx=tr.querySelector('.nx');
-const place=()=>{const s=STEPS[i],el=s.el();if(!el)return;const r=el.getBoundingClientRect(),pad=8,vw=innerWidth,vh=innerHeight;
+let i=0,t1=0;const blk=tr.querySelector('.blk'),spot=tr.querySelector('.spot'),tip=tr.querySelector('.tip'),pv=tr.querySelector('.pv'),nx=tr.querySelector('.nx');
+const place=()=>{const s=STEPS[i],el=s.el();if(!el)return;const r=el.getBoundingClientRect(),pad=s.pad??8,vw=innerWidth,vh=innerHeight;
  const top=Math.max(4,r.top-pad),left=Math.max(4,r.left-pad),w=Math.min(vw-8,r.width+pad*2),h=Math.min(vh-8,r.bottom+pad-top);
  Object.assign(spot.style,{top:top+'px',left:left+'px',width:w+'px',height:h+'px'});
+ const vis=spot.getBoundingClientRect();blk.style.clipPath=s.live?`path(evenodd,'M0 0H${vw}V${vh}H0Z M${vis.left} ${vis.top}H${vis.right}V${vis.bottom}H${vis.left}Z')`:'none';
  const tw=tip.offsetWidth,th=tip.offsetHeight;let ty=top+h+14;if(ty+th>vh-10)ty=top-th-14;if(ty<10)ty=vh-th-16;
  let tx=Math.min(Math.max(12,r.left+r.width/2-tw/2),vw-tw-12);tip.style.top=ty+'px';tip.style.left=tx+'px'};
 const go=k=>{i=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[i];tip.classList.add('fade');
@@ -859,6 +861,7 @@ const go=k=>{i=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[i];tip.class
  if(!scrolled){spot.classList.add('mv');place()}clearTimeout(t1);t1=setTimeout(()=>{if(scrollX)scrollTo(0,scrollY);spot.classList.remove('mv');place();tip.classList.remove('fade');nx.focus({preventScroll:true})},RM?0:500)};
 let raf=0;const track=()=>{if(tr.hidden){raf=0;return}if(!spot.classList.contains('mv'))place();raf=requestAnimationFrame(track)};
 const endTour=()=>{tr.hidden=true;root.classList.remove('op-on');try{sessionStorage.setItem('kpdh-op','1')}catch(e){}scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+document.addEventListener('click',e=>{if(!tr.hidden&&e.target.closest&&e.target.closest('.tbtn')){tr.hidden=true;root.classList.remove('op-on');try{sessionStorage.setItem('kpdh-op','1')}catch(_){}}},true);
 const startTour=()=>{if(location.hash&&location.hash!=='#home'&&location.hash!=='#')location.hash='#home';scrollTo(0,0);root.classList.add('op-on');tr.hidden=false;go(0);if(!raf)raf=requestAnimationFrame(track)};
 nx.addEventListener('click',()=>i===STEPS.length-1?endTour():go(i+1));pv.addEventListener('click',()=>go(i-1));tr.querySelector('.end').addEventListener('click',endTour);
 tr.addEventListener('pointerdown',e=>e.stopPropagation());op.addEventListener('pointerdown',e=>e.stopPropagation());
