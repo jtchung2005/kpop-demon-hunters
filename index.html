@@ -788,7 +788,8 @@ footer{border-top:2px solid var(--ink);max-width:1080px;margin:0 auto;padding:18
 </div>
 <div class="mhint" id="mhint" role="status" hidden><span>背景正在播放〈Golden〉。不想聽的話，可以在下方播放器暫停，或按 ✕ 關閉音樂。</span><button type="button" aria-label="知道了">知道了</button></div>
 <div class="tmodal" id="tmodal" role="dialog" aria-modal="true" aria-label="KPop Demon Hunters 官方預告片" hidden><div class="box"><button class="x" type="button">關閉 ✕</button><div class="slot"></div><p class="src">來源：Netflix 官方 YouTube 頻道〈KPop Demon Hunters | Official Trailer〉・<a href="https://www.youtube.com/watch?v=AzCAwdp1uIQ" target="_blank" rel="noopener">在 YouTube 觀看</a></p></div></div>
-<div id="intro" aria-hidden="true"><span>點一下略過</span></div>
+<!-- opening effect paused: to restore, uncomment the next line and set INTRO_FX=true -->
+<!-- <div id="intro" aria-hidden="true"><span>點一下略過</span></div> -->
 <div class="songbg" id="songbg" aria-hidden="true"><div class="sbm" id="sbm"></div><canvas id="glit"></canvas><div class="veil"></div></div>
 <div class="glowframe" aria-hidden="true"></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -1720,14 +1721,16 @@ const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEac
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();if(e.data===1||e.data===2)dispatchEvent(new CustomEvent('kpdh-music',{detail:e.data===1}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
 const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
+/* site switches: set to true to bring back the opening effect / play Golden on arrival */
+const INTRO_FX=false,AUTO_MUSIC=false;
 /* open with Golden: try autoplay; browsers that block sound start it on the first click or key press */
-{const PHONE=matchMedia('(max-width:700px)').matches||!(!location.hash||location.hash==='#'||location.hash==='#home');let kick=!PHONE;window.__kpdhMuted=false;
+{const PHONE=matchMedia('(max-width:700px)').matches||!(!location.hash||location.hash==='#'||location.hash==='#home');let kick=AUTO_MUSIC&&!PHONE;window.__kpdhMuted=false;
 /* phones block sound autoplay: if Golden has not started, start it muted, then turn sound on at the first tap */
 const first=e=>{if(!kick)return;if(e.target&&e.target.closest&&e.target.closest('#dock,#drawer,#sfx,#mhint'))return;kick=false;
 if(ready){if(window.__kpdhMuted){player.unMute();player.setVolume(100);window.__kpdhMuted=false;dispatchEvent(new CustomEvent('kpdh-unmuted'))}if(!playing)player.playVideo();}else pending=0;};
 ['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
 $('dclose').addEventListener('click',()=>{kick=false});addEventListener('kpdh-pause',()=>{kick=false;if(ready&&playing)player.pauseVideo()});
-if(!PHONE)setTimeout(()=>go(0),400);
+if(AUTO_MUSIC&&!PHONE)setTimeout(()=>go(0),400);
 const fallback=()=>{if(!kick||playing)return;if(!ready){setTimeout(fallback,500);return;}player.mute();player.playVideo();window.__kpdhMuted=true;dispatchEvent(new CustomEvent('kpdh-muted'))};
 if(!PHONE)setTimeout(fallback,2600);}
 [...ol.querySelectorAll('button'),...dl.querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur&&ready){dock.hidden=false;document.body.classList.add('has-dock');if(dock.hidden===false&&!playing)player.playVideo();else player.pauseVideo();ui();return;}go(i)});
@@ -1832,7 +1835,7 @@ const sync=()=>{if(on()&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-song']});addEventListener('resize',()=>{if(raf)size()});sync();}}
 
 /* opening Laser Flow, then reveal the site */
-{const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
+{const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&INTRO_FX&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
 const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};
 el.addEventListener('click',end);setTimeout(end,3000);}else if(el){el.remove()}}
