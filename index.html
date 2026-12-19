@@ -2006,11 +2006,12 @@ const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClient
  const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(110,70,25,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)};
 const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(!sc.querySelector('canvas'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
  if(RM){sc.classList.add('done');return}
- sc.closest('.cmp').querySelector('.cmp-tip')?.style.setProperty('opacity','0');x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.6;const pts=[];
+ sc.closest('.cmp').querySelector('.cmp-tip')?.style.setProperty('opacity','0');x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle=x.strokeStyle='#000';/* paint() leaves a vignette gradient (transparent in the middle) as fillStyle; erasing with it left a round patch */
+ const rows=4,bw=H/rows*1.6;const pts=[];x.lineCap=x.lineJoin='round';x.lineWidth=H/rows*1.5;/* solid core under the ragged brush so neighbouring rows always overlap */
  for(let r=0;r<rows;r++){const y=(r+.5)*H/rows;const ltr=r%2===0;for(let t=0;t<=1.0001;t+=.02){pts.push([(ltr?t:1-t)*(W+bw)-bw/2,y+Math.sin(t*9+r)*H*.03+(ltr?t:1-t)*H*.06-H*.03])}}
  const dur=1100,t0=performance.now();let last=0;
  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2),n=Math.floor(e*(pts.length-1));
-  for(let k=last;k<=n;k++){const [px,py]=pts[k];for(let j=0;j<6;j++){const rr=bw*(.4+Math.random()*.2);x.beginPath();x.ellipse(px+(Math.random()-.5)*bw*.25,py+(Math.random()-.5)*bw*.3,rr*1.15,rr*.85,(Math.random()-.5)*.6,0,7);x.fill()}
+  for(let k=last;k<=n;k++){const [px,py]=pts[k];if(k>0&&pts[k-1][1]!==undefined&&Math.abs(pts[k-1][0]-px)<bw){x.beginPath();x.moveTo(pts[k-1][0],pts[k-1][1]);x.lineTo(px,py);x.stroke()}for(let j=0;j<6;j++){const rr=bw*(.4+Math.random()*.2);x.beginPath();x.ellipse(px+(Math.random()-.5)*bw*.25,py+(Math.random()-.5)*bw*.3,rr*1.15,rr*.85,(Math.random()-.5)*.6,0,7);x.fill()}
    for(let j=0;j<3;j++){x.beginPath();x.arc(px+(Math.random()-.5)*bw,py+(Math.random()-.5)*bw*.9,bw*.06*Math.random(),0,7);x.fill()}}
   last=n+1;if(p<1)requestAnimationFrame(step);else finish()};
  const finish=()=>{if(sc.classList.contains('done'))return;x.clearRect(0,0,W,H);sc.classList.add('done');setTimeout(()=>c.remove(),600)};
