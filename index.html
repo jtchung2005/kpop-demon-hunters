@@ -2251,7 +2251,8 @@ m.querySelector('.x').onclick=close;m.addEventListener('click',e=>{if(e.target==
 mount();}
 
 /* animated cat cursor (mouse/trackpad only) */
-{if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('div');c.id='kcur';c.setAttribute('aria-hidden','true');c.innerHTML='<img src="img/cursor.png" alt="">';document.body.append(c);const im=c.firstChild;document.documentElement.classList.add('kcur');let hov=false;
+{const CAT_CURSOR=false;/* paused: set true to bring the cat cursor back */
+if(CAT_CURSOR&&matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('div');c.id='kcur';c.setAttribute('aria-hidden','true');c.innerHTML='<img src="img/cursor.png" alt="">';document.body.append(c);const im=c.firstChild;document.documentElement.classList.add('kcur');let hov=false;
 const HOV='a,button,[role=tab],.ccard,label,summary,.fc';
 addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;const h=!!(e.target.closest&&e.target.closest(HOV));if(h!==hov){hov=h;c.classList.toggle('hov',h);im.src=h?'img/cursor-hover.png':'img/cursor.png'}const ox=h?9:8,oy=h?14:12;c.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;c.classList.add('on');c.classList.add('mv');clearTimeout(window.__kmv);window.__kmv=setTimeout(()=>c.classList.remove('mv'),220)},{passive:true});
 document.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('blur',()=>c.classList.remove('on'));
