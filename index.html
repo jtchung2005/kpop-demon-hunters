@@ -250,46 +250,47 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .cmp .scr.done canvas{opacity:0;pointer-events:none}
 @keyframes scrHint{50%{text-shadow:0 0 10px rgba(255,252,238,1),0 0 28px rgba(255,226,150,1)}}
 @media(max-width:520px){.cmp{gap:4px}.cmp-arr svg{width:20px}.cmp figcaption{font-size:12.5px}.cmp .scr .hint{font-size:14px}}
-/* find-the-element stage (layout and colours from the group's chapter draft) */
-.stg{--sbg:#0b0a1f;--scard:rgba(255,255,255,.06);--sline:rgba(255,255,255,.14);--stext:#ecebff;--smuted:#a9a6d6;--spink:#ff5fa8;--scyan:#4ee3ff;--sgold:#ffd166;--sviolet:#9b6bff;
- position:relative;width:min(1120px,96vw);margin:40px 0 40px calc(50% - min(1120px,96vw)/2);padding:22px clamp(14px,2.4vw,26px) 24px;border-radius:22px;color:var(--stext);
- background:var(--sbg);background-image:radial-gradient(700px 380px at 10% -10%,rgba(155,107,255,.38),transparent 60%),radial-gradient(600px 380px at 100% 10%,rgba(255,95,168,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(78,227,255,.14),transparent 60%)}
-.stg-q{font:900 clamp(19px,2.4vw,26px)/1.4 "Chiron GoRound TC","Noto Sans TC",sans-serif!important;margin:0 0 6px!important;background:linear-gradient(90deg,#fff,var(--spink) 60%,var(--sviolet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stg-hint{font-size:14px!important;line-height:1.7!important;color:var(--smuted);margin:0 0 14px!important}
-.stg-box{border:1px solid var(--sline);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.stg-pic{position:relative}
-.stg-base{display:block;width:100%;height:auto}
-.stg .dot{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%;outline:none;z-index:2}
-.stg .dot::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(0,0,0,.35);transition:.15s}
-.stg .dot::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:stgPing 2s infinite}
-.stg .dot:hover::before,.stg .dot.on::before,.stg .dot:focus-visible::before{width:36px;height:36px;margin:-18px 0 0 -18px;border-color:var(--sgold)}
+/* find-the-element stage: picture on the left, matching Korean element on the right */
+.stg{position:relative;width:min(1120px,96vw);margin:40px 0 40px calc(50% - min(1120px,96vw)/2);padding:20px clamp(14px,2.2vw,24px) 22px;border-radius:18px;background:var(--tint)}
+.stg-q{font:700 clamp(18px,2.2vw,22px)/1.5 "Chiron GoRound TC",sans-serif!important;color:var(--ink);margin:0 0 4px!important}
+.stg-hint{font-size:14px!important;line-height:1.7!important;color:var(--mute);margin:0 0 14px!important}
+.stg-box{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.stg-left{min-width:0}
+.stg-pic{position:relative;border-radius:12px;overflow:hidden;background:#000}
+.stg-base{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);object-fit:contain;margin:0 auto}
+.stg .dot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%;outline:none;z-index:2}
+.stg .dot::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.3);transition:.15s}
+.stg .dot::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:stgPing 2s infinite}
+.stg .dot:hover::before,.stg .dot.on::before,.stg .dot:focus-visible::before{width:34px;height:34px;margin:-17px 0 0 -17px;border-color:var(--acc2)}
 .stg .hide-dots .dot{display:none}
 @keyframes stgPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
-.stg-tip{position:absolute;pointer-events:none;background:rgba(10,9,30,.92);border:1px solid var(--sline);padding:3px 12px;border-radius:8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-175%);opacity:0;transition:.15s;z-index:4;color:var(--stext)}
+.stg-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:8px;font:700 13.5px/1.5 "Chiron GoRound TC",sans-serif;white-space:nowrap;transform:translate(-50%,-175%);opacity:0;transition:.15s;z-index:4}
 .stg-tip.show{opacity:1}
-.stg-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:13px;color:var(--smuted);background:rgba(10,9,30,.92);border-top:1px solid var(--sline)}
-.stg-legend button{font:inherit;font-size:12.5px;color:var(--stext);background:var(--scard);border:1px solid var(--sline);border-radius:99px;padding:3px 14px;cursor:pointer}
-.stg-legend button:hover{border-color:var(--sgold)}
-/* details panel: opens under the picture (never covers it, so it can't overflow on narrow screens) */
-.stg-sheet{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:22px;padding:0 22px;max-height:0;overflow:hidden;background:rgba(10,9,30,.96);transition:max-height .45s ease,padding .45s ease}
-.stg-sheet.open{max-height:1400px;padding:20px 22px 22px;border-top:1px solid var(--sline)}
-.stg-sheet .close{position:absolute;right:12px;top:12px;border:0;background:var(--scard);color:var(--stext);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:32px}
-.stg-sheet .close:hover{background:rgba(255,255,255,.14)}
-.stg-sheet .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 12px;border-radius:99px;color:#12102e;background:var(--sgold)}
-.stg-sheet h4{margin:10px 0 0;font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:#fff}
-.stg-sheet .ko{color:var(--smuted);font-size:14px;margin-bottom:8px}
-.stg-sheet dl{display:grid;gap:10px;margin:8px 0 0}
-.stg-sheet dt{font-size:13px;font-weight:700;color:var(--spink);letter-spacing:.1em}
-.stg-sheet dd{margin:2px 0 0;font-size:15.5px;line-height:1.75;color:var(--stext)}
-.stg-refs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-content:start;padding-right:30px}
-.stg-ref{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--sline);background:#000}
+.stg-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.stg-legend button{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:3px 14px;cursor:pointer}
+.stg-legend button:hover{border-color:var(--acc);color:var(--acc)}
+.stg-sheet{position:relative;min-width:0;background:var(--bg);border-radius:12px;padding:18px 18px 16px;align-self:stretch;max-height:calc(100vh - 190px);overflow:auto}
+.stg-empty{height:100%;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;color:var(--mute);font-size:14px;line-height:1.7}
+.stg-empty b{font:700 16px/1.5 "Chiron GoRound TC",sans-serif;color:var(--ink)}
+.stg-empty::before{content:"";width:26px;height:26px;border-radius:50%;border:2.5px solid var(--acc);margin-bottom:6px;animation:stgPing2 2s infinite}
+@keyframes stgPing2{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 15%,transparent)}}
+.stg-sheet .close{position:absolute;right:10px;top:10px;border:0;background:var(--tint);color:var(--ink);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;line-height:30px}
+.stg-sheet .close:hover{color:var(--acc)}
+.stg-sheet .tag{display:inline-block;font:700 12px/1.6 "Chiron GoRound TC",sans-serif;padding:1px 10px;border-radius:99px;color:#fff;background:var(--acc)}
+.stg-sheet h4{margin:8px 34px 0 0;font:700 clamp(18px,1.8vw,21px)/1.4 "Chiron GoRound TC",sans-serif;color:var(--ink)}
+.stg-sheet .ko{color:var(--mute);font-size:13.5px;margin-bottom:6px}
+.stg-sheet dl{display:grid;gap:8px;margin:6px 0 12px}
+.stg-sheet dt{font:700 12.5px/1.5 "Chiron GoRound TC",sans-serif;color:var(--acc);letter-spacing:.08em}
+.stg-sheet dd{margin:1px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.stg-refs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.stg-ref{margin:0;border-radius:10px;overflow:hidden;background:var(--tint)}
 .stg-ref img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.stg-ref figcaption{border:0!important;margin:0!important;padding:6px 12px!important;font-size:13px;line-height:1.5;color:var(--smuted);background:rgba(10,9,30,.92)}
-.stg-ref .tag{font-size:11.5px;padding:0 8px;margin-right:6px;vertical-align:1px}
-.stg-ref .tag.film{background:var(--spink)}
-@media(max-width:860px){.stg-sheet{grid-template-columns:minmax(0,1fr)}.stg-refs{padding-right:0}}
-@media(max-width:520px){.stg{padding:16px 10px 18px;border-radius:16px}.stg .dot{width:40px;height:40px;margin:-20px 0 0 -20px}.stg .dot::before,.stg .dot::after{width:18px;height:18px;margin:-9px 0 0 -9px}.stg .dot:hover::before,.stg .dot.on::before{width:24px;height:24px;margin:-12px 0 0 -12px}.stg-sheet.open{padding:16px 14px 18px}.stg-refs{grid-template-columns:minmax(0,1fr)}.stg-tip{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){.stg .dot::after{animation:none}.stg-sheet{transition:none}}
+.stg-ref figcaption{border:0!important;margin:0!important;padding:5px 8px!important;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.stg-ref .tag{font-size:11px;padding:0 7px;margin-right:5px;vertical-align:1px;background:var(--acc2t)}
+.stg-ref .tag.film{background:var(--acc)}
+@media(max-width:860px){.stg-box{grid-template-columns:minmax(0,1fr)}.stg-sheet{max-height:none}.stg-base{max-height:none}.stg-empty{min-height:110px}}
+@media(max-width:520px){.stg{padding:14px 10px 16px;border-radius:14px}.stg .dot{width:38px;height:38px;margin:-19px 0 0 -19px}.stg .dot::before,.stg .dot::after{width:18px;height:18px;margin:-9px 0 0 -9px}.stg .dot:hover::before,.stg .dot.on::before{width:24px;height:24px;margin:-12px 0 0 -12px}.stg-sheet{padding:14px}.stg-tip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.stg .dot::after,.stg-empty::before{animation:none}}
 .af{margin:28px 0}
 .af img,.pair img,.trio img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .af figcaption,.pair figcaption,.trio figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
@@ -490,10 +491,10 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
 <div class="stg reveal" id="stg-idol">
-<div class="stg-head"><p class="stg-q">找找看：韓國傳統民俗元素出現在哪裡？</p><p class="stg-hint">▶ 點選人物身上的小圈圈，看看它對應的韓國文化。覺得圈圈擋到服飾，可以按圖片下方的「隱藏亮點」。</p></div>
-<div class="stg-box"><div class="stg-pic"><img class="stg-base" src="img/film-3.jpg" alt="HUNTR/X 三位主角宣傳圖" loading="lazy"><div class="stg-tip"></div></div>
-<div class="stg-sheet" aria-live="polite"></div>
+<div class="stg-head"><p class="stg-q">找找看：韓國傳統民俗元素出現在哪裡？</p><p class="stg-hint">點選人物身上的小圈圈，右邊會顯示它對應的韓國文化。覺得圈圈擋到服飾，可以按圖片下方的「隱藏亮點」。</p></div>
+<div class="stg-box"><div class="stg-left"><div class="stg-pic"><img class="stg-base" src="img/film-3.jpg" alt="HUNTR/X 三位主角宣傳圖" loading="lazy"><div class="stg-tip"></div></div>
 <div class="stg-legend"><span>圖：HUNTR/X 宣傳劇照（Netflix／Sony Pictures Animation）</span><button type="button" class="stg-toggle">隱藏亮點</button></div></div>
+<div class="stg-sheet" aria-live="polite"><div class="stg-empty"><b>點選左圖人物身上的小圈圈</b><span>這裡會顯示它對應的韓國傳統元素和真實照片。</span></div></div></div>
 </div>
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
@@ -2012,10 +2013,10 @@ addEventListener('hashchange',()=>setTimeout(()=>all.forEach(sc=>{if(!sc.classLi
  {x:69,y:46,label:'右｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','右邊女生的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]}];
 const root=document.getElementById('stg-idol');if(root){const pic=root.querySelector('.stg-pic'),sheet=root.querySelector('.stg-sheet'),tip=root.querySelector('.stg-tip'),tg=root.querySelector('.stg-toggle');
 const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const close=()=>{sheet.classList.remove('open');pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
+const EMPTY=sheet.innerHTML;const close=()=>{sheet.classList.remove('open');sheet.innerHTML=EMPTY;pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
 const open=s=>{sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button><div><span class="tag">韓國文化</span><h4>${E(s.title)}</h4><div class="ko">${E(s.ko)}</div><dl>${s.rows.map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl></div><div class="stg-refs">${s.imgs.map(i=>`<figure class="stg-ref"><img src="${i.src}" alt="${E(i.cap)}"><figcaption><span class="tag ${i.t==='film'?'film':''}">${i.t==='film'?'電影畫面':'韓國真實圖片'}</span>${E(i.cap)}</figcaption></figure>`).join('')}</div>`;
  sheet.classList.add('open');sheet.querySelector('.close').addEventListener('click',close);
- const r=sheet.getBoundingClientRect();if(r.top>innerHeight-120)setTimeout(()=>sheet.scrollIntoView({block:'nearest',behavior:'smooth'}),120)};
+ sheet.scrollTop=0;const r=sheet.getBoundingClientRect();if(r.top>innerHeight-120)setTimeout(()=>sheet.scrollIntoView({block:'nearest',behavior:'smooth'}),120)};
 STAGE.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='dot';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.label+'：'+s.title);
  const showTip=()=>{tip.textContent=s.label;tip.style.left=s.x+'%';tip.style.top=s.y+'%';tip.classList.add('show')};
  b.addEventListener('mouseenter',showTip);b.addEventListener('focus',showTip);b.addEventListener('mouseleave',()=>{if(!b.classList.contains('on'))tip.classList.remove('show')});
