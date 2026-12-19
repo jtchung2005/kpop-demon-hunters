@@ -235,18 +235,18 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .art .hint{font-size:13.5px;color:var(--mute);margin:-6px 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .tags span{font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--acc)}
-.cmp{display:flex;gap:12px;margin:28px 0;align-items:flex-start}
+.cmp{display:flex;gap:10px;margin:28px 0;align-items:flex-start}
+.cmp-arr{flex:none;align-self:stretch;display:flex;align-items:center;color:var(--acc);padding-bottom:36px}
 .cmp figure{margin:0;min-width:0}
 .cmp img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .cmp figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
 .cmp .scr{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;outline-offset:3px}
 .cmp .scr canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s ease}
-.cmp .scr .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 15px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.12em;white-space:nowrap;pointer-events:none;transition:opacity .3s;animation:scrHint 1.8s ease-in-out infinite}
-.cmp .scr .hint i{font-style:normal;color:#ffc83d}
+.cmp .scr .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:700 17px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.2em;white-space:nowrap;pointer-events:none;text-shadow:0 0 6px rgba(255,236,190,.9),0 0 16px rgba(255,200,61,.6);transition:opacity .3s;animation:scrHint 2s ease-in-out infinite}
 .cmp .scr.done{cursor:default}.cmp .scr.go .hint,.cmp .scr.done .hint{opacity:0;animation:none}
 .cmp .scr.done canvas{opacity:0;pointer-events:none}
-@keyframes scrHint{50%{box-shadow:0 0 18px rgba(255,200,61,.45);border-color:rgba(255,200,61,.7)}}
-@media(max-width:520px){.cmp{gap:8px}.cmp figcaption{font-size:12.5px}.cmp .scr .hint{font-size:13px;padding:7px 12px}}
+@keyframes scrHint{50%{text-shadow:0 0 10px rgba(255,236,190,1),0 0 26px rgba(255,200,61,.85)}}
+@media(max-width:520px){.cmp{gap:4px}.cmp-arr svg{width:20px}.cmp figcaption{font-size:12.5px}.cmp .scr .hint{font-size:14px}}
 .af{margin:28px 0}
 .af img,.pair img,.trio img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .af figcaption,.pair figcaption,.trio figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
@@ -443,8 +443,8 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 
 <h3>一、傳統民俗的視覺轉譯</h3>
 <p>電影將許多韓國傳統民俗與民間信仰重新包裝，轉化為奇幻設定與偶像舞台概念。在服飾與藝術原型上，古代獵魔人借鏡韓國傳統民俗歌舞與巫俗意象，保留了寬檐黑帽、五彩珠串與傳統韓服；朝鮮民畫《鵲虎圖》裡的老虎與喜鵲，則被改造成好萊塢動畫標配的動物夥伴。</p>
-<div class="cmp reveal"><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure></div>
-<div class="cmp reveal"><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure></div>
+<div class="cmp reveal"><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure></div>
+<div class="cmp reveal"><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
 <figure class="af reveal"><img src="img/film-3.jpg" alt="HUNTR/X 的舞台造型與武器" loading="lazy"><figcaption>女主角團 HUNTR/X 的造型與武器。</figcaption></figure>
 <div class="trio reveal">
@@ -452,7 +452,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <figure><img src="img/film-5.jpg" alt="丹青紋樣" loading="lazy"><figcaption>丹青（단청）紋樣</figcaption></figure>
 <figure><img src="img/film-6.jpg" alt="韓服流蘇佩飾" loading="lazy"><figcaption>流蘇（노리개）</figcaption></figure>
 </div>
-<div class="cmp reveal"><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true"><i>✦</i>點一下</span></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure></div>
+<div class="cmp reveal"><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas><span class="hint" aria-hidden="true">點一下</span></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
 
 <h3>二、日常飲食與空間的美韓文化拼貼</h3>
@@ -1935,8 +1935,14 @@ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilte
 
 /* film comparisons: right image starts under a black mask; a click wipes it away with brush strokes */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.fillStyle='#0c0b10';x.fillRect(0,0,c.width,c.height);
- x.globalAlpha=.05;for(let k=0;k<160;k++){x.fillStyle=k%2?'#fff':'#ff3d9a';x.fillRect(Math.random()*c.width,Math.random()*c.height,1.5*d,1.5*d)}x.globalAlpha=1};
+const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);const W=c.width=Math.max(1,Math.round(r.width*d)),H=c.height=Math.max(1,Math.round(r.height*d));const x=c.getContext('2d');
+ x.fillStyle='#121014';x.fillRect(0,0,W,H);
+ /* paper grain: per-pixel noise */
+ const im=x.getImageData(0,0,W,H),p=im.data;for(let k=0;k<p.length;k+=4){const n=(Math.random()-.5)*22;p[k]+=n;p[k+1]+=n;p[k+2]+=n}x.putImageData(im,0,0);
+ /* fibres and blotches */
+ x.lineCap='round';for(let k=0;k<Math.round(W*H/900);k++){const fx=Math.random()*W,fy=Math.random()*H,l=(4+Math.random()*16)*d,a=Math.random()*Math.PI;x.strokeStyle=Math.random()<.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.35)';x.lineWidth=(.4+Math.random()*.8)*d;x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo(fx+Math.cos(a+.6)*l*.5,fy+Math.sin(a+.6)*l*.5,fx+Math.cos(a)*l,fy+Math.sin(a)*l);x.stroke()}
+ for(let k=0;k<10;k++){const g=x.createRadialGradient(Math.random()*W,Math.random()*H,0,Math.random()*W,Math.random()*H,(40+Math.random()*120)*d);g.addColorStop(0,Math.random()<.5?'rgba(255,255,255,.03)':'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+ const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)};
 const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
  if(RM){sc.classList.add('done');return}
  x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.35;const pts=[];
