@@ -999,9 +999,11 @@ html:not(.reviewer) #an-layer,html:not(.reviewer) #an-panel{display:none}
 #an-panel .empty{color:#7a7368;font-size:14px;line-height:1.8;margin-top:18px}
 #an-panel .an-out{margin:0 18px 16px;border:1px solid #d9d4cb;background:#fff;border-radius:99px;padding:8px 14px;font:700 13px/1.4 "Chiron GoRound TC",sans-serif;cursor:pointer;color:#161616}
 #an-panel .st{padding:10px 18px;border-top:1px solid #eee;font-size:12px;color:#7a7368}
-.rolebadge{flex:none;margin-left:8px;font-size:12.5px;padding:5px 10px;border-radius:99px;background:#f2b705;color:#161616;border:0;cursor:pointer;font-weight:700;display:none}
-html.reviewer .rolebadge{display:inline-block}
-@media(max-width:720px){#an-fab{left:10px;bottom:10px}#an-fab button{padding:9px 13px;font-size:13px}.rolebadge{display:none!important}}
+.rolebadge{flex:none;margin-left:8px;font-size:12.5px;padding:5px 11px;border-radius:99px;background:transparent;color:var(--ink2);border:1px solid var(--rule);cursor:pointer;font-weight:700;white-space:nowrap}
+.rolebadge::before{content:"⇄ ";opacity:.6}
+html.reviewer .rolebadge{background:#f2b705;border-color:#f2b705;color:#161616}
+@media(max-width:720px){#an-fab{left:10px;bottom:10px}#an-fab button{padding:9px 13px;font-size:13px}.rolebadge{margin-left:6px;padding:5px 9px;font-size:12px}.rolebadge .f{display:none}}
+.rolebadge .s{display:none}@media(max-width:720px){.rolebadge .s{display:inline}}
 </style>
 <div id="an-fab" aria-label="評論註解工具"><button type="button" class="an-add">✏️ 註解</button><button type="button" class="an-list">📋 列表 <b>0</b></button></div>
 <div id="an-draw" hidden><div class="msg">拖曳框選要註解的範圍<button type="button">取消</button></div></div>
@@ -1011,7 +1013,8 @@ html.reviewer .rolebadge{display:inline-block}
 const KPDH_FIREBASE={apiKey:"AIzaSyBL1oVO93glnyIl0_ijmU8Mlc_iLsgHvlE",authDomain:"kpop-demon-hunter-518215.firebaseapp.com",projectId:"kpop-demon-hunter-518215"};
 {const root=document.documentElement;
 const getRole=()=>{try{return localStorage.getItem('kpdh-role')}catch(e){return null}};
-const setRole=r=>{try{localStorage.setItem('kpdh-role',r)}catch(e){}root.classList.toggle('reviewer',r==='reviewer');if(r==='reviewer')start()};
+const setRole=r=>{try{localStorage.setItem('kpdh-role',r)}catch(e){}root.classList.toggle('reviewer',r==='reviewer');if(r==='reviewer')start();badge()};
+const badge=()=>{let rb=document.querySelector('.rolebadge');if(!rb){const sfx=document.getElementById('sfx');if(!sfx)return;rb=document.createElement('button');rb.type='button';rb.className='rolebadge';rb.addEventListener('click',()=>setRole(root.classList.contains('reviewer')?'visitor':'reviewer'));sfx.after(rb)}const rev=root.classList.contains('reviewer');rb.innerHTML=rev?'<span class="f">評論者模式</span><span class="s">評論</span>':'<span class="f">參觀者模式</span><span class="s">參觀</span>';rb.title=rev?'點一下切換成一般參觀者':'點一下切換成評論者／老師';rb.setAttribute('aria-label',rb.title)};
 window.KPDH_setRole=setRole;
 if(/[?&]teacher\b/.test(location.search))try{localStorage.setItem('kpdh-role','reviewer')}catch(e){}
 /* ---------- storage: Firebase (anonymous auth + Firestore REST) or this browser ---------- */
@@ -1102,8 +1105,8 @@ const load=async()=>{try{const a=await S.list();const tmp=notes.filter(n=>String
 function start(){if(started)return;started=true;layer=document.createElement('div');layer.id='an-layer';document.body.append(layer);
  load();setInterval(()=>{render();lift()},1500);if(Cloud)setInterval(()=>{if(!document.hidden)load()},30000);
  addEventListener('resize',render);addEventListener('hashchange',()=>setTimeout(render,80));addEventListener('load',render);
- const mast=document.querySelector('.mast .sfx')||document.getElementById('sfx');if(mast&&!document.querySelector('.rolebadge')){const rb=document.createElement('button');rb.type='button';rb.className='rolebadge';rb.textContent='評論者模式';rb.title='點一下切回一般參觀者';rb.addEventListener('click',()=>{setRole('visitor')});mast.after(rb)}}
-root.classList.toggle('reviewer',getRole()==='reviewer');if(getRole()==='reviewer')start();}
+}
+root.classList.toggle('reviewer',getRole()==='reviewer');if(getRole()==='reviewer')start();badge();}
 </script>
 <!-- opening effect paused: to restore, uncomment the next line and set INTRO_FX=true -->
 <!-- <div id="intro" aria-hidden="true"><span>點一下略過</span></div> -->
