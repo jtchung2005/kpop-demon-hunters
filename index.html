@@ -872,6 +872,12 @@ html.op-on body{overflow:hidden}
 #opening .lg .sh{position:absolute;inset:0;-webkit-mask:url(img/logo-kpdh.png) center/100% 100% no-repeat;mask:url(img/logo-kpdh.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,#bdf3ff 52%,transparent 65%) -150% 0/250% 100% no-repeat;animation:opShine 1.3s ease-in-out 2.1s forwards;opacity:.9}
 #opening .lg::after{content:"";position:absolute;left:50%;top:50%;width:120%;height:200%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(120,210,255,.22),transparent 70%);opacity:0;animation:opGlow 2.4s ease 1s forwards;pointer-events:none;z-index:-1}
 #opening .sub{font:500 13px/1.6 "Chiron GoRound TC",sans-serif;letter-spacing:.32em;color:rgba(255,255,255,.7);opacity:0;animation:opUp .9s ease 2.2s forwards;text-align:center}
+#opening .role{text-align:center;opacity:0;animation:opUp .9s ease 2.7s forwards}
+#opening .role p{margin:0 0 12px;font:500 13px/1.6 "Chiron GoRound TC",sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+#opening .role div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#opening .role button{min-width:150px;padding:12px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;font:700 15px/1 "Chiron GoRound TC",sans-serif;letter-spacing:.08em;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+#opening .role button:hover,#opening .role button:focus-visible{background:rgba(255,255,255,.16);border-color:#fff;box-shadow:0 0 22px rgba(120,210,255,.35);outline:none}
+#opening.fast .role,#opening.fast .lg img,#opening.fast .sub{animation-delay:0s!important;animation-duration:.3s!important}
 #opening .skip{position:absolute;top:16px;right:18px;background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);border-radius:99px;padding:6px 14px;font-size:12.5px;letter-spacing:.1em;cursor:pointer}
 @keyframes opLogo{to{opacity:1;filter:none;transform:none}}
 @keyframes opShine{to{background-position:150% 0}}
@@ -903,6 +909,7 @@ html.op-on body{overflow:hidden}
 <button class="skip" type="button">略過</button>
 <div class="lg"><img src="img/logo-kpdh.png" alt="KPop Demon Hunters"><span class="sh" aria-hidden="true"></span></div>
 <p class="sub">全球流行文化期末專題</p>
+<div class="role"><p>請選擇你的身分</p><div><button type="button" data-role="visitor">一般參觀者</button><button type="button" data-role="reviewer">評論者／老師</button></div></div>
 </div>
 <div id="tour" role="dialog" aria-modal="true" aria-label="網站導覽" hidden>
 <div class="blk"></div><div class="spot"></div>
@@ -918,8 +925,10 @@ const STEPS=[
  {el:()=>document.querySelector('.fig.bleed .ph')||document.querySelector('.fig.bleed'),live:true,pad:0,t:'首頁預告片',d:()=>'現在就試試看：在影片上點一下，會浮現本專題的關鍵字。按左下角「▶ 觀看預告片」可以開聲音看完整版。'},
  {el:()=>document.querySelector('.toc'),t:'文章目錄',d:()=>'不知道從哪裡開始？從這份目錄挑一篇，每篇都有一句話的重點介紹。'},
  {el:()=>phone()?document.getElementById('burger'):document.querySelector('#links a[href="#music"]'),t:'原聲帶',d:()=>(phone()?'選單裡的「原聲帶」':'這裡')+'可以點歌播放。播放器會固定在畫面下方，換頁也會繼續播，網站還會換成那首歌的配色。'},
- {el:()=>document.getElementById('sfx'),live:true,t:'音效開關',d:()=>'網站的點擊音效可以在這裡關掉或打開。導覽結束了，按「開始閱讀」進入網站。'}
+ {el:()=>document.getElementById('sfx'),live:true,t:'音效開關',d:()=>'網站的點擊音效可以在這裡關掉或打開。'+(isRev()?'':'導覽結束了，按「開始閱讀」進入網站。')},
+ {rev:true,el:()=>document.getElementById('an-fab'),t:'評論註解',d:()=>'評論者專用：按「✏️ 註解」，在頁面上拖曳框選一段文字或一張圖，寫下評語後按儲存，框會留在那個位置，點框角的編號可以看、編輯或刪除。按「📋 列表」可以看所有註解，點一則就會跳到那裡。一般參觀者看不到這些註解。'}
 ];
+const isRev=()=>root.classList.contains('reviewer');const ALL=STEPS.slice();const useSteps=()=>{STEPS.length=0;ALL.forEach(s=>{if(!s.rev||isRev())STEPS.push(s)})};
 let i=0,t1=0;const blk=tr.querySelector('.blk'),spot=tr.querySelector('.spot'),tip=tr.querySelector('.tip'),pv=tr.querySelector('.pv'),nx=tr.querySelector('.nx');
 const place=()=>{const s=STEPS[i],el=s.el();if(!el)return;const r=el.getBoundingClientRect(),pad=s.pad??8,vw=innerWidth,vh=innerHeight;
  const top=Math.max(4,r.top-pad),left=Math.max(4,r.left-pad),w=Math.min(vw-8,r.width+pad*2),h=Math.min(vh-8,r.bottom+pad-top);
@@ -935,17 +944,166 @@ const go=k=>{i=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[i];tip.class
 let raf=0;const track=()=>{if(tr.hidden){raf=0;return}if(!spot.classList.contains('mv'))place();raf=requestAnimationFrame(track)};
 const endTour=()=>{tr.hidden=true;root.classList.remove('op-on');try{sessionStorage.setItem('kpdh-op','1')}catch(e){}scrollTo({top:0,behavior:RM?'auto':'smooth'})};
 document.addEventListener('click',e=>{if(!tr.hidden&&e.target.closest&&e.target.closest('.tbtn')){tr.hidden=true;root.classList.remove('op-on');try{sessionStorage.setItem('kpdh-op','1')}catch(_){}}},true);
-const startTour=()=>{if(location.hash&&location.hash!=='#home'&&location.hash!=='#')location.hash='#home';scrollTo(0,0);root.classList.add('op-on');tr.hidden=false;go(0);if(!raf)raf=requestAnimationFrame(track)};
+const startTour=()=>{useSteps();if(location.hash&&location.hash!=='#home'&&location.hash!=='#')location.hash='#home';scrollTo(0,0);root.classList.add('op-on');tr.hidden=false;go(0);if(!raf)raf=requestAnimationFrame(track)};
 nx.addEventListener('click',()=>i===STEPS.length-1?endTour():go(i+1));pv.addEventListener('click',()=>go(i-1));tr.querySelector('.end').addEventListener('click',endTour);
 tr.addEventListener('pointerdown',e=>e.stopPropagation());op.addEventListener('pointerdown',e=>e.stopPropagation());
 addEventListener('resize',()=>{if(!tr.hidden)place()});
 let t2=0;const toTour=()=>{clearTimeout(t2);if(op.classList.contains('out'))return;op.classList.add('out');startTour();setTimeout(()=>{op.hidden=true},800)};
-const show=()=>{op.hidden=false;op.classList.remove('out');root.classList.add('op-on');op.querySelectorAll('.lg img,.lg .sh,.lg,.sub').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''});clearTimeout(t2);t2=setTimeout(toTour,RM?300:3600)};
-op.querySelector('.skip').addEventListener('click',toTour);
-addEventListener('keydown',e=>{if(!op.hidden&&!op.classList.contains('out')){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();toTour()}return}
+const show=()=>{op.hidden=false;op.classList.remove('out','fast');op.querySelector('.skip').hidden=false;root.classList.add('op-on');op.querySelectorAll('.lg img,.lg .sh,.lg,.sub,.role').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''});clearTimeout(t2);setTimeout(()=>op.querySelector('.role button')?.focus({preventScroll:true}),RM?100:2900)};
+op.querySelectorAll('.role button').forEach(b=>b.addEventListener('click',()=>{window.KPDH_setRole&&KPDH_setRole(b.dataset.role);toTour()}));
+op.querySelector('.skip').addEventListener('click',()=>{op.classList.add('fast');op.querySelector('.skip').hidden=true;op.querySelector('.role button').focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(!op.hidden&&!op.classList.contains('out')){if(e.key==='Escape'){e.preventDefault();window.KPDH_setRole&&KPDH_setRole('visitor');toTour()}return}
  if(tr.hidden)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')nx.click();else if(e.key==='ArrowLeft'&&i>0)go(i-1)});
 const by=document.querySelector('.cover .byline');if(by){const b=document.createElement('button');b.type='button';b.className='optour';b.textContent='重看開場與導覽';b.addEventListener('click',()=>{scrollTo(0,0);show()});const s=document.createElement('span');s.append(b);by.append(s)}
 if(/[?&]tour\b/.test(location.search)){op.hidden=true;addEventListener('load',()=>setTimeout(()=>{startTour();const n=+(location.search.match(/tour=(\d)/)||[])[1];if(n>1)go(n-1)},300));root.classList.add('op-on')}else if(!seen)show();else op.hidden=true;}
+</script>
+<!-- reviewer notes: reviewers (評論者／老師) draw boxes on the page and leave comments; visitors never load them -->
+<style>
+#an-fab{position:fixed;left:16px;bottom:16px;z-index:60;display:none;gap:8px}
+html.reviewer #an-fab{display:flex}
+html:not(.reviewer) #an-layer,html:not(.reviewer) #an-panel{display:none}
+#an-fab button{display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:10px 16px;font:700 14px/1 "Chiron GoRound TC",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#an-fab .an-add{background:#c2185b;color:#fff}
+#an-fab .an-list{background:#fff;color:#161616;border:1px solid #e3ddd2}
+#an-fab .an-list b{min-width:20px;padding:2px 6px;border-radius:99px;background:#f2b705;color:#161616;font-size:12px}
+#an-draw{position:fixed;inset:0;z-index:9000;cursor:crosshair;background:rgba(20,10,30,.08);touch-action:none}
+#an-draw[hidden]{display:none}
+#an-draw .msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:8px 16px;border-radius:99px;font:700 13.5px/1.4 "Chiron GoRound TC",sans-serif;white-space:nowrap;pointer-events:none}
+#an-draw .msg button{pointer-events:auto;margin-left:10px;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:2px 10px;font:inherit;cursor:pointer}
+#an-draw .rc{position:fixed;border:2px dashed #c2185b;background:rgba(242,183,5,.18);border-radius:6px;pointer-events:none}
+#an-layer{position:absolute;top:0;left:0;width:100%;height:0;z-index:45;pointer-events:none}
+.an-box{position:absolute;border:2px solid rgba(232,160,0,.95);background:rgba(255,212,0,.16);border-radius:6px;pointer-events:none;transition:box-shadow .3s}
+.an-box.flash{box-shadow:0 0 0 6px rgba(194,24,91,.35)}
+.an-box .n{position:absolute;left:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:#f2b705;color:#161616;border:2px solid #fff;font:700 13px/22px "Chiron GoRound TC",sans-serif;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.an-box .bub{position:absolute;left:18px;top:-6px;width:max-content;max-width:min(300px,70vw);background:#fff;color:#161616;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:14px;line-height:1.7;pointer-events:auto;display:none;white-space:pre-wrap;z-index:2}
+.an-box.open .bub,.an-box .n:hover+.bub{display:block}
+.an-box .bub small{display:block;color:#7a7368;font-size:12px;margin-top:4px}
+.an-box .bub .act{display:flex;gap:6px;margin-top:6px}
+.an-box .bub .act button,.an-ed .act button,#an-panel .act button{border:1px solid #d9d4cb;background:#fff;border-radius:99px;padding:4px 12px;font:700 12.5px/1.4 "Chiron GoRound TC",sans-serif;cursor:pointer;color:#161616}
+.an-ed .act .ok{background:#c2185b;border-color:#c2185b;color:#fff}
+.an-ed{position:fixed;z-index:9100;width:min(320px,calc(100vw - 24px));background:#fff;border-radius:14px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.an-ed b{display:block;font:700 14px/1.4 "Chiron GoRound TC",sans-serif;margin-bottom:8px}
+.an-ed textarea{width:100%;min-height:96px;resize:vertical;border:1px solid #d9d4cb;border-radius:10px;padding:8px 10px;font:15px/1.7 inherit;box-sizing:border-box}
+.an-ed .act{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+#an-panel{position:fixed;top:0;right:0;bottom:0;z-index:8000;width:min(340px,92vw);background:#fff;box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
+#an-panel.open{transform:none}
+#an-panel header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eee}
+#an-panel header b{font:700 17px/1.4 "Chiron GoRound TC",sans-serif}
+#an-panel header button{border:0;background:#f4f4f2;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px}
+#an-panel .lst{overflow:auto;padding:8px 18px 24px;flex:1}
+#an-panel h5{margin:16px 0 6px;font:700 12.5px/1.4 "Chiron GoRound TC",sans-serif;letter-spacing:.12em;color:#c2185b}
+#an-panel .it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0ece4;cursor:pointer}
+#an-panel .it i{flex:none;width:24px;height:24px;border-radius:50%;background:#f2b705;font:700 12px/24px "Chiron GoRound TC",sans-serif;text-align:center;font-style:normal}
+#an-panel .it p{margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+#an-panel .it small{display:block;color:#7a7368;font-size:12px}
+#an-panel .empty{color:#7a7368;font-size:14px;line-height:1.8;margin-top:18px}
+#an-panel .an-out{margin:0 18px 16px;border:1px solid #d9d4cb;background:#fff;border-radius:99px;padding:8px 14px;font:700 13px/1.4 "Chiron GoRound TC",sans-serif;cursor:pointer;color:#161616}
+#an-panel .st{padding:10px 18px;border-top:1px solid #eee;font-size:12px;color:#7a7368}
+.rolebadge{flex:none;margin-left:8px;font-size:12.5px;padding:5px 10px;border-radius:99px;background:#f2b705;color:#161616;border:0;cursor:pointer;font-weight:700;display:none}
+html.reviewer .rolebadge{display:inline-block}
+@media(max-width:720px){#an-fab{left:10px;bottom:10px}#an-fab button{padding:9px 13px;font-size:13px}.rolebadge{display:none!important}}
+</style>
+<div id="an-fab" aria-label="評論註解工具"><button type="button" class="an-add">✏️ 註解</button><button type="button" class="an-list">📋 列表 <b>0</b></button></div>
+<div id="an-draw" hidden><div class="msg">拖曳框選要註解的範圍<button type="button">取消</button></div></div>
+<aside id="an-panel" aria-label="註解列表"><header><b>評論註解</b><button type="button" aria-label="關閉">✕</button></header><div class="lst"></div><div class="st"></div><button type="button" class="an-out">切回一般參觀者</button></aside>
+<script>
+/* Firebase project settings (public web config). null = notes are kept only in this browser. */
+const KPDH_FIREBASE=null;
+{const root=document.documentElement;
+const getRole=()=>{try{return localStorage.getItem('kpdh-role')}catch(e){return null}};
+const setRole=r=>{try{localStorage.setItem('kpdh-role',r)}catch(e){}root.classList.toggle('reviewer',r==='reviewer');if(r==='reviewer')start()};
+window.KPDH_setRole=setRole;
+if(/[?&]teacher\b/.test(location.search))try{localStorage.setItem('kpdh-role','reviewer')}catch(e){}
+/* ---------- storage: Firebase (anonymous auth + Firestore REST) or this browser ---------- */
+const FB=KPDH_FIREBASE;
+const Local={uid:'local',ok:true,
+ async list(){try{return JSON.parse(localStorage.getItem('kpdh-notes')||'[]')}catch(e){return[]}},
+ save(a){localStorage.setItem('kpdh-notes',JSON.stringify(a))},
+ async add(n){const a=await this.list();n.id='l'+Date.now()+Math.random().toString(36).slice(2,6);n.uid=this.uid;a.push(n);this.save(a);return n},
+ async edit(id,text){const a=await this.list();const n=a.find(x=>x.id===id);if(n)n.text=text;this.save(a)},
+ async del(id){this.save((await this.list()).filter(x=>x.id!==id))}};
+const Cloud=FB&&{uid:null,
+ base:`https://firestore.googleapis.com/v1/projects/${FB&&FB.projectId}/databases/(default)/documents`,
+ async token(){let s=null;try{s=JSON.parse(localStorage.getItem('kpdh-fb')||'null')}catch(e){}
+  if(s&&s.exp>Date.now()+60000){this.uid=s.uid;return s.id}
+  let r;if(s&&s.rt){r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(s.rt)});
+   if(r.ok){const j=await r.json();s={id:j.id_token,rt:j.refresh_token,uid:j.user_id,exp:Date.now()+(+j.expires_in)*1000}}else s=null}
+  if(!s){r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();s={id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn)*1000}}
+  localStorage.setItem('kpdh-fb',JSON.stringify(s));this.uid=s.uid;return s.id},
+ async req(url,opt={}){const t=await this.token();const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t}});if(!r.ok)throw new Error('db '+r.status);return r.status===204?null:r.json()},
+ enc(n){const f={};for(const[k,v]of Object.entries(n))f[k]=typeof v==='number'?{doubleValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(x=>({doubleValue:x}))}}:{stringValue:String(v)};return{fields:f}},
+ dec(d){const n={id:d.name};for(const[k,v]of Object.entries(d.fields||{}))n[k]=v.stringValue??(v.doubleValue!==undefined?+v.doubleValue:v.integerValue!==undefined?+v.integerValue:v.arrayValue?(v.arrayValue.values||[]).map(x=>+(x.doubleValue??x.integerValue)):null);return n},
+ async list(){let out=[],pt='';do{const j=await this.req(`${this.base}/notes?pageSize=300${pt?'&pageToken='+pt:''}`);out=out.concat((j.documents||[]).map(d=>this.dec(d)));pt=j.nextPageToken||''}while(pt);return out},
+ async add(n){await this.token();n.uid=this.uid;const d=await this.req(`${this.base}/notes`,{method:'POST',body:JSON.stringify(this.enc(n))});return this.dec(d)},
+ async edit(id,text){await this.req(`https://firestore.googleapis.com/v1/${id}?updateMask.fieldPaths=text`,{method:'PATCH',body:JSON.stringify(this.enc({text}))})},
+ async del(id){await this.req(`https://firestore.googleapis.com/v1/${id}`,{method:'DELETE'})}};
+const S=Cloud||Local;
+/* ---------- anchoring: a note is stored relative to the smallest page element that contains it ---------- */
+const secs=()=>[...document.querySelectorAll('section[data-page]')];
+const pathOf=(sec,el)=>{const p=[];while(el&&el!==sec){p.unshift([...el.parentElement.children].indexOf(el));el=el.parentElement}return p};
+const resolve=n=>{const sec=secs()[n.sec];if(!sec||sec.hidden)return null;let el=sec;for(const i of (n.path||[])){const c=el.children[i];if(!c){el=null;break}el=c}
+ const use=el&&el.getBoundingClientRect().width>0?[el,n.box]:[sec,n.sbox];const r=use[0].getBoundingClientRect();const b=use[1]||n.box;
+ return{left:r.left+scrollX+b[0]*r.width,top:r.top+scrollY+b[1]*r.height,width:b[2]*r.width,height:b[3]*r.height}};
+const anchorFor=rc=>{const cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;let el=document.elementFromPoint(cx,cy);
+ const vis=secs().filter(s=>!s.hidden);let sec=el&&el.closest('section[data-page]');if(!sec||sec.hidden){sec=vis.find(s=>{const r=s.getBoundingClientRect();return cy>=r.top&&cy<=r.bottom})||vis[vis.length-1];el=sec}
+ const inside=e=>{const r=e.getBoundingClientRect();return r.left<=rc.left+4&&r.top<=rc.top+4&&r.right>=rc.right-4&&r.bottom>=rc.bottom-4};
+ while(el&&el!==sec&&!inside(el))el=el.parentElement;if(!el||!sec.contains(el))el=sec;
+ const rel=e=>{const r=e.getBoundingClientRect();return[(rc.left-r.left)/r.width,(rc.top-r.top)/r.height,rc.width/r.width,rc.height/r.height].map(v=>Math.round(v*10000)/10000)};
+ return{sec:secs().indexOf(sec),page:sec.dataset.page,path:pathOf(sec,el),box:rel(el),sbox:rel(sec)}};
+/* ---------- UI ---------- */
+let notes=[],started=false,layer=null;const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fab=document.getElementById('an-fab'),draw=document.getElementById('an-draw'),panel=document.getElementById('an-panel');
+const pageName=p=>{const a=document.querySelector(`#links a[href="#${p}"]`);return a?a.textContent.trim():(p==='home'?'首頁':p)};
+const curPage=()=>{const v=secs().find(s=>!s.hidden);return v?v.dataset.page:'home'};
+const when=ts=>{const d=new Date(ts);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const mine=n=>n.uid===S.uid;
+const numbered=()=>{const by={};return notes.slice().sort((a,b)=>a.ts-b.ts).map(n=>{by[n.page]=(by[n.page]||0)+1;return[n,by[n.page]]})};
+const render=()=>{if(!layer)return;layer.style.height=document.documentElement.scrollHeight+'px';const open=layer.querySelector('.an-box.open')?.dataset.id;layer.innerHTML='';
+ for(const[n,k]of numbered()){const r=resolve(n);if(!r)continue;const b=document.createElement('div');b.className='an-box';b.dataset.id=n.id;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:Math.max(8,r.width)+'px',height:Math.max(8,r.height)+'px'});
+  b.innerHTML=`<span class="n" role="button" tabindex="0" aria-label="註解 ${k}">${k}</span><div class="bub">${E(n.text)}<small>${when(n.ts)}</small>${mine(n)?'<div class="act"><button type="button" class="ed">編輯</button><button type="button" class="rm">刪除</button></div>':''}</div>`;
+  if(n.id===open)b.classList.add('open');
+  b.querySelector('.n').addEventListener('click',e=>{e.stopPropagation();const o=b.classList.contains('open');layer.querySelectorAll('.an-box.open').forEach(x=>x.classList.remove('open'));b.classList.toggle('open',!o)});
+  b.querySelector('.ed')?.addEventListener('click',e=>{e.stopPropagation();editor(b.getBoundingClientRect(),n.text,async t=>{n.text=t;render();list();await S.edit(n.id,t).catch(fail)})});
+  b.querySelector('.rm')?.addEventListener('click',async e=>{e.stopPropagation();notes=notes.filter(x=>x!==n);render();list();await S.del(n.id).catch(fail)});
+  layer.append(b)}
+ fab.querySelector('.an-list b').textContent=notes.length};
+const list=()=>{const L=panel.querySelector('.lst');const groups={};for(const[n,k]of numbered())(groups[n.page]=groups[n.page]||[]).push([n,k]);
+ const order=secs().map(s=>s.dataset.page).filter((p,i,a)=>a.indexOf(p)===i);
+ L.innerHTML=notes.length?order.filter(p=>groups[p]).map(p=>`<h5>${E(pageName(p))}</h5>`+groups[p].map(([n,k])=>`<div class="it" data-id="${E(n.id)}"><i>${k}</i><div><p>${E(n.text)}</p><small>${when(n.ts)}${mine(n)?'・我寫的':''}</small></div></div>`).join('')).join(''):'<p class="empty">還沒有註解。按左下角「✏️ 註解」，在頁面上拖曳框選一個範圍，就可以留下評語。</p>';
+ L.querySelectorAll('.it').forEach(it=>it.addEventListener('click',()=>{const n=notes.find(x=>x.id===it.dataset.id);if(!n)return;if(curPage()!==n.page)location.hash='#'+n.page;
+  setTimeout(()=>{render();const r=resolve(n);if(r)scrollTo({top:Math.max(0,r.top-120),behavior:'smooth'});const b=layer.querySelector(`.an-box[data-id="${CSS.escape(n.id)}"]`);if(b){b.classList.add('flash','open');setTimeout(()=>b.classList.remove('flash'),1600)}if(innerWidth<720)panel.classList.remove('open')},curPage()!==n.page?350:0)}));
+ panel.querySelector('.st').textContent=Cloud?'註解存在雲端，只有選「評論者／老師」的人看得到。':'註解目前只存在這個瀏覽器。'};
+const fail=e=>{console.warn(e);panel.querySelector('.st').textContent='連線失敗，請稍後再試（'+e.message+'）'};
+const editor=(rc,val,done)=>{document.querySelector('.an-ed')?.remove();const ed=document.createElement('div');ed.className='an-ed';ed.innerHTML=`<b>${val?'編輯註解':'寫下評語'}</b><textarea maxlength="1500" placeholder="例如：這段的論點可以再補一個例子。"></textarea><div class="act"><button type="button" class="no">取消</button><button type="button" class="ok">儲存</button></div>`;
+ document.body.append(ed);const ta=ed.querySelector('textarea');ta.value=val||'';const w=ed.offsetWidth,h=ed.offsetHeight;let x=Math.min(Math.max(12,rc.left),innerWidth-w-12),y=rc.bottom+10;if(y+h>innerHeight-12)y=Math.max(12,rc.top-h-10);Object.assign(ed.style,{left:x+'px',top:y+'px'});ta.focus();
+ const close=()=>{ed.remove();draw.querySelector('.rc')?.remove()};ed.querySelector('.no').onclick=close;ed.querySelector('.ok').onclick=()=>{const t=ta.value.trim();if(!t){ta.focus();return}close();done(t)};
+ ta.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))ed.querySelector('.ok').click()})};
+/* drawing */
+let p0=null,rcEl=null;
+const startDraw=()=>{panel.classList.remove('open');draw.hidden=false};
+const stopDraw=()=>{draw.hidden=true;p0=null};
+draw.querySelector('.msg button').addEventListener('click',e=>{e.stopPropagation();stopDraw()});
+draw.addEventListener('pointerdown',e=>{if(e.target.closest('.msg'))return;p0=[e.clientX,e.clientY];draw.setPointerCapture(e.pointerId);rcEl=document.createElement('div');rcEl.className='rc';draw.append(rcEl);e.preventDefault()});
+draw.addEventListener('pointermove',e=>{if(!p0)return;const x=Math.min(p0[0],e.clientX),y=Math.min(p0[1],e.clientY);Object.assign(rcEl.style,{left:x+'px',top:y+'px',width:Math.abs(e.clientX-p0[0])+'px',height:Math.abs(e.clientY-p0[1])+'px'})});
+draw.addEventListener('pointerup',e=>{if(!p0)return;const rc={left:Math.min(p0[0],e.clientX),top:Math.min(p0[1],e.clientY)};rc.width=Math.abs(e.clientX-p0[0]);rc.height=Math.abs(e.clientY-p0[1]);rc.right=rc.left+rc.width;rc.bottom=rc.top+rc.height;p0=null;
+ if(rc.width<12||rc.height<12){rcEl.remove();return}
+ draw.hidden=true;const a=anchorFor(rc);draw.hidden=false;draw.style.pointerEvents='none';
+ editor(rc,'',async t=>{const n={...a,text:t,ts:Date.now()};const tmp={...n,id:'tmp'+Date.now(),uid:S.uid||'tmp'};notes.push(tmp);render();list();
+  try{const saved=await S.add(n);Object.assign(tmp,saved)}catch(err){notes=notes.filter(x=>x!==tmp);render();fail(err)}render();list()});
+ const ed=document.querySelector('.an-ed');const obs=new MutationObserver(()=>{if(!document.body.contains(ed)){obs.disconnect();draw.style.pointerEvents='';stopDraw();draw.querySelectorAll('.rc').forEach(x=>x.remove())}});obs.observe(document.body,{childList:true})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!draw.hidden&&!document.querySelector('.an-ed'))stopDraw();panel.classList.remove('open')}});
+fab.querySelector('.an-add').addEventListener('click',startDraw);
+fab.querySelector('.an-list').addEventListener('click',()=>{list();panel.classList.toggle('open')});
+panel.querySelector('header button').addEventListener('click',()=>panel.classList.remove('open'));
+panel.querySelector('.an-out').addEventListener('click',()=>{panel.classList.remove('open');setRole('visitor')});
+const lift=()=>{const d=document.getElementById('dock');fab.style.bottom=(d&&!d.hidden&&d.offsetHeight?Math.round(innerHeight-d.getBoundingClientRect().top)+12:16)+'px'};
+document.addEventListener('click',e=>{if(layer&&!e.target.closest('.an-box'))layer.querySelectorAll('.an-box.open').forEach(x=>x.classList.remove('open'))});
+const load=async()=>{try{const a=await S.list();const tmp=notes.filter(n=>String(n.id).startsWith('tmp'));notes=a.concat(tmp);if(Cloud)await S.token();render();list()}catch(e){fail(e)}};
+function start(){if(started)return;started=true;layer=document.createElement('div');layer.id='an-layer';document.body.append(layer);
+ load();setInterval(()=>{render();lift()},1500);if(Cloud)setInterval(()=>{if(!document.hidden)load()},30000);
+ addEventListener('resize',render);addEventListener('hashchange',()=>setTimeout(render,80));addEventListener('load',render);
+ const mast=document.querySelector('.mast .sfx')||document.getElementById('sfx');if(mast&&!document.querySelector('.rolebadge')){const rb=document.createElement('button');rb.type='button';rb.className='rolebadge';rb.textContent='評論者模式';rb.title='點一下切回一般參觀者';rb.addEventListener('click',()=>{setRole('visitor')});mast.after(rb)}}
+root.classList.toggle('reviewer',getRole()==='reviewer');if(getRole()==='reviewer')start();}
 </script>
 <!-- opening effect paused: to restore, uncomment the next line and set INTRO_FX=true -->
 <!-- <div id="intro" aria-hidden="true"><span>點一下略過</span></div> -->
