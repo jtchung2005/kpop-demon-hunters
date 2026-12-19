@@ -1008,7 +1008,7 @@ html.reviewer .rolebadge{display:inline-block}
 <aside id="an-panel" aria-label="註解列表"><header><b>評論註解</b><button type="button" aria-label="關閉">✕</button></header><div class="lst"></div><div class="st"></div><button type="button" class="an-out">切回一般參觀者</button></aside>
 <script>
 /* Firebase project settings (public web config). null = notes are kept only in this browser. */
-const KPDH_FIREBASE=null;
+const KPDH_FIREBASE={apiKey:"AIzaSyBL1oVO93glnyIl0_ijmU8Mlc_iLsgHvlE",authDomain:"kpop-demon-hunter-518215.firebaseapp.com",projectId:"kpop-demon-hunter-518215"};
 {const root=document.documentElement;
 const getRole=()=>{try{return localStorage.getItem('kpdh-role')}catch(e){return null}};
 const setRole=r=>{try{localStorage.setItem('kpdh-role',r)}catch(e){}root.classList.toggle('reviewer',r==='reviewer');if(r==='reviewer')start()};
