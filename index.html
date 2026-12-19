@@ -1983,16 +1983,16 @@ const paint=sc=>{const c=sc.querySelector('canvas');const r=sc.getBoundingClient
  x.lineCap='round';for(let k=0;k<Math.round(W*H/1600);k++){const fx=Math.random()*W,fy=Math.random()*H,l=(4+Math.random()*18)*d,a=Math.random()*Math.PI;x.strokeStyle=Math.random()<.55?'rgba(255,250,235,.22)':'rgba(120,85,40,.12)';x.lineWidth=(.4+Math.random()*.7)*d;x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo(fx+Math.cos(a+.6)*l*.5,fy+Math.sin(a+.6)*l*.5,fx+Math.cos(a)*l,fy+Math.sin(a)*l);x.stroke()}
  for(let k=0;k<7;k++){const cx=Math.random()*W,cy=Math.random()*H,rr=(2+Math.random()*7)*d;x.fillStyle='rgba(140,90,40,.16)';x.beginPath();x.arc(cx,cy,rr,0,7);x.fill()}
  const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(110,70,25,.45)');x.fillStyle=v;x.fillRect(0,0,W,H)};
-const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
+const wipe=sc=>{if(sc.classList.contains('go')||sc.classList.contains('done'))return;if(!sc.querySelector('canvas'))return;if(sc.querySelector('canvas').width<20)paint(sc);sc.classList.add('go');const c=sc.querySelector('canvas'),x=c.getContext('2d'),W=c.width,H=c.height;
  if(RM){sc.classList.add('done');return}
- x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.35;const pts=[];
+ sc.querySelector('.hint')?.remove();x.globalCompositeOperation='destination-out';const rows=4,bw=H/rows*1.6;const pts=[];
  for(let r=0;r<rows;r++){const y=(r+.5)*H/rows;const ltr=r%2===0;for(let t=0;t<=1.0001;t+=.02){pts.push([(ltr?t:1-t)*(W+bw)-bw/2,y+Math.sin(t*9+r)*H*.03+(ltr?t:1-t)*H*.06-H*.03])}}
  const dur=1100,t0=performance.now();let last=0;
  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2),n=Math.floor(e*(pts.length-1));
-  for(let k=last;k<=n;k++){const [px,py]=pts[k];for(let j=0;j<6;j++){const rr=bw*(.32+Math.random()*.22);x.beginPath();x.ellipse(px+(Math.random()-.5)*bw*.25,py+(Math.random()-.5)*bw*.5,rr*1.15,rr*.75,(Math.random()-.5)*.6,0,7);x.fill()}
+  for(let k=last;k<=n;k++){const [px,py]=pts[k];for(let j=0;j<6;j++){const rr=bw*(.4+Math.random()*.2);x.beginPath();x.ellipse(px+(Math.random()-.5)*bw*.25,py+(Math.random()-.5)*bw*.3,rr*1.15,rr*.85,(Math.random()-.5)*.6,0,7);x.fill()}
    for(let j=0;j<3;j++){x.beginPath();x.arc(px+(Math.random()-.5)*bw,py+(Math.random()-.5)*bw*.9,bw*.06*Math.random(),0,7);x.fill()}}
   last=n+1;if(p<1)requestAnimationFrame(step);else finish()};
- const finish=()=>{if(sc.classList.contains('done'))return;x.clearRect(0,0,W,H);sc.classList.add('done')};
+ const finish=()=>{if(sc.classList.contains('done'))return;x.clearRect(0,0,W,H);sc.classList.add('done');setTimeout(()=>c.remove(),600)};
  setTimeout(finish,dur+400);requestAnimationFrame(step)};
 const all=[...document.querySelectorAll('.cmp .scr')];
 const init=sc=>{const img=sc.querySelector('img');const go=()=>{if(!sc.classList.contains('go'))paint(sc)};if(img.complete)go();else img.addEventListener('load',go,{once:true});};
