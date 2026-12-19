@@ -250,33 +250,46 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 .cmp .scr.done canvas{opacity:0;pointer-events:none}
 @keyframes scrHint{50%{text-shadow:0 0 10px rgba(255,252,238,1),0 0 28px rgba(255,226,150,1)}}
 @media(max-width:520px){.cmp{gap:4px}.cmp-arr svg{width:20px}.cmp figcaption{font-size:12.5px}.cmp .scr .hint{font-size:14px}}
-.hx{position:relative;width:min(1040px,94vw);margin:36px 0 36px calc(50% - min(1040px,94vw)/2);padding:18px;border-radius:18px;background:var(--tint)}
-.hx-q{font:700 clamp(17px,2vw,20px)/1.5 "Chiron GoRound TC",sans-serif!important;color:var(--ink);margin:0 0 14px!important}
-.hx-q::before{content:"🔍 ";}
-.hx-grid{position:relative;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:14px}
-.hx-big{margin:0}.hx-stage{position:relative;border-radius:12px;overflow:hidden}
-.hx-stage img{display:block;width:100%;height:auto;transition:filter .3s}
-.hx-cap{font-size:13.5px!important;line-height:1.7!important;color:var(--mute);margin:10px 0 0!important}
-.hx-side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
-.hx-sm img{position:absolute;inset:0}
-.hx-sm{position:relative;margin:0;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s;outline:none}
-.hx-sm img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s}
-.hx-sm figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:700 13.5px/1.3 "Chiron GoRound TC",sans-serif}
-.hs{position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;outline:none}
-.hs::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px rgba(255,236,190,.9);animation:hsPulse 1.8s ease-in-out infinite;transition:opacity .25s}
-.hs::before{content:"";position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,210,.55),rgba(255,220,140,.25) 60%,transparent);box-shadow:0 0 28px 10px rgba(255,226,150,.55);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
-.hx.on .hx-stage img{filter:brightness(.62) saturate(.85)}
-.hx.on .hs::after{opacity:0}
-.hs.lit::before{opacity:1;transform:none}
-.hx.on .hx-sm:not(.lit) img{filter:brightness(.55) grayscale(.4)}
-.hx-sm.lit{transform:scale(1.04);box-shadow:0 0 26px 6px rgba(255,226,150,.6)}
-.hx-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.hx-lines path{fill:none;stroke:#ffe2a0;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,210,120,.9));stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:hxDraw .45s ease forwards}
-.hx-lines circle{fill:#fff;filter:drop-shadow(0 0 5px rgba(255,210,120,1))}
-@keyframes hxDraw{to{stroke-dashoffset:0}}
-@keyframes hsPulse{50%{transform:scale(1.5);box-shadow:0 0 14px 6px rgba(255,236,190,.7)}}
-@media(max-width:700px){.hx{padding:12px}.hx-grid{grid-template-columns:minmax(0,1fr)}.hx-side{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hx-sm{aspect-ratio:1}.hx-cap{font-size:12.5px!important}.hx-sm figcaption{font-size:11.5px;padding:14px 6px 5px}}
-@media(prefers-reduced-motion:reduce){.hs::after{animation:none}.hx-lines path{animation:none;stroke-dashoffset:0}}
+/* find-the-element stage (layout and colours from the group's chapter draft) */
+.stg{--sbg:#0b0a1f;--scard:rgba(255,255,255,.06);--sline:rgba(255,255,255,.14);--stext:#ecebff;--smuted:#a9a6d6;--spink:#ff5fa8;--scyan:#4ee3ff;--sgold:#ffd166;--sviolet:#9b6bff;
+ position:relative;width:min(1120px,96vw);margin:40px 0 40px calc(50% - min(1120px,96vw)/2);padding:22px clamp(14px,2.4vw,26px) 24px;border-radius:22px;color:var(--stext);
+ background:var(--sbg);background-image:radial-gradient(700px 380px at 10% -10%,rgba(155,107,255,.38),transparent 60%),radial-gradient(600px 380px at 100% 10%,rgba(255,95,168,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(78,227,255,.14),transparent 60%)}
+.stg-q{font:900 clamp(19px,2.4vw,26px)/1.4 "Chiron GoRound TC","Noto Sans TC",sans-serif!important;margin:0 0 6px!important;background:linear-gradient(90deg,#fff,var(--spink) 60%,var(--sviolet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stg-hint{font-size:14px!important;line-height:1.7!important;color:var(--smuted);margin:0 0 14px!important}
+.stg-box{border:1px solid var(--sline);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.stg-pic{position:relative}
+.stg-base{display:block;width:100%;height:auto}
+.stg .dot{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%;outline:none;z-index:2}
+.stg .dot::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(0,0,0,.35);transition:.15s}
+.stg .dot::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:stgPing 2s infinite}
+.stg .dot:hover::before,.stg .dot.on::before,.stg .dot:focus-visible::before{width:36px;height:36px;margin:-18px 0 0 -18px;border-color:var(--sgold)}
+.stg .hide-dots .dot{display:none}
+@keyframes stgPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.stg-tip{position:absolute;pointer-events:none;background:rgba(10,9,30,.92);border:1px solid var(--sline);padding:3px 12px;border-radius:8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-175%);opacity:0;transition:.15s;z-index:4;color:var(--stext)}
+.stg-tip.show{opacity:1}
+.stg-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:13px;color:var(--smuted);background:rgba(10,9,30,.92);border-top:1px solid var(--sline)}
+.stg-legend button{font:inherit;font-size:12.5px;color:var(--stext);background:var(--scard);border:1px solid var(--sline);border-radius:99px;padding:3px 14px;cursor:pointer}
+.stg-legend button:hover{border-color:var(--sgold)}
+/* details panel: opens under the picture (never covers it, so it can't overflow on narrow screens) */
+.stg-sheet{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:22px;padding:0 22px;max-height:0;overflow:hidden;background:rgba(10,9,30,.96);transition:max-height .45s ease,padding .45s ease}
+.stg-sheet.open{max-height:1400px;padding:20px 22px 22px;border-top:1px solid var(--sline)}
+.stg-sheet .close{position:absolute;right:12px;top:12px;border:0;background:var(--scard);color:var(--stext);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:32px}
+.stg-sheet .close:hover{background:rgba(255,255,255,.14)}
+.stg-sheet .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 12px;border-radius:99px;color:#12102e;background:var(--sgold)}
+.stg-sheet h4{margin:10px 0 0;font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:#fff}
+.stg-sheet .ko{color:var(--smuted);font-size:14px;margin-bottom:8px}
+.stg-sheet dl{display:grid;gap:10px;margin:8px 0 0}
+.stg-sheet dt{font-size:13px;font-weight:700;color:var(--spink);letter-spacing:.1em}
+.stg-sheet dd{margin:2px 0 0;font-size:15.5px;line-height:1.75;color:var(--stext)}
+.stg-refs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-content:start;padding-right:30px}
+.stg-ref{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--sline);background:#000}
+.stg-ref img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.stg-ref figcaption{border:0!important;margin:0!important;padding:6px 12px!important;font-size:13px;line-height:1.5;color:var(--smuted);background:rgba(10,9,30,.92)}
+.stg-ref .tag{font-size:11.5px;padding:0 8px;margin-right:6px;vertical-align:1px}
+.stg-ref .tag.film{background:var(--spink)}
+@media(max-width:860px){.stg-sheet{grid-template-columns:minmax(0,1fr)}.stg-refs{padding-right:0}}
+@media(max-width:520px){.stg{padding:16px 10px 18px;border-radius:16px}.stg .dot{width:40px;height:40px;margin:-20px 0 0 -20px}.stg .dot::before,.stg .dot::after{width:18px;height:18px;margin:-9px 0 0 -9px}.stg .dot:hover::before,.stg .dot.on::before{width:24px;height:24px;margin:-12px 0 0 -12px}.stg-sheet.open{padding:16px 14px 18px}.stg-refs{grid-template-columns:minmax(0,1fr)}.stg-tip{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.stg .dot::after{animation:none}.stg-sheet{transition:none}}
 .af{margin:28px 0}
 .af img,.pair img,.trio img{display:block;width:100%;height:auto;border-radius:10px;background:var(--tint)}
 .af figcaption,.pair figcaption,.trio figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:8px}
@@ -476,23 +489,11 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.502"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：韓國傳統民俗歌舞的服飾"><img src="img/film-1b.jpg" alt="韓國傳統民俗歌舞的服飾" width="416" height="277" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>韓國傳統民俗歌舞的服飾。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.601"><img src="img/film-1a.jpg" alt="電影中的古代獵魔人" width="437" height="273" loading="lazy"><figcaption>電影中的古代獵魔人。</figcaption></figure></div>
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:0.831"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：朝鮮民畫《鵲虎圖》"><img src="img/film-2b.jpg" alt="朝鮮民畫《鵲虎圖》" width="364" height="438" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>朝鮮民畫《鵲虎圖》。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:0.879"><img src="img/film-2a.jpg" alt="電影中的老虎夥伴" width="384" height="437" loading="lazy"><figcaption>電影中的老虎夥伴。</figcaption></figure></div>
 <p>這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服裝中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
-<div class="hx reveal">
-<p class="hx-q">找找看：韓國傳統民俗元素出現在哪裡？</p>
-<div class="hx-grid">
-<figure class="hx-big"><div class="hx-stage"><img src="img/film-3.jpg" alt="HUNTR/X 的舞台造型與武器" loading="lazy">
-<span class="hs" data-k="git" style="left:32.43%;top:25.50%;width:7.86%;height:9.56%" tabindex="0" aria-label="領口鑲邊（깃）出現的位置"></span>
-<span class="hs" data-k="dan" style="left:51.60%;top:24.30%;width:5.90%;height:15.94%" tabindex="0" aria-label="丹青紋樣出現的位置"></span>
-<span class="hs" data-k="nor" style="left:25.31%;top:27.09%;width:3.93%;height:10.36%" tabindex="0" aria-label="流蘇出現的位置（Zoey 的刀）"></span>
-<span class="hs" data-k="nor" style="left:60.07%;top:67.33%;width:3.93%;height:12.75%" tabindex="0" aria-label="流蘇出現的位置（Rumi 的劍）"></span>
-</div></figure>
-<div class="hx-side">
-<figure class="hx-sm" data-k="git" tabindex="0"><img src="img/film-4.jpg" alt="韓服領口鑲邊" loading="lazy"><figcaption>領口鑲邊（깃）</figcaption></figure>
-<figure class="hx-sm" data-k="dan" tabindex="0"><img src="img/film-5.jpg" alt="丹青紋樣" loading="lazy"><figcaption>丹青（단청）紋樣</figcaption></figure>
-<figure class="hx-sm" data-k="nor" tabindex="0"><img src="img/film-6.jpg" alt="韓服流蘇佩飾" loading="lazy"><figcaption>流蘇（노리개）</figcaption></figure>
-</div>
-<svg class="hx-lines" aria-hidden="true"></svg>
-</div>
-<p class="hx-cap">女主角團 HUNTR/X 的造型與武器。把滑鼠移到小圖或人物身上發光的點（手機請點一下），看看它們的對應位置。</p>
+<div class="stg reveal" id="stg-idol">
+<div class="stg-head"><p class="stg-q">找找看：韓國傳統民俗元素出現在哪裡？</p><p class="stg-hint">▶ 點選人物身上的小圈圈，看看它對應的韓國文化。覺得圈圈擋到服飾，可以按圖片下方的「隱藏亮點」。</p></div>
+<div class="stg-box"><div class="stg-pic"><img class="stg-base" src="img/film-3.jpg" alt="HUNTR/X 三位主角宣傳圖" loading="lazy"><div class="stg-tip"></div></div>
+<div class="stg-sheet" aria-live="polite"></div>
+<div class="stg-legend"><span>圖：HUNTR/X 宣傳劇照（Netflix／Sony Pictures Animation）</span><button type="button" class="stg-toggle">隱藏亮點</button></div></div>
 </div>
 <div class="cmp reveal"><span class="cmp-tip">點一下圖片，看看傳統原型</span><figure style="flex:1.448"><div class="scr" role="button" tabindex="0" aria-label="點一下揭曉：陰間使者（저승사자）的形象"><img src="img/film-7b.jpg" alt="陰間使者（저승사자）的形象" width="430" height="297" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>陰間使者（저승사자）的形象。</figcaption></figure><span class="cmp-arr" aria-hidden="true"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M2 12h32M24 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure style="flex:1.620"><img src="img/film-7a.jpg" alt="反派男團 Saja Boys 的黑色韓服長袍與黑笠" width="460" height="284" loading="lazy"><figcaption>反派男團 Saja Boys 的黑色韓服長袍與黑笠。</figcaption></figure></div>
 <p>這些調整讓不熟悉韓國文化的觀眾，也能透過美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
@@ -2002,20 +2003,26 @@ all.forEach(sc=>{init(sc);sc.addEventListener('click',()=>wipe(sc));sc.addEventL
 addEventListener('resize',()=>all.forEach(sc=>{if(!sc.classList.contains('go'))paint(sc)}));
 addEventListener('hashchange',()=>setTimeout(()=>all.forEach(sc=>{if(!sc.classList.contains('go'))paint(sc)}),60));}
 
-/* find-the-element: hovering a small image lights its spot(s) on the big image and draws a line; hovering a spot does the reverse */
-document.querySelectorAll('.hx').forEach(hx=>{const grid=hx.querySelector('.hx-grid'),svg=hx.querySelector('.hx-lines');const NS='http://www.w3.org/2000/svg';let cur=null;
- const clear=()=>{cur=null;hx.classList.remove('on');hx.querySelectorAll('.lit').forEach(n=>n.classList.remove('lit'));svg.innerHTML=''};
- const draw=k=>{svg.innerHTML='';const g=grid.getBoundingClientRect();const sm=hx.querySelector(`.hx-sm[data-k="${k}"]`).getBoundingClientRect();const stacked=getComputedStyle(grid).gridTemplateColumns.split(' ').length<2;
-  hx.querySelectorAll(`.hs[data-k="${k}"]`).forEach(h=>{const r=h.getBoundingClientRect();const x1=r.left+r.width/2-g.left,y1=r.top+r.height/2-g.top;
-   const x2=stacked?sm.left+sm.width/2-g.left:sm.left-g.left+4,y2=stacked?sm.top-g.top+4:sm.top+sm.height/2-g.top;
-   const mx=stacked?x1:(x1+x2)/2,my=stacked?(y1+y2)/2:y1;const d=stacked?`M${x1} ${y1}C${x1} ${my},${x2} ${my},${x2} ${y2}`:`M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}`;
-   const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.append(p);const L=p.getTotalLength();p.style.setProperty('--len',L);
-   [[x1,y1],[x2,y2]].forEach(([cx,cy])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',3.5);svg.append(c)})})};
- const show=k=>{if(cur===k)return;clear();cur=k;hx.classList.add('on');hx.querySelectorAll(`[data-k="${k}"]`).forEach(n=>n.classList.add('lit'));draw(k)};
- hx.querySelectorAll('[data-k]').forEach(n=>{n.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(n.dataset.k)});let was=false;n.addEventListener('pointerdown',()=>{was=cur===n.dataset.k});n.addEventListener('focus',()=>show(n.dataset.k));n.addEventListener('click',()=>{was&&!matchMedia('(hover:hover)').matches?clear():show(n.dataset.k);was=cur===n.dataset.k})});
- grid.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});hx.addEventListener('focusout',e=>{if(!hx.contains(e.relatedTarget))clear()});
- addEventListener('resize',()=>{if(cur)draw(cur)});
- document.addEventListener('pointerdown',e=>{if(cur&&!hx.contains(e.target))clear()});});
+/* find-the-element stage: click a ring on the picture to open its Korean-culture card */
+{const STAGE=[
+ {x:24.5,y:19.5,label:'左｜飛刀',title:'飛刀（流蘇化為武器）',ko:'Norigae → Weapon',rows:[['韓國原型','韓服的宮廷佩飾「流蘇（노리개）」：以結繩與流蘇製成。'],['電影中的對應','左邊女生的武器：宮廷佩飾被化為武器。']],imgs:[{src:'img/stg-film-norigae-blade.jpg',cap:'帶有結繩與流蘇的武器',t:'film'},{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
+ {x:31.8,y:28.5,label:'左｜衣領',title:'領口鑲邊（깃）',ko:'Git',rows:[['韓國原型','韓服上衣（저고리）領口的鑲邊。'],['電影中的對應','左邊女生的衣領。']],imgs:[{src:'img/stg-ref-git.jpg',cap:'韓服領口',t:'kr'}]},
+ {x:54,y:22,label:'中｜衣服',title:'丹青（단청）紋樣',ko:'Dancheong',rows:[['韓國原型','韓國傳統宮殿、寺廟建築上的彩繪紋樣。'],['電影中的對應','中間女生的衣服上的紋樣刺繡。']],imgs:[{src:'img/stg-ref-dancheong.jpg',cap:'丹青彩繪',t:'kr'}]},
+ {x:43,y:43,label:'中｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','中間女生的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]},
+ {x:69,y:46,label:'右｜吊飾',title:'流蘇（노리개）',ko:'Norigae',rows:[['韓國原型','韓服的宮廷佩飾：以結繩與流蘇製成。'],['電影中的對應','右邊女生的吊飾。']],imgs:[{src:'img/stg-ref-norigae.jpg',cap:'노리개',t:'kr'}]}];
+const root=document.getElementById('stg-idol');if(root){const pic=root.querySelector('.stg-pic'),sheet=root.querySelector('.stg-sheet'),tip=root.querySelector('.stg-tip'),tg=root.querySelector('.stg-toggle');
+const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const close=()=>{sheet.classList.remove('open');pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));tip.classList.remove('show')};
+const open=s=>{sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button><div><span class="tag">韓國文化</span><h4>${E(s.title)}</h4><div class="ko">${E(s.ko)}</div><dl>${s.rows.map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('')}</dl></div><div class="stg-refs">${s.imgs.map(i=>`<figure class="stg-ref"><img src="${i.src}" alt="${E(i.cap)}"><figcaption><span class="tag ${i.t==='film'?'film':''}">${i.t==='film'?'電影畫面':'韓國真實圖片'}</span>${E(i.cap)}</figcaption></figure>`).join('')}</div>`;
+ sheet.classList.add('open');sheet.querySelector('.close').addEventListener('click',close);
+ const r=sheet.getBoundingClientRect();if(r.top>innerHeight-120)setTimeout(()=>sheet.scrollIntoView({block:'nearest',behavior:'smooth'}),120)};
+STAGE.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='dot';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.label+'：'+s.title);
+ const showTip=()=>{tip.textContent=s.label;tip.style.left=s.x+'%';tip.style.top=s.y+'%';tip.classList.add('show')};
+ b.addEventListener('mouseenter',showTip);b.addEventListener('focus',showTip);b.addEventListener('mouseleave',()=>{if(!b.classList.contains('on'))tip.classList.remove('show')});
+ b.addEventListener('click',e=>{e.stopPropagation();if(b.classList.contains('on')){close();return}open(s);showTip();pic.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d===b))});
+ pic.insertBefore(b,tip)});
+tg.addEventListener('click',()=>{const h=pic.classList.toggle('hide-dots');tg.textContent=h?'顯示亮點':'隱藏亮點';tip.classList.remove('show')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});}}
 /* opening Laser Flow, then reveal the site */
 {const el=document.getElementById('intro');const atHome=!location.hash||location.hash==='#'||location.hash==='#home';if(el&&INTRO_FX&&atHome&&!matchMedia('(max-width:700px)').matches){document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
