@@ -1847,13 +1847,17 @@ setTimeout(show,document.getElementById('intro')&&!document.getElementById('intr
 /* hero: Netflix official trailer, muted loop in the background; button opens it with sound */
 {const ID='AzCAwdp1uIQ';const CAP='背景影片：Netflix 官方預告片〈KPop Demon Hunters | Official Trailer〉（靜音播放，按「觀看預告片」可開聲音看完整版）。移動滑鼠會拖出流體色彩，點擊會浮現本專題的關鍵字（SplashCursor 改編自 React Bits）。';
 const mount=()=>{const h=document.querySelector('.fig.bleed .ph.silkon');if(!h){setTimeout(mount,300);return;}if(h.querySelector('.trailer'))return;
-const t=document.createElement('div');t.className='trailer';t.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&mute=1&loop=1&playlist=${ID}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0" title="KPop Demon Hunters 官方預告片（靜音背景）" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>`;
+const t=document.createElement('div');t.className='trailer';t.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&mute=1&loop=1&playlist=${ID}&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0" title="KPop Demon Hunters 官方預告片（靜音背景）" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="eager"></iframe>`;
 h.prepend(t);t.querySelector('iframe').addEventListener('load',()=>setTimeout(()=>t.classList.add('ready'),600));
 const b=document.createElement('button');b.type='button';b.className='tbtn';b.innerHTML='▶ 觀看預告片';h.append(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();open()});
 document.querySelectorAll('[data-cap="hero-keyvisual"]').forEach(c=>c.textContent=CAP);};
 const m=document.getElementById('tmodal');const slot=m.querySelector('.slot');
 const close=()=>{m.hidden=true;slot.innerHTML='';document.documentElement.style.overflow=''};
-const open=()=>{dispatchEvent(new CustomEvent('kpdh-pause'));slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&playsinline=1" title="KPop Demon Hunters 官方預告片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.x').focus()};
+const open=()=>{dispatchEvent(new CustomEvent('kpdh-pause'));slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&loop=1&playlist=${ID}&enablejsapi=1&rel=0&playsinline=1" title="KPop Demon Hunters 官方預告片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.x').focus()};
+/* force loop: when a trailer iframe reports "ended" (state 0), seek to start and play again */
+const hook=f=>f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'tr'}),'*')}catch(_){}});
+new MutationObserver(()=>document.querySelectorAll('.trailer iframe,#tmodal .slot iframe').forEach(f=>{if(!f.dataset.lp){f.dataset.lp=1;hook(f)}})).observe(document.body,{childList:true,subtree:true});
+addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(st!==0)return;const f=[...document.querySelectorAll('.trailer iframe,#tmodal .slot iframe')].find(x=>x.contentWindow===e.source);if(!f)return;const cmd=(func,args=[])=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*');cmd('seekTo',[0,true]);cmd('playVideo');});
 m.querySelector('.x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
 mount();}
 
