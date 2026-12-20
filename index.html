@@ -2384,9 +2384,9 @@ addEventListener('message',e=>{if(e.source!==v.contentWindow)return;let d;try{d=
 bs.forEach((b,k)=>b.addEventListener('click',()=>{light([k]);cmd('seekTo',[first[k],true]);cmd('playVideo')}));}}
 </script>
 <script>
-/* keyword notes: each new keyword found on the trailer becomes a note; 10 notes replay the Golden opening once; notes never reset */
+/* keyword notes: each new keyword found on the trailer becomes a note; 10 notes replay the Golden opening; notes reset on every page load */
 {const h=document.querySelector('.fig.bleed .ph.silkon');if(h){const I1='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.18,19.83Q6,18.65 6,17t1.18-2.83T10,13q0.58,0 1.06,0.14T12,13.55V3h6V7H14V17q0,1.65-1.17,2.82T10,21T7.18,19.83Z"/></svg>',I2='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.18,19.83Q2,18.65 2,17t1.18-2.83T6,13q0.58,0 1.06,0.14T8,13.55V5L20,3V15q0,1.65-1.18,2.82T16,19t-2.82-1.18T12,15t1.18-2.83T16,11q0.57,0 1.06,0.14T18,11.55V7.43L10,9v8q0,1.65-1.17,2.82T6,21T3.18,19.83Z"/></svg>';
-let got=[];try{got=JSON.parse(localStorage.getItem('kpdh-kwnotes')||'[]')}catch(e){}let fired=false;try{fired=localStorage.getItem('kpdh-kwgolden')==='1'}catch(e){}
+let got=[];let fired=false;try{localStorage.removeItem('kpdh-kwnotes');localStorage.removeItem('kpdh-kwgolden')}catch(e){}
 const bar=document.createElement('div');bar.className='kwbar';bar.setAttribute('aria-label','收集到的關鍵字');(h.closest('figure')||h).after(bar);
 const find=n=>(window.__kpdhKW||[]).find(w=>w[0]===n);
 const draw=fresh=>{const n=Math.max(10,got.length);let html='';for(let i=0;i<n;i++){const k=got[i];html+=k?`<button type="button" class="nt got${fresh===i?' new':''}" data-k="${i}" aria-label="再看一次：${k}">${i%2?I2:I1}<small>${k}</small></button>`:`<span class="nt" aria-hidden="true">${i%2?I2:I1}<small></small></span>`}bar.innerHTML=html;};
@@ -2395,7 +2395,7 @@ bar.addEventListener('pointerdown',e=>e.stopPropagation());
 const golden=()=>{const el=document.createElement('div');el.id='intro';el.innerHTML='<span>點一下略過</span>';document.body.append(el);document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
 const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
 const end=()=>{if(done)return;done=true;el.classList.add('flash');try{window.__kpdhPlay&&window.__kpdhPlay(0)}catch(e){}setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};el.addEventListener('click',end);setTimeout(end,3200)};
-addEventListener('kpdh-kw',e=>{const n=e.detail[0];if(got.includes(n))return;got.push(n);try{localStorage.setItem('kpdh-kwnotes',JSON.stringify(got))}catch(_){}draw(got.length-1);if(got.length>=10&&!fired){fired=true;try{localStorage.setItem('kpdh-kwgolden','1')}catch(_){}setTimeout(golden,1400)}});
+addEventListener('kpdh-kw',e=>{const n=e.detail[0];if(got.includes(n))return;got.push(n);draw(got.length-1);if(got.length>=10&&!fired){fired=true;setTimeout(golden,1400)}});
 draw();}}
 </script>
 </body>
