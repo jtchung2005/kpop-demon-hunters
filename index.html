@@ -2354,7 +2354,7 @@ let sx=null;w.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passiv
 /* language buttons jump to that part of the Golden video; the playing language lights up */
 {const L=document.getElementById('langs'),v=document.getElementById('goldvid');if(L&&v){const bs=[...L.querySelectorAll('button')];
 /* [start second, button indexes]; order of buttons: 德 菲 土 馬 法 中 英 韓 西 葡 印地 波 日 印尼 義 */
-const SEG=[[0,[0]],[9,[1]],[16,[2]],[23,[3]],[30,[14]],[31,[4]],[38,[5]],[45,[6]],[53,[7]],[61,[8]],[69,[9]],[79,[10]],[86,[11]],[94,[12]],[102,[13]],[110,[6]],[118,[7]],[125,[8]],[133,[9]],[141,[8,9]]];
+const SEG=[[0,[0]],[9,[1]],[16,[2]],[23,[3]],[31,[4]],[38,[5]],[45,[6]],[53,[7]],[61,[8]],[69,[9]],[79,[10]],[86,[11]],[94,[12]],[102,[13]],[110,[6]],[118,[7]],[125,[8]],[133,[9]],[141,[8,9]],[150,[14]]];
 const first=bs.map((_,k)=>{const g=SEG.find(x=>x[1].includes(k));return g?g[0]:0});
 const light=ks=>bs.forEach((x,k)=>x.classList.toggle('on',ks.includes(k)));
 const cmd=(f,a)=>v.contentWindow&&v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*');
