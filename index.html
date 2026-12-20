@@ -1269,6 +1269,19 @@ a{transition:color .25s,border-color .25s,background-size .3s}
 </style>
 <style>
 #links a[href="#end"]{font-weight:700}
+.kwbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;max-width:calc(100% - 300px);overflow-x:auto;scrollbar-width:none;padding:6px 10px;border-radius:14px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kwbar::-webkit-scrollbar{display:none}
+.fig.bleed .ph .kwbar{position:absolute!important;inset:auto auto 16px 50%!important;width:auto!important;height:auto!important;z-index:6!important;transform:translateX(-50%)!important;opacity:1!important}
+@media(max-width:700px){.fig.bleed .ph .kwbar{bottom:62px!important}}
+.kwbar .nt{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0;border:0;background:none;color:rgba(255,255,255,.28);cursor:default;font:inherit}
+.kwbar .nt svg{width:24px;height:24px}
+.kwbar .nt small{font:700 8.5px/1.2 "Chiron GoRound TC",sans-serif;color:#fff;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9;min-height:10px}
+.kwbar .nt.got{color:#ffc83d;cursor:pointer;filter:drop-shadow(0 0 6px rgba(255,200,61,.75))}
+.kwbar .nt.got:hover{transform:translateY(-2px)}
+.kwbar .nt.new{animation:ntPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ntPop{0%{transform:scale(.2) translateY(10px)}100%{transform:none}}
+@media(max-width:700px){.kwbar{max-width:calc(100% - 24px);bottom:62px}.kwbar .nt{width:34px}.kwbar .nt svg{width:20px;height:20px}.kwbar .nt small{max-width:34px;font-size:7.5px}}
+
 .mnote{width:1.05em;height:1.05em;margin-left:3px;vertical-align:-.15em}
 #reltl .tltitle{grid-column:1/-1;margin:20px 0 24px!important;padding:0!important;border:0!important;text-align:center;font:900 clamp(34px,4.6vw,56px)/1.2 "Chiron GoRound TC",sans-serif!important;color:#fff!important;letter-spacing:.08em;text-shadow:0 0 28px rgba(255,111,174,.45)}
 #reltl .tltitle::before,#reltl .tltitle::after{display:none!important}
@@ -2095,7 +2108,7 @@ const dock=$('dock');
 const ui=()=>{[...ol.querySelectorAll('li'),...dl.querySelectorAll('li')].forEach((l,k)=>{const j=k%tracks.length;l.classList.toggle('on',j===cur);l.classList.toggle('playing',j===cur&&playing)});document.querySelectorAll('.scard[data-play]').forEach(c=>{const j=+c.dataset.play;c.classList.toggle('on',j===cur);c.classList.toggle('playing',j===cur&&playing);c.setAttribute('aria-pressed',j===cur&&playing)});if(cur>=0){$('dt').textContent=tracks[cur][1];$('da').textContent=tracks[cur][2];}$('dplay').textContent=playing?'❚❚':'▶';dock.classList.toggle('on',playing);$('dplay').setAttribute('aria-label',playing?'暫停':'播放');};
 const load=()=>{if(window.YT&&YT.Player)return create();if(document.getElementById('ytapi'))return;window.onYouTubeIframeAPIReady=create;const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.append(sc);};
 const create=()=>{if(player)return;player=new YT.Player('ytp',{width:'128',height:'72',videoId:tracks[Math.max(cur,0)][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true;if(pending!==null){const p=pending;pending=null;go(p)}},onStateChange:e=>{playing=e.data===1;if(e.data===0)go(cur+1);ui();if(e.data===1||e.data===2)dispatchEvent(new CustomEvent('kpdh-music',{detail:e.data===1}))},onError:()=>{$('dst').textContent='這首無法嵌入播放，已跳到下一首';setTimeout(()=>{$('dst').textContent='正在播放'},3000);go(cur+1)}}});};
-const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
+window.__kpdhPlay=i=>go(i);const go=i=>{cur=(i+tracks.length)%tracks.length;window.__songIdx=cur;dispatchEvent(new CustomEvent('kpdh-track',{detail:cur}));dock.hidden=false;document.body.classList.add('has-dock');ui();if(!ready){pending=cur;load();return;}player.loadVideoById(tracks[cur][0]);};
 /* site switches: set to true to bring back the opening effect / play Golden on arrival */
 const INTRO_FX=false,AUTO_MUSIC=false;
 /* open with Golden: try autoplay; browsers that block sound start it on the first click or key press */
@@ -2199,7 +2212,8 @@ addEventListener('hashchange',route);route();
 /* hero: click shows a keyword from the report */
 {const KW=[["文化混雜", "韓國在地符號與好萊塢流行語彙被重新拼貼，例如韓式小吃旁擺著美式漢堡口味杯麵。"], ["文化逆流", "亞洲流行文化反過來影響美國的文化生產與全球商品市場。"], ["中心與邊陲", "中心提供讓內容被看懂的語彙，邊陲提供讓作品有靈魂的素材，兩者互相依賴。"], ["陰間使者", "韓國民間信仰中引渡亡魂的形象，成了反派男團 Saja Boys 的黑色韓服長袍與黑笠。"], ["鵲虎圖", "朝鮮民畫裡的老虎與喜鵲，被改造成好萊塢動畫標配的動物夥伴。"], ["丹青紋樣", "女主角團在美式短版服裝中，以刺繡融入的韓國傳統紋樣。"], ["流蘇（노리개）", "韓服的宮廷佩飾，在片中化為 HUNTR/X 的武器。"], ["I Want Song", "音樂劇中讓觀眾理解角色渴望的歌，〈Golden〉唱出三位女孩對未來的渴望。"], ["EJAE", "曾為 aespa、TWICE 寫歌的韓裔創作者，參與〈Golden〉創作，也擔任 Rumi 的演唱者。"], ["THEBLACKLABEL", "韓國音樂製作公司，曾參與 BLACKPINK 的製作人加入，讓歌曲不只是模仿 K-pop 的外在形式。"], ["跨媒介傳播", "同一首歌在動畫角色、原唱歌手、現實偶像與觀眾翻唱之間流動。"], ["先串流、後院線", "2025 年 6 月 20 日 Netflix 全球首映，再把累積的粉絲熱度帶進電影院。"], ["跟唱版", "Sing-Along Version：觀眾在電影院跟著唱，把個人觀看變成集體娛樂活動。"], ["Direct-to-platform", "本片的合作模式：Sony 負責製作，Netflix 負擔資金、取得權利並負責全球發行。"], ["IP 權利", "Netflix 取得電影及相關 IP；Sony 沒有第一部的後端分潤，但保有參與續集的權利。"], ["媒體混合", "故事角色跨越媒介，成為玩具、食品、美妝與活動的共同核心。"], ["應援手燈", "官方把支持真人偶像的應援消費模式，移植到虛構團體身上。"], ["快閃店", "2025 年 12 月首爾聖水洞開幕；一週年公布 13 座巡迴城市，其中 11 座在亞洲。"], ["萬聖節變裝", "2025 年美國萬聖節變裝搜尋趨勢前五名，全部來自本片。"], ["參與式文化", "觀眾依自己的能力、語言和生活環境，創造翻唱、翻跳等新版本。"], ["文化帝國主義", "提醒文化來源與產業權力必須分開觀察：韓流能見度增加，不代表收益或決策權已經轉移。"], ["誰決定開水龍頭？", "以韓國文化為核心、全亞洲角色的企劃，曾因市場風險而遭到婉拒。"], ["文化轉譯", "為了讓全球觀眾理解與接受，作品在部分文化脈絡與敘事形式上進行調整。"], ["新支流", "韓國流行文化把粉絲文化與偶像經營模式帶入全球動畫 IP。"]];
 let order=[],k=0;const next=()=>{if(k>=order.length){order=KW.slice().sort(()=>Math.random()-.5);k=0}return order[k++]};
-document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h)return;const r=h.getBoundingClientRect();const pad=Math.min(250,r.width/2),x=Math.min(Math.max(e.clientX-r.left,pad),r.width-pad),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';const w=next();t.innerHTML='<b></b><small></small>';t.querySelector('b').textContent=w[0];t.querySelector('small').textContent=w[1];if(x>r.width*.55)t.classList.add('left');t.style.left=x+'px';t.style.top=y+'px';h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),5000);},{passive:true});}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=e.target.closest('.fig.bleed .ph.silkon');if(!h||e.target.closest('.kwbar,.tbtn,button,a'))return;const r=h.getBoundingClientRect();const pad=Math.min(250,r.width/2),x=Math.min(Math.max(e.clientX-r.left,pad),r.width-pad),y=Math.min(Math.max(e.clientY-r.top-90,40),r.height-40);const t=document.createElement('span');t.className='kw';const w=next();t.innerHTML='<b></b><small></small>';t.querySelector('b').textContent=w[0];t.querySelector('small').textContent=w[1];if(x>r.width*.55)t.classList.add('left');t.style.left=x+'px';t.style.top=y+'px';h.querySelectorAll('.kw').forEach(o=>o.remove());h.appendChild(t);t.addEventListener('animationend',()=>t.remove());setTimeout(()=>t.remove(),5000);dispatchEvent(new CustomEvent('kpdh-kw',{detail:w}))},{passive:true});
+window.__kpdhKW=KW;window.__kwShow=w=>{const h=document.querySelector('.fig.bleed .ph.silkon');if(!h)return;h.querySelectorAll('.kw').forEach(o=>o.remove());const t=document.createElement('span');t.className='kw';t.innerHTML='<b></b><small></small>';t.querySelector('b').textContent=w[0];t.querySelector('small').textContent=w[1];t.style.left='50%';t.style.top='42%';h.appendChild(t);setTimeout(()=>t.remove(),5000)};}
 
 /* Golden glitter: gold stars that twinkle in place (no drifting) */
 {const c=document.getElementById('glit');if(c){const x=c.getContext('2d');let W=0,H=0,P=[],raf=0;const dpr=Math.min(devicePixelRatio||1,2);
@@ -2365,6 +2379,22 @@ const listen=()=>v.contentWindow&&v.contentWindow.postMessage(JSON.stringify({ev
 v.addEventListener('load',()=>{listen();setTimeout(listen,800)});
 addEventListener('message',e=>{if(e.source!==v.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}const t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;let g=SEG[0];for(const x of SEG)if(t>=x[0]-.3)g=x;light(g[1])});
 bs.forEach((b,k)=>b.addEventListener('click',()=>{light([k]);cmd('seekTo',[first[k],true]);cmd('playVideo')}));}}
+</script>
+<script>
+/* keyword notes: each new keyword found on the trailer becomes a note; 10 notes replay the Golden opening once; notes never reset */
+{const h=document.querySelector('.fig.bleed .ph.silkon');if(h){const I1='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.18,19.83Q6,18.65 6,17t1.18-2.83T10,13q0.58,0 1.06,0.14T12,13.55V3h6V7H14V17q0,1.65-1.17,2.82T10,21T7.18,19.83Z"/></svg>',I2='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.18,19.83Q2,18.65 2,17t1.18-2.83T6,13q0.58,0 1.06,0.14T8,13.55V5L20,3V15q0,1.65-1.18,2.82T16,19t-2.82-1.18T12,15t1.18-2.83T16,11q0.57,0 1.06,0.14T18,11.55V7.43L10,9v8q0,1.65-1.17,2.82T6,21T3.18,19.83Z"/></svg>';
+let got=[];try{got=JSON.parse(localStorage.getItem('kpdh-kwnotes')||'[]')}catch(e){}let fired=false;try{fired=localStorage.getItem('kpdh-kwgolden')==='1'}catch(e){}
+const bar=document.createElement('div');bar.className='kwbar';bar.setAttribute('aria-label','收集到的關鍵字');h.append(bar);
+const find=n=>(window.__kpdhKW||[]).find(w=>w[0]===n);
+const draw=fresh=>{const n=Math.max(10,got.length);let html='';for(let i=0;i<n;i++){const k=got[i];html+=k?`<button type="button" class="nt got${fresh===i?' new':''}" data-k="${i}" aria-label="再看一次：${k}">${i%2?I2:I1}<small>${k}</small></button>`:`<span class="nt" aria-hidden="true">${i%2?I2:I1}<small></small></span>`}bar.innerHTML=html;if(fresh!=null){const b=bar.children[fresh];b&&b.scrollIntoView({block:'nearest',inline:'nearest'})}};
+bar.addEventListener('click',e=>{const b=e.target.closest('.nt.got');if(!b)return;const w=find(got[+b.dataset.k]);w&&window.__kwShow&&window.__kwShow(w)});
+bar.addEventListener('pointerdown',e=>e.stopPropagation());
+const golden=()=>{const el=document.createElement('div');el.id='intro';el.innerHTML='<span>點一下略過</span>';document.body.append(el);document.documentElement.classList.add('intro-on');let done=false;const host=document.createElement('div');el.prepend(host);
+const mount=()=>{if(window.SongBG&&SongBG.showIn)SongBG.showIn(host,'LaserFlow',{dpr:Math.min(devicePixelRatio||1,innerWidth<700?1.25:2),color:'#ffc83d',intensity:2.2,beamWidth:2,flare:1.8,spread:1.6,speed:1.6,intro:true,mouseInteraction:false,theme:'dark'});else setTimeout(mount,100)};mount();
+try{window.__kpdhPlay&&window.__kpdhPlay(0)}catch(e){}
+const end=()=>{if(done)return;done=true;el.classList.add('flash');setTimeout(()=>{el.classList.add('out');document.documentElement.classList.remove('intro-on')},650);setTimeout(()=>{window.SongBG&&SongBG.unmountIn&&SongBG.unmountIn(host);el.remove()},2100)};el.addEventListener('click',end);setTimeout(end,3200)};
+addEventListener('kpdh-kw',e=>{const n=e.detail[0];if(got.includes(n))return;got.push(n);try{localStorage.setItem('kpdh-kwnotes',JSON.stringify(got))}catch(_){}draw(got.length-1);if(got.length>=10&&!fired){fired=true;try{localStorage.setItem('kpdh-kwgolden','1')}catch(_){}setTimeout(golden,900)}});
+draw();}}
 </script>
 </body>
 </html>
