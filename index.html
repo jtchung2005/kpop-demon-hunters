@@ -1303,7 +1303,7 @@ a{transition:color .25s,border-color .25s,background-size .3s}
 .crank .tx{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 18px;background:linear-gradient(90deg,#17151c 55%,transparent)}
 .crank .tx b{font:700 22px/1.3 "Chiron GoRound TC",sans-serif;color:#fff;letter-spacing:.04em}
 .crank .tx small{font-size:13.5px;color:#cfc9d8;margin-top:2px}
-.crank .face{position:absolute;top:0;right:0;bottom:0;width:min(250px,45%);background:var(--img) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);transform:translateX(105%);opacity:0;transition:transform .8s cubic-bezier(.2,.9,.25,1),opacity .6s;transition-delay:calc(var(--d)*.35s + .3s)}
+.crank .face{position:absolute;top:0;right:0;bottom:0;width:min(200px,45%);background:var(--img) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);transform:translateX(105%);opacity:0;transition:transform .8s cubic-bezier(.2,.9,.25,1),opacity .6s;transition-delay:calc(var(--d)*.35s + .3s)}
 .crank.go .face{transform:none;opacity:1}
 @media(max-width:560px){.crank li{grid-template-columns:58px minmax(0,1fr);height:104px}.crank .n{font-size:34px}.crank .tx b{font-size:18px}.crank .face{width:52%}}
 .stage3 .ytw.sm{margin:12px 0 0;border-radius:10px}
@@ -2355,7 +2355,7 @@ let sx=null;w.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passiv
 /* language buttons jump to that part of the Golden video; the playing language lights up */
 {const L=document.getElementById('langs'),v=document.getElementById('goldvid');if(L&&v){const bs=[...L.querySelectorAll('button')];
 /* [start second, button indexes]; order of buttons: 德 菲 土 馬 法 中 英 韓 西 葡 印地 波 日 印尼 義 */
-const SEG=[[0,[0]],[9,[1]],[16,[2]],[23,[3]],[29,[14]],[31,[4]],[38,[5]],[45,[6]],[53,[7]],[61,[8]],[69,[9]],[79,[10]],[86,[11]],[94,[12]],[101,[13]],[110,[6]],[118,[7]],[125,[8]],[133,[9]],[141,[8,9]]];
+const SEG=[[0,[0]],[9,[1]],[16,[2]],[23,[3]],[30,[14]],[31,[4]],[38,[5]],[45,[6]],[53,[7]],[61,[8]],[69,[9]],[79,[10]],[86,[11]],[94,[12]],[102,[13]],[110,[6]],[118,[7]],[125,[8]],[133,[9]],[141,[8,9]]];
 const first=bs.map((_,k)=>{const g=SEG.find(x=>x[1].includes(k));return g?g[0]:0});
 const light=ks=>bs.forEach((x,k)=>x.classList.toggle('on',ks.includes(k)));
 const cmd=(f,a)=>v.contentWindow&&v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*');
