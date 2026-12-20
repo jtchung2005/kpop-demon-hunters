@@ -719,7 +719,7 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 
 <h3>一首〈Golden〉，15種語言</h3>
 <p>Travys Kim 的多語言翻唱以同一首歌曲串起不同語言，將音樂從原始電影語境中抽離，讓不同語言的聽眾有機會接觸作品。這是語言在地化的一種例子，但不能將15種語言等同於15個國家的粉絲樣本。</p>
-<div class="langs reveal" id="langs"><button>德文</button><button>菲律賓語</button><button>土耳其文</button><button>馬來文</button><button>法文</button><button>中文</button><button>英文</button><button>韓文</button><button>拉丁美洲西班牙文</button><button>巴西葡萄牙文</button><button>印地語</button><button>波蘭文</button><button>日文</button><button>印尼文</button><button>義大利文</button></div>
+<div class="langs reveal" id="langs"><button>德文</button><button>菲律賓語</button><button>土耳其文</button><button>馬來文</button><button>法文</button><button>中文</button><button>英文</button><button>韓文</button><button>西班牙文</button><button>葡萄牙文</button><button>印地語</button><button>波蘭文</button><button>日文</button><button>印尼文</button><button>義大利文</button></div>
 <div class="ytw reveal"><iframe id="goldvid" src="https://www.youtube-nocookie.com/embed/U1ExlEp3W5o?rel=0&enablejsapi=1" title="〈Golden〉15 種語言翻唱" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <p class="note">語言清單沿用前稿影片整理，尚待逐段對照原始影片說明欄與時間碼。</p>
 
@@ -2324,7 +2324,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener
 
 /* new article widgets: merch flip cards, language grid, timeline-free extras */
 document.querySelectorAll('.mflip button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));
-{const L=document.getElementById('langs');if(L){const bs=[...L.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.toggle('on',x===b))}));let i=0,t=0;const run=()=>{bs.forEach((x,j)=>x.classList.toggle('on',j===i));i=(i+1)%bs.length};new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!t){t=setInterval(run,700);setTimeout(()=>{clearInterval(t);t=-1;bs.forEach(x=>x.classList.remove('on'))},700*16)}})).observe(L);}}
+{const L=document.getElementById('langs');if(L){const bs=[...L.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.toggle('on',x===b))}));}}
 </script>
 <script>
 /* release timeline: dark scrolly with big date and soft-edged picture */
@@ -2352,10 +2352,17 @@ const go=i=>{cur=(i+N)%N;lay()};sl.forEach((b,k)=>b.addEventListener('click',()=
 let sx=null;w.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));sx=null});lay();}}
 /* character ranking: faces slide in one by one */
 {const c=document.getElementById('crank');if(c)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){c.classList.add('go');o.disconnect()}}),{threshold:.35}).observe(c);}
-/* language buttons jump to that part of the Golden video (start times in seconds) */
-{const L=document.getElementById('langs'),v=document.getElementById('goldvid');if(L&&v){const T=[0,9,17,26,34,43,52,60,69,77,86,95,103,112,120];
+/* language buttons jump to that part of the Golden video; the playing language lights up */
+{const L=document.getElementById('langs'),v=document.getElementById('goldvid');if(L&&v){const bs=[...L.querySelectorAll('button')];
+/* [start second, button indexes]; order of buttons: 德 菲 土 馬 法 中 英 韓 西 葡 印地 波 日 印尼 義 */
+const SEG=[[0,[0]],[9,[1]],[16,[2]],[23,[3]],[29,[14]],[31,[4]],[38,[5]],[45,[6]],[53,[7]],[61,[8]],[69,[9]],[79,[10]],[86,[11]],[94,[12]],[101,[13]],[110,[6]],[118,[7]],[125,[8]],[133,[9]],[141,[8,9]]];
+const first=bs.map((_,k)=>{const g=SEG.find(x=>x[1].includes(k));return g?g[0]:0});
+const light=ks=>bs.forEach((x,k)=>x.classList.toggle('on',ks.includes(k)));
 const cmd=(f,a)=>v.contentWindow&&v.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*');
-[...L.querySelectorAll('button')].forEach((b,k)=>b.addEventListener('click',()=>{cmd('seekTo',[T[k]??0,true]);cmd('playVideo')}));}}
+const listen=()=>v.contentWindow&&v.contentWindow.postMessage(JSON.stringify({event:'listening',id:'goldvid',channel:'widget'}),'*');
+v.addEventListener('load',()=>{listen();setTimeout(listen,800)});
+addEventListener('message',e=>{if(e.source!==v.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}const t=d&&d.info&&d.info.currentTime;if(typeof t!=='number')return;let g=SEG[0];for(const x of SEG)if(t>=x[0]-.3)g=x;light(g[1])});
+bs.forEach((b,k)=>b.addEventListener('click',()=>{light([k]);cmd('seekTo',[first[k],true]);cmd('playVideo')}));}}
 </script>
 </body>
 </html>
