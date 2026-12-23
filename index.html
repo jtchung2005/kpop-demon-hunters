@@ -67,7 +67,8 @@ figcaption{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:10px;pa
 </style>
 <section data-page="home" class="cover">
 <div class="wide">
-<h1>當 K-pop 遇上獵魔傳說</h1>
+<h1>K-pop 作為文化中介：
+韓國獵魔傳說如何經由好萊塢走向全球</h1>
 <p class="dek">《KPop 獵魔女團》如何成為全球流行文化現象？</p>
 <div class="byline"><span>全球流行文化期末專題</span><span>資料整理至 2026 年 12 月 21 日</span></div>
 </div>
@@ -1718,7 +1719,9 @@ html.intro-on body{overflow:hidden}
 <style>
 /* phone tweaks */
 .cover h1{word-break:keep-all;overflow-wrap:anywhere}
-.chead h2,.cover h1{text-wrap:balance}
+.chead h2,.cover h1{text-wrap:balance;white-space:pre-line}
+.cover h1 .bt.sm{font-size:.58em;line-height:1.5}
+@media(max-width:560px){.cover h1{font-size:calc((100vw - 56px)/11.8)!important;text-wrap:wrap}}
 @media(max-width:600px){#intro span{bottom:max(28px,env(safe-area-inset-bottom))}.kw{font-size:24px}}
 </style>
 <style>
@@ -2133,7 +2136,7 @@ for(const s of b.s){const d=e*b.r*s.reach,x=b.x+Math.cos(s.a)*d,y=b.y+Math.sin(s
 sx.globalAlpha=1;sraf=bursts.length?requestAnimationFrame(tick):0};
 addEventListener('pointerdown',e=>{if(reduce||e.button>0)return;const s=[];const n=9;for(let i=0;i<n;i++)s.push({a:i/n*Math.PI*2+(Math.random()-.5)*.5,reach:.7+Math.random()*.5,size:4+Math.random()*4,spin:(Math.random()-.5)*4,c:COLS[(Math.random()*COLS.length)|0]});bursts.push({x:e.clientX,y:e.clientY,t:performance.now(),d:650,r:42,c:COLS[0],s});if(bursts.length>32)bursts.shift();if(!sraf)sraf=requestAnimationFrame(tick)},{passive:true});
 /* ---- BlurText (vanilla) ---- */
-const blur=el=>{if(el.dataset.bt)return;el.dataset.bt=1;const txt=el.textContent;el.setAttribute('aria-label',txt);let i=0;el.innerHTML=txt.split(/(\s+)/).map(seg=>{if(/^\s+$/.test(seg))return ' ';const inner=(seg.match(/[《〈「（]?(?:[A-Za-z0-9\-]+|.)[：，。？！》〉」）、；]*/g)||[]).map(c=>`<span class="bt" aria-hidden="true" style="animation-delay:${(i++*35).toFixed(0)}ms">${esc(c)}</span>`).join('');return seg.length<=8?`<span style="white-space:nowrap">${inner}</span>`:inner}).join('')};
+const blur=el=>{if(el.dataset.bt)return;el.dataset.bt=1;const txt=el.textContent;el.setAttribute('aria-label',txt.replace(/\s*\n\s*/g,''));let i=0,sm=false;el.innerHTML=txt.split(/(\s+)/).map(seg=>{if(/\n/.test(seg)){sm=true;return '<br>'}if(/^\s+$/.test(seg))return ' ';const inner=(seg.match(/[《〈「（]?(?:[A-Za-z0-9\-]+|.)[：，。？！》〉」）、；]*/g)||[]).map(c=>`<span class="bt${sm?' sm':''}" aria-hidden="true" style="animation-delay:${(i++*35).toFixed(0)}ms">${esc(c)}</span>`).join('');return seg.length<=8?`<span style="white-space:nowrap">${inner}</span>`:inner}).join('')};
 if(!reduce)document.querySelectorAll('.cover h1,.chead h2').forEach(blur);
 /* ---- CountUp ---- */
 const cu=el=>{const m=el.textContent.match(/^([\d.,]+)(.*)$/);if(!m||reduce)return;const target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,suf=m[2];let st=0;const run=now=>{st=st||now;const t=Math.min(1,(now-st)/1600),e=1-Math.pow(1-t,4);el.textContent=(target*e).toFixed(dec)+suf;if(t<1)requestAnimationFrame(run)};el.textContent=(0).toFixed(dec)+suf;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();requestAnimationFrame(run)}},{threshold:.4}).observe(el)};
