@@ -1045,6 +1045,7 @@ const S=Cloud||Local;
 const secs=()=>[...document.querySelectorAll('section[data-page]')];
 const pathOf=(sec,el)=>{const p=[];while(el&&el!==sec){p.unshift([...el.parentElement.children].indexOf(el));el=el.parentElement}return p};
 const resolve=n=>{const sec=secs()[n.sec];if(!sec||sec.hidden)return null;let el=sec;for(const i of (n.path||[])){const c=el.children[i];if(!c){el=null;break}el=c}
+ if(el&&innerWidth<=760){let t=el;while(t&&t!==sec&&(getComputedStyle(t).display==='inline'||t.getBoundingClientRect().height<24))t=t.parentElement;const q=t&&t!==sec?t.getBoundingClientRect():null;if(q&&q.width>0&&q.height<innerHeight*.75)return{left:q.left+scrollX-4,top:q.top+scrollY-4,width:q.width+8,height:q.height+8}}
  const use=el&&el.getBoundingClientRect().width>0?[el,n.box]:[sec,n.sbox];const r=use[0].getBoundingClientRect();const b=use[1]||n.box;
  return{left:r.left+scrollX+b[0]*r.width,top:r.top+scrollY+b[1]*r.height,width:b[2]*r.width,height:b[3]*r.height}};
 const anchorFor=rc=>{const cx=rc.left+rc.width/2,cy=rc.top+rc.height/2;let el=document.elementFromPoint(cx,cy);
@@ -1061,14 +1062,15 @@ const curPage=()=>{const v=secs().find(s=>!s.hidden);return v?v.dataset.page:'ho
 const when=ts=>{const d=new Date(ts);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const mine=n=>n.uid===S.uid;
 const numbered=()=>{const by={};return notes.slice().sort((a,b)=>a.ts-b.ts).map(n=>{by[n.page]=(by[n.page]||0)+1;return[n,by[n.page]]})};
-const render=()=>{if(!layer)return;const open=layer.querySelector('.an-box.open')?.dataset.id;layer.innerHTML='';
- for(const[n,k]of numbered()){const r=resolve(n);if(!r)continue;const b=document.createElement('div');b.className='an-box';b.dataset.id=n.id;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:Math.max(8,r.width)+'px',height:Math.max(8,r.height)+'px'});
+const render=()=>{if(!layer)return;const keep=new Set();
+ for(const[n,k]of numbered()){const r=resolve(n);if(!r)continue;const sig=k+'|'+n.text+'|'+mine(n);let b=layer.querySelector(`.an-box[data-id="${CSS.escape(n.id)}"]`);if(b&&b.dataset.sig===sig){Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:Math.max(8,r.width)+'px',height:Math.max(8,r.height)+'px'});keep.add(b);continue}const wasOpen=b&&b.classList.contains('open');b&&b.remove();b=document.createElement('div');b.dataset.sig=sig;b.className='an-box';b.dataset.id=n.id;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:Math.max(8,r.width)+'px',height:Math.max(8,r.height)+'px'});
   b.innerHTML=`<span class="n" role="button" tabindex="0" aria-label="註解 ${k}">${k}</span><div class="bub">${E(n.text)}<small>${when(n.ts)}</small>${mine(n)?'<div class="act"><button type="button" class="ed">編輯</button><button type="button" class="rm">刪除</button></div>':''}</div>`;
-  if(n.id===open)b.classList.add('open');
+  if(wasOpen)b.classList.add('open');
   b.querySelector('.n').addEventListener('click',e=>{e.stopPropagation();const o=b.classList.contains('open');layer.querySelectorAll('.an-box.open').forEach(x=>x.classList.remove('open'));b.classList.toggle('open',!o)});
   b.querySelector('.ed')?.addEventListener('click',e=>{e.stopPropagation();editor(b.getBoundingClientRect(),n.text,async t=>{n.text=t;render();list();await S.edit(n.id,t).catch(fail)})});
   b.querySelector('.rm')?.addEventListener('click',async e=>{e.stopPropagation();notes=notes.filter(x=>x!==n);render();list();await S.del(n.id).catch(fail)});
-  layer.append(b)}
+  layer.append(b);keep.add(b)}
+ layer.querySelectorAll('.an-box').forEach(x=>{if(!keep.has(x))x.remove()});
  fab.querySelector('.an-list b').textContent=notes.length};
 const list=()=>{const L=panel.querySelector('.lst');const groups={};for(const[n,k]of numbered())(groups[n.page]=groups[n.page]||[]).push([n,k]);
  const order=secs().map(s=>s.dataset.page).filter((p,i,a)=>a.indexOf(p)===i);
@@ -1096,7 +1098,7 @@ draw.addEventListener('pointerup',e=>{if(!p0)return;const rc={left:Math.min(p0[0
  const ed=document.querySelector('.an-ed');const obs=new MutationObserver(()=>{if(!document.body.contains(ed)){obs.disconnect();draw.style.pointerEvents='';stopDraw();draw.querySelectorAll('.rc').forEach(x=>x.remove())}});obs.observe(document.body,{childList:true})});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!draw.hidden&&!document.querySelector('.an-ed'))stopDraw();panel.classList.remove('open')}});
 fab.querySelector('.an-add').addEventListener('click',startDraw);
-fab.querySelector('.an-list').addEventListener('click',()=>{list();panel.classList.toggle('open')});
+fab.querySelector('.an-list').addEventListener('click',()=>{document.querySelector('.an-ed')?.remove();if(typeof stopDraw==='function')stopDraw();list();panel.classList.toggle('open')});
 panel.querySelector('header button').addEventListener('click',()=>panel.classList.remove('open'));
 panel.querySelector('.an-out').addEventListener('click',()=>{panel.classList.remove('open');setRole('visitor')});
 const lift=()=>{const d=document.getElementById('dock');fab.style.bottom=(d&&!d.hidden&&d.offsetHeight?Math.round(innerHeight-d.getBoundingClientRect().top)+12:16)+'px'};
